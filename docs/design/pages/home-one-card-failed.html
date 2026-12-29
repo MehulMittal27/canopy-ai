@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Canopy: Home, one card did not load</title>
+<link rel="stylesheet" href="../../../web/public/fonts/urbanist.css">
+<link rel="stylesheet" href="../../../web/canopy.css">
+</head>
+<body style="margin: 0">
+<div class="c app" lang="en">
+  <aside class="rail">
+    <button type="button" class="logo" aria-label="Canopy"><img src="../../../web/public/logo/canopy-tree-normal.svg" alt="" width="56" height="56"></button>
+    <nav aria-label="Main menu">
+      <button type="button" class="n" aria-current="page"><i class="i i-home" aria-hidden="true"></i>Home</button>
+      <button type="button" class="n"><i class="i i-letter" aria-hidden="true"></i>Funding</button>
+      <button type="button" class="n"><i class="i i-news" aria-hidden="true"></i>News</button>
+      <button type="button" class="n"><i class="i i-mark" aria-hidden="true"></i>Applications</button>
+      <button type="button" class="n"><i class="i i-gear" aria-hidden="true"></i>Our NGO</button>
+    </nav>
+  </aside>
+  <div class="body">
+    <header class="top">
+      <div class="ngo">
+        <button type="button" class="ngb" aria-expanded="false" aria-label="Switch NGO: Savanna Vets">
+          <b class="sq">SV</b>
+          <span class="nm"><b>Savanna Vets</b><small>Animals and the people who live with them</small></span>
+          <i class="i i-down" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div class="find"><i class="i i-search" aria-hidden="true"></i><input type="search" placeholder="Search" aria-label="Search calls and news"></div>
+      <div class="seg" role="group" aria-label="Language">
+        <button type="button" aria-pressed="true" aria-label="English">EN</button>
+        <button type="button" aria-pressed="false" aria-label="Deutsch">DE</button>
+        <button type="button" aria-pressed="false" aria-label="Français">FR</button>
+      </div>
+      <button type="button" class="btn w ar" aria-pressed="false" aria-label="Arrange cards"><i class="i i-grid" aria-hidden="true"></i><span class="px">Arrange</span></button>
+      <button type="button" class="ib" aria-label="Notifications"><i class="i i-bell" aria-hidden="true"></i><b>2</b></button>
+      <span class="av me" role="img" aria-label="Jonas">J</span>
+    </header>
+    <main class="grid">
+      <section class="card tile t-brief w8 h8" id="card-brief" aria-label="Home">
+        <div class="br">
+          <p class="date">Monday 11 January</p>
+          <h1>Good&nbsp;morning, Jonas.</h1>
+          <ul class="bl">
+            <li>
+              <button type="button"><span class="ic"><i class="i i-news" aria-hidden="true"></i></span><span class="tx">Villages near <b>Kajiado</b> report rabies.</span></button>
+            </li>
+            <li>
+              <button type="button">
+                <span class="ic"><i class="i i-leaf" aria-hidden="true"></i></span>
+                <span class="tx"><b>“Mobile clinics”</b> fits you. 14&nbsp;days are left.</span>
+              </button>
+            </li>
+            <li>
+              <button type="button">
+                <span class="ic"><i class="i i-rules" aria-hidden="true"></i></span>
+                <span class="tx"><b>Tanzania</b> debates new rules for the donkey trade.</span>
+              </button>
+            </li>
+          </ul>
+          <div class="cta"><button type="button" class="btn">Open the best call<i class="i i-up" aria-hidden="true"></i></button></div>
+        </div>
+        <div class="pic bk"><img src="../../../web/public/scenes/savanna.webp" alt="A piece of savanna with animals and a small clinic"></div>
+      </section>
+      <section class="card tile t-tasks w4 h8 g" id="card-tasks" aria-label="Needs you today">
+        <div class="hd"><div><h2>Needs you today</h2><p>0 of 4 done</p></div></div>
+        <ul class="tk">
+          <li>
+            <button type="button" class="tb" aria-pressed="false" aria-label="Mark as done: Decide on “Mobile clinics”"><i class="i i-check" aria-hidden="true"></i></button>
+            <div class="tt"><b>Decide on “Mobile clinics”</b><small><span class="due">by 15 Jan</span></small></div>
+            <button type="button" class="go" aria-label="Open: Decide on “Mobile clinics”"><i class="i i-arrow" aria-hidden="true"></i></button>
+          </li>
+          <li>
+            <button type="button" class="tb" aria-pressed="false" aria-label="Mark as done: Call the vet team in Kajiado"><i class="i i-check" aria-hidden="true"></i></button>
+            <div class="tt"><b>Call the vet team in Kajiado</b><small><span class="due now">today</span></small></div>
+            <button type="button" class="go" aria-label="Open: Call the vet team in Kajiado"><i class="i i-arrow" aria-hidden="true"></i></button>
+          </li>
+          <li>
+            <button type="button" class="tb" aria-pressed="false" aria-label="Mark as done: Send the training plan to Amina"><i class="i i-check" aria-hidden="true"></i></button>
+            <div class="tt"><b>Send the training plan to Amina</b><small><span class="due">by 14 Jan</span></small></div>
+            <button type="button" class="go" aria-label="Open: Send the training plan to Amina"><i class="i i-arrow" aria-hidden="true"></i></button>
+          </li>
+          <li>
+            <button type="button" class="tb" aria-pressed="false" aria-label="Mark as done: Write one page about the new rules"><i class="i i-check" aria-hidden="true"></i></button>
+            <div class="tt"><b>Write one page about the new rules</b><small><span class="due">by 20 Jan</span></small></div>
+            <button type="button" class="go" aria-label="Open: Write one page about the new rules"><i class="i i-arrow" aria-hidden="true"></i></button>
+          </li>
+        </ul>
+      </section>
+      <section class="card tile t-numbers w12 h2" id="card-numbers" aria-label="Key numbers">
+        <button type="button" class="nb"><span class="big">3</span><span class="s">calls fit you</span></button>
+        <button type="button" class="nb"><span class="big">14</span><span class="s">days to the next deadline</span></button>
+        <button type="button" class="nb"><span class="big">€80,000</span><span class="s">granted in 12 months</span></button>
+        <button type="button" class="nb"><span class="big">8 of 8</span><span class="s">sources answered</span></button>
+      </section>
+      <section class="card tile t-calls w12 h9" id="card-calls" aria-label="Funding calls and their deadlines">
+        <div class="hd"><div><h2>Funding calls and their deadlines</h2></div><button type="button" class="btn w">All calls</button></div>
+        <div class="ctw">
+          <table class="ct" style="--m1: calc((100% - 92px) * 0.2838); --m2: calc((100% - 92px) * 0.6622); --m3: -9px;">
+            <thead>
+              <tr>
+                <th scope="col" style="width: 33%;">Call</th>
+                <th scope="col" style="width: 19%;">Fit</th>
+                <th scope="col" style="width: 36%;">
+                  <span class="mo">
+                    <span style="left: 0px;">Days</span>
+                    <span style="left: calc(28.38% - 26.1096px);">February</span>
+                    <span style="left: calc(66.22% - 60.9224px);">March</span>
+                  </span>
+                </th>
+                <th scope="col" style="width: 12%;">Next step</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="c0"><button type="button" class="cn"><b>Mobile clinics for working animals</b><small>Stiftung Weidegrund, €15,000 to €50,000</small></button></td>
+                <td class="c1">
+                  <div class="fc">
+                    <span class="twigs sm" aria-hidden="true">
+                      <img src="../../../web/public/leaves/twig-s.webp" alt="">
+                      <img src="../../../web/public/leaves/leaf-0-fit-s.webp" alt="">
+                      <img src="../../../web/public/leaves/leaf-1-fit-s.webp" alt="">
+                      <img src="../../../web/public/leaves/leaf-2-fit-s.webp" alt="">
+                      <img src="../../../web/public/leaves/leaf-3-fit-s.webp" alt="">
+                      <img src="../../../web/public/leaves/leaf-4-fit-s.webp" alt="">
+                    </span>
+                    <span>Good fit</span>
+                  </div>
+                </td>
+                <td class="c2">
+                  <div class="way">
+                    <i class="trl" style="width: calc(18.92% - 17.4064px);"></i>
+                    <b class="dot" style="left: calc(18.92% - 17.4064px);">14</b>
+                    <small style="left: calc(18.92% - 17.4064px);">25 Jan</small>
+                  </div>
+                </td>
+                <td class="c3"><span class="ns"><span class="av s" role="img" aria-label="Jonas">J</span>Deciding</span></td>
+              </tr>
+              <tr>
+                <td class="c0"><button type="button" class="cn"><b>Vaccines against rabies in villages</b><small>One Herd Fund, €20,000 to €75,000</small></button></td>
+                <td class="c1">
+                  <div class="fc">
+                    <span class="twigs sm" aria-hidden="true">
+                      <img src="../../../web/public/leaves/twig-s.webp" alt="">
+                      <img src="../../../web/public/leaves/leaf-0-fit-s.webp" alt="">
+                      <img src="../../../web/public/leaves/leaf-1-fit-s.webp" alt="">
+                      <img src="../../../web/public/leaves/leaf-2-fit-s.webp" alt="">
+                      <img src="../../../web/public/leaves/leaf-3-fit-s.webp" alt="">
+                      <img src="../../../web/public/leaves/leaf-4-fit-s.webp" alt="">
+                    </span>
+                    <span>Good fit</span>
+                  </div>
+                </td>
+                <td class="c2">
+                  <div class="way">
+                    <i class="trl" style="width: calc(37.84% - 34.8128px);"></i>
+                    <b class="dot" style="left: calc(37.84% - 34.8128px);">28</b>
+                    <small style="left: calc(37.84% - 34.8128px);">8 Feb</small>
+                  </div>
+                </td>
+                <td class="c3"><button type="button" class="sv0" aria-label="Save this call: Rabies vaccines" title="Save"><i class="i i-mark" aria-hidden="true"></i></button></td>
+              </tr>
+              <tr>
+                <td class="c0"><button type="button" class="cn"><b>Training for young animal health workers</b><small>Fonds Grünes Handwerk, €40,000 to €120,000</small></button></td>
+                <td class="c1">
+                  <div class="fc">
+                    <span class="twigs sm" aria-hidden="true">
+                      <img src="../../../web/public/leaves/twig-s.webp" alt="">
+                      <img src="../../../web/public/leaves/leaf-0-fit-s.webp" alt="">
+                      <img src="../../../web/public/leaves/leaf-1-fit-s.webp" alt="">
+                      <img src="../../../web/public/leaves/leaf-2-check-s.webp" alt="">
+                      <img src="../../../web/public/leaves/leaf-3-fit-s.webp" alt="">
+                      <img src="../../../web/public/leaves/leaf-4-fit-s.webp" alt="">
+                    </span>
+                    <span>Check first</span>
+                  </div>
+                </td>
+                <td class="c2">
+                  <div class="way">
+                    <i class="trl" style="width: calc(66.22% - 60.9224px);"></i>
+                    <b class="dot" style="left: calc(66.22% - 60.9224px);">49</b>
+                    <small style="left: calc(66.22% - 60.9224px);">1 Mar</small>
+                  </div>
+                </td>
+                <td class="c3"><span class="ns"><span class="av s" role="img" aria-label="Amina">A</span>Writing</span></td>
+              </tr>
+              <tr>
+                <td class="c0"><button type="button" class="cn"><b>Safe paths for wild animals near villages</b><small>Treeline Trust, up to €60,000</small></button></td>
+                <td class="c1">
+                  <div class="fc">
+                    <span class="twigs sm" aria-hidden="true">
+                      <img src="../../../web/public/leaves/twig-s.webp" alt="">
+                      <img src="../../../web/public/leaves/leaf-0-fit-s.webp" alt="">
+                      <img src="../../../web/public/leaves/leaf-1-check-s.webp" alt="">
+                      <img src="../../../web/public/leaves/leaf-2-fit-s.webp" alt="">
+                      <img src="../../../web/public/leaves/leaf-3-fit-s.webp" alt="">
+                      <img src="../../../web/public/leaves/leaf-4-fit-s.webp" alt="">
+                    </span>
+                    <span>Check first</span>
+                  </div>
+                </td>
+                <td class="c2">
+                  <div class="way">
+                    <i class="trl" style="width: calc(100% - 92px);"></i>
+                    <b class="dot" style="left: calc(100% - 92px);">74</b>
+                    <small style="left: calc(100% - 92px);">26 Mar</small>
+                  </div>
+                </td>
+                <td class="c3"><button type="button" class="sv0" aria-label="Save this call: Wild paths" title="Save"><i class="i i-mark" aria-hidden="true"></i></button></td>
+              </tr>
+              <tr>
+                <td class="c0"><button type="button" class="cn"><b>Tools and repairs for small teams</b><small>Stiftung Kieselweg, €10,000 to €15,000</small></button></td>
+                <td class="c1">
+                  <div class="fc">
+                    <span class="twigs sm" aria-hidden="true">
+                      <img src="../../../web/public/leaves/twig-s.webp" alt="">
+                      <img src="../../../web/public/leaves/leaf-0-fit-s.webp" alt="">
+                      <img src="../../../web/public/leaves/leaf-1-fit-s.webp" alt="">
+                      <img src="../../../web/public/leaves/leaf-2-fit-s.webp" alt="">
+                      <img src="../../../web/public/leaves/leaf-3-fit-s.webp" alt="">
+                      <img src="../../../web/public/leaves/leaf-4-fit-s.webp" alt="">
+                    </span>
+                    <span>Good fit</span>
+                  </div>
+                </td>
+                <td class="c2"><div class="way"><i class="trl ay"></i><b class="dot ay">Any time</b></div></td>
+                <td class="c3"><button type="button" class="sv0" aria-label="Save this call: Tools" title="Save"><i class="i i-mark" aria-hidden="true"></i></button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section class="card tile t-places w8 h7" id="card-places" aria-label="Where you work, this week">
+        <div class="hd"><div><h2>Where you work, this week</h2></div><button type="button" class="btn w">See all</button></div>
+        <div class="two1">
+          <ul class="nl">
+            <li class="on">
+              <button type="button" class="nq" aria-expanded="true">
+                <span class="no">1</span>
+                <span><b class="ti">Rabies in three villages, dogs get vaccinated</b><small><span class="lv">Needs action</span>County radio, Kajiado, today</small></span>
+              </button>
+              <div class="why">
+                <p>Your team works in this county.</p>
+                <div class="cta">
+                  <button type="button" class="btn gr">One open call fits<i class="i i-arrow" aria-hidden="true"></i></button>
+                  <button type="button" class="btn w">Source</button>
+                </div>
+              </div>
+            </li>
+            <li>
+              <button type="button" class="nq" aria-expanded="false">
+                <span class="no">2</span>
+                <span><b class="ti">Parliament debates rules for the donkey trade</b><small>National newspaper, Dodoma, yesterday</small></span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="nq" aria-expanded="false">
+                <span class="no">3</span>
+                <span><b class="ti">Dry weeks ahead, grass is short</b><small>Weather service, Lilongwe, 2 days ago</small></span>
+              </button>
+            </li>
+          </ul>
+          <div class="map" style="--a: 1.0363;">
+            <div class="mf">
+              <svg viewBox="0 0 600 579" role="img" aria-label="Map of Kenya, Tanzania, Malawi with this week’s news">
+                <defs>
+                  <lineargradient id="ourland" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cbe7b9"></stop><stop offset="1" stop-color="#9fcc80"></stop></lineargradient>
+                </defs>
+                <path d="M205,345 214,346 221,353 228,354 228,357 246,362 251,365 252,371 257,370 261,375 260,381 265,385 269,393 258,401 262,407 258,413 260,422 259,431 261,435 265,436 261,440 253,442 251,446 253,457 248,465 245,466 253,477 256,474 259,478 268,491 270,488 285,485 288,490 290,508 282,522 286,526 286,532 303,545 302,553 307,552 307,542 303,538 307,531 319,525 319,505 321,498 320,492 302,469 297,464 292,464 289,460 285,432 291,417 313,418 320,413 328,417 328,420 338,421 348,417 358,421 367,416 369,410 377,410 382,413 392,407 400,408 413,402 431,391 434,396 430,398 433,400 430,402 430,408 426,411 429,413 430,424 429,434 431,437 429,440 433,446 428,450 432,451 431,464 433,477 431,480 432,482 435,481 433,490 435,487 438,487 436,489 438,495 433,497 436,500 431,504 434,506 432,512 420,525 421,525 418,530 413,532 414,535 415,536 396,549 387,550 375,557 373,554 374,557 352,568 347,575 345,571 343,571 347,576 335,588 333,594 329,592 330,597 327,597 327,594 320,598 302,617 293,617 291,614 290,614 292,617 -36,617 -36,-36 636,-36 636,-18 632,-5 606,37 561,84 526,105 505,123 465,166 464,163 463,171 454,182 441,163 441,75 463,48 446,49 436,41 415,51 406,62 383,56 373,57 348,39 325,37 318,31 314,33 313,26 309,25 310,23 285,33 276,42 278,50 281,50 280,53 287,55 287,67 297,81 300,97 295,113 288,116 274,139 274,166 193,167 195,173 202,180 201,188 203,191 202,197 194,200 192,209 201,212 201,219 192,226 191,232 182,243 176,248 168,247 166,258 173,277 170,284 171,291 175,299 189,311ZM522,617 524,611 518,601 519,594 514,585 513,569 511,564 523,542 523,530 533,530 543,523 543,528 545,524 550,524 551,526 552,520 559,519 561,522 560,520 563,518 568,524 571,524 567,520 568,516 582,505 585,508 582,514 589,511 585,505 592,498 590,497 594,492 596,496 594,503 602,490 605,493 606,491 607,495 607,491 602,489 601,491 600,487 602,481 606,482 605,478 607,479 607,484 608,482 608,478 606,476 607,475 604,471 605,466 609,464 614,471 615,465 620,464 618,460 621,463 626,461 630,447 624,438 629,439 635,433 635,431 633,430 636,430 636,427 636,592 627,617ZM616,461 612,461 612,458 615,457ZM541,445 541,451 539,451 537,444ZM509,436 505,436 504,433 506,434ZM525,437 522,434 517,431 521,432 524,429ZM498,413 499,426 494,422 496,413ZM572,365 565,366 565,365 567,366 570,364Z" fill="#ecefe8"></path>
+                <path d="M321.8,32.8 317.8,27.2 319.0,16.2 311.1,13.5 306.8,14.9 299.4,3.3 293.0,-16.3 281.2,-25.1 273.9,-36.3M595.0,-36.3 534.8,25.8 511.9,24.8 501.5,27.5 491.8,32.1 485.0,40.3 467.8,42.9 462.6,48.0M201.7,59.5 199.5,55.1 194.7,56.6 194.3,50.6 186.4,48.5 176.9,38.7 176.0,33.7 169.1,31.6 162.9,39.4 152.5,34.3 143.7,40.9 135.8,37.5 135.0,34.4 129.3,33.3 128.8,29.0 121.4,22.1M121.4,22.1 117.3,17.6 117.2,10.0 113.9,5.5 97.4,-1.7 99.4,-4.9 93.8,-11.1 96.3,-15.5 89.6,-19.7 88.0,-23.7 68.0,-36.3M275.8,42.2 264.3,53.4 256.6,53.0 252.7,50.1 237.9,53.8 232.8,59.0 227.5,56.9 224.0,51.8 217.9,55.6 209.5,52.3 201.7,59.5M199.7,336.2 155.6,343.1 155.7,349.9 143.0,362.0 146.8,364.5 151.1,374.4 148.1,384.7 151.2,394.9 143.2,416.3 146.6,424.5 152.4,427.4 159.1,436.7 170.1,438.5 169.5,433.4 177.1,431.3 176.7,462.8 172.9,462.0 174.1,458.6 171.8,457.2 162.6,462.3 158.1,461.4 151.4,449.1 147.5,449.0 144.6,440.2 131.3,433.9 126.1,434.6 121.0,425.7 116.6,422.9 115.3,417.2 111.6,417.8 109.8,425.4 104.3,427.9 87.0,425.2 71.9,418.9 71.1,408.1 50.7,414.6 46.9,412.6 49.4,410.2 48.9,405.9 43.1,404.5 42.9,401.5 39.4,400.4M-36.0,37.4 2.9,44.2 14.1,27.9 26.3,33.4 46.3,25.4 49.5,20.8 57.4,25.7 71.0,23.0 72.4,16.4 76.6,14.8 85.3,19.7 92.1,18.1 99.3,22.6 107.9,22.8 112.8,18.9 121.4,22.1M39.4,400.4 36.2,404.1 27.3,402.5 16.9,405.9 4.7,404.5 -1.5,409.5 -3.2,399.9 0.5,397.7 0.3,388.3 -3.3,377.8 -9.9,371.2 -12.0,365.2 -8.4,342.5 -12.9,331.5 -10.8,316.6 -12.2,314.5 -36.0,314.6M158.6,206.3 163.8,214.0 163.3,234.2 167.8,247.2M171.9,174.8 164.1,180.8 161.4,185.5 161.5,193.9 155.1,198.5 155.7,204.7 158.6,206.3M201.7,59.5 203.5,61.3 199.5,69.8 202.0,74.6 198.7,84.2 209.7,87.6 211.9,92.3 193.2,112.7 187.5,115.2 185.5,120.5 180.6,122.5 180.5,130.2 174.9,140.3 171.9,174.8M25.6,565.5 56.3,561.8 64.7,564.0 69.9,569.2M-36.0,574.6 -25.6,572.6 -21.6,574.7 25.6,565.5M69.9,569.2 62.7,569.1 53.5,575.7 48.4,573.3 30.9,586.2 23.5,574.3 -31.3,582.3 -31.2,617.4M25.6,565.5 -3.5,539.7 -7.5,529.0 -7.6,451.8 40.2,451.8 37.0,446.7 40.9,436.9 39.1,418.8 41.6,413.2 39.4,400.4M191.3,516.0 172.1,516.5 156.7,524.1 153.8,536.9 130.3,548.6 111.5,573.3 103.9,576.1 92.4,571.5 85.6,574.3 79.9,569.7 69.9,569.2M257.5,476.4 187.0,500.0 191.3,516.0M69.9,569.2 69.8,574.4 86.0,597.3 90.5,611.8 97.3,617.4M191.3,516.0 191.4,525.0 211.7,525.5 215.1,528.9 222.3,530.3 227.0,535.5 236.0,536.1 246.4,542.4 252.0,541.7 248.7,548.0 253.3,558.1 251.0,573.7 253.8,583.1 249.7,587.7 250.5,593.6 245.5,595.1 245.2,598.1 249.4,601.4 247.2,610.9 248.5,616.2 251.7,617.4M158.6,206.3 160.9,203.3 165.5,204.9 166.3,208.8 175.3,208.3 179.5,205.1 180.3,196.7 184.6,199.4 190.8,196.4 195.0,198.7M171.9,174.8 177.8,173.3 180.4,176.8 189.9,167.2 193.0,167.2" fill="none" stroke="#cfd6ca" stroke-width="1.2"></path>
+                <path class="our" d="M291,418 285,432 289,460 292,464 297,464 302,469 320,492 321,498 319,505 319,526 309,528 303,538 307,542 307,553 302,552 303,545 286,532 286,526 282,522 290,508 288,490 285,485 270,488 268,491 259,478 256,474 253,477 245,466 253,457 251,446 253,442 261,440 265,436 261,435 259,431 260,422 258,413 262,407 258,401 269,393 265,385 260,381 261,375 257,370 252,371 251,365 246,362 228,357 228,354 221,353 214,346 205,345 189,311 175,299 171,290 170,284 173,277 166,258 168,247 176,248 182,243 191,232 192,226 202,217 201,212 192,209 194,200 202,197 203,191 201,188 202,180 193,168 200,165 274,166 274,139 288,116 295,113 295,109 299,102 297,86 298,83 287,67 287,55 280,53 281,50 278,50 276,42 292,29 310,23 309,25 313,26 314,33 318,31 325,37 348,39 373,57 383,56 406,62 415,51 436,41 446,49 463,48 441,75 441,163 454,182 448,189 442,190 442,187 440,191 438,188 441,195 440,197 438,195 433,202 424,205 421,219 417,220 415,227 413,226 415,229 413,235 411,235 411,237 408,237 410,239 407,247 404,251 399,253 398,263 389,285 392,294 408,308 402,315 400,327 402,325 405,328 401,339 403,349 408,354 405,352 404,353 410,360 408,366 410,366 413,375 411,380 414,379 418,385 419,383 421,386 424,387 424,384 426,388 428,387 428,391 418,399 401,407 392,407 382,413 377,410 369,410 367,416 358,421 348,417 338,421 328,420 328,417 320,413 313,418ZM416,323 412,331 408,330ZM406,295 399,288 402,277 404,289 407,288ZM410,270 413,266 412,266 410,265 412,265 411,258 414,260 415,258 413,270ZM446,191 442,194 441,193 443,190Z" fill="url(#ourland)"></path>
+                <path d="M324.7,36.9 326.6,71.4 332.6,74.7 336.8,85.4 341.1,82.2 346.2,94.2 351.4,94.7 360.3,108.4 368.9,108.0 371.7,115.1 372.2,123.3 360.7,128.3 356.2,128.0 353.1,123.8 345.5,124.1 344.0,128.0 355.3,129.6 356.6,133.9 349.3,141.5M344.2,175.4 351.7,187.3 364.2,193.8 361.3,197.6 368.9,207.7M368.9,207.7 366.9,216.8 363.3,217.4M305.8,182.3 293.4,175.4M293.4,175.4 289.9,165.9 299.9,162.9 301.2,147.0 302.9,145.0 307.7,146.7 304.8,142.8 294.3,142.2M357.3,211.1 305.8,182.3M363.3,217.4 362.5,214.0 357.3,211.1M294.3,142.2 298.4,136.0 296.3,128.5 304.0,124.6 301.3,121.1 294.6,122.2 289.8,115.9M339.6,172.7 344.2,175.4M349.3,141.5 346.4,149.0 343.8,145.3 337.2,145.0 338.9,141.6 334.8,139.2 329.0,143.8 329.7,151.2 332.5,151.5 333.1,155.8 335.6,156.6 337.5,165.6 335.5,171.4 339.6,172.7M268.1,370.1 274.3,372.7 275.5,368.0 278.2,367.7M278.2,367.7 288.8,379.6 290.1,392.2M290.1,392.2 291.0,393.4M291.0,393.4 279.0,393.4 275.2,390.3M275.2,390.3 269.3,381.0 264.1,378.6 269.3,374.2 268.1,370.1M293.7,346.0 287.6,351.3 272.9,353.4 272.8,360.5 278.2,367.7M268.1,370.1 250.9,365.2M229.4,326.6 235.6,312.8 242.2,310.2M232.6,357.2 229.3,350.3 235.9,345.2 236.6,338.8 241.0,336.7 244.1,342.7 246.9,342.8 240.1,332.8 229.4,326.6M264.2,306.4 274.9,319.6M242.2,310.2 253.6,304.6 264.2,306.4M274.9,319.6 273.0,327.6 286.1,327.2 301.5,332.4 293.2,341.0 293.7,346.0M316.5,363.6 302.9,373.7 305.1,380.4 302.8,384.0 290.1,392.2M308.6,355.7 316.5,363.6M293.7,346.0 302.7,350.3 304.7,356.1 308.6,355.7M291.0,402.6 291.0,393.4M299.2,417.3 291.0,406.3 291.0,402.6M370.7,399.0 373.1,409.6M350.6,368.9 344.3,378.3 344.2,383.2 364.2,389.7 370.7,399.0M316.5,363.6 321.3,360.0 321.7,365.9 317.0,374.1 332.2,372.9 335.0,368.7 336.9,373.7 335.5,378.5 350.6,368.9M291.0,402.6 281.9,402.6 277.7,405.3M268.7,393.2 275.2,390.3M277.7,405.3 275.1,402.6 263.4,406.1 259.6,402.8M272.7,431.0 269.7,429.8 272.2,427.4 271.0,419.6 278.8,414.2 277.7,405.3M284.8,432.5 272.7,431.0M272.5,444.7 266.3,443.1 264.9,436.6M272.7,431.0 270.9,434.1 278.9,439.6 272.5,444.7M260.6,467.0 256.2,460.0 250.5,460.3M272.5,444.7 272.3,447.9 276.4,450.1 274.5,452.3M262.7,463.4 260.6,467.0M267.4,457.4 262.7,463.4M274.5,452.3 267.4,457.4M260.6,467.0 258.7,472.0 261.2,481.7M207.0,272.1 204.5,266.4 202.8,267.7 199.1,264.8 182.1,268.2 191.2,293.3 181.2,303.1M201.2,212.7 205.1,209.1M215.4,245.0 217.1,251.3 210.9,259.3 211.0,270.4 207.0,272.1M205.1,209.1 207.1,211.4 205.6,217.6 208.1,218.1 214.0,233.8 215.4,245.0M229.4,326.6 217.2,324.6 215.9,315.0 207.4,312.9 203.3,305.4 195.5,306.5 188.8,311.3M207.0,272.1 209.0,278.2 212.0,279.3 230.2,278.4 233.9,286.5 246.0,293.5 242.2,310.2M246.2,165.7 245.8,176.7M245.8,176.7 226.2,192.7M226.2,192.7 220.5,197.7 209.5,195.9 202.6,205.4 205.1,209.1M370.7,399.0 384.6,392.3 391.5,392.4 403.9,387.5 409.4,393.7 411.2,387.3 417.6,383.7M401.5,59.5 402.1,70.1 397.3,73.0 391.6,82.9 395.1,95.3 405.2,105.8 401.1,107.7 405.0,118.7 398.2,125.2 386.7,130.5 388.5,143.5M388.5,143.5 380.7,143.6 394.2,168.5 394.5,181.8 389.7,197.1 385.7,198.9 395.5,213.4 381.4,212.6 374.1,205.6 368.9,207.7M344.2,175.4 350.4,171.2M350.4,171.2 351.7,167.8 355.8,166.5 353.3,160.1 358.9,159.4 354.9,146.0 349.3,141.5M454.4,181.6 441.7,182.4 422.1,191.1 418.0,170.8 408.2,149.6 396.0,142.9 388.5,143.5M380.7,239.4 361.4,225.0 363.3,217.4M399.0,252.6 380.7,239.4M274.1,165.7 293.4,175.4M305.8,182.3 305.5,192.7 308.1,194.8 304.9,200.8M261.2,193.2 258.0,192.6 257.9,190.3 266.3,188.9 263.7,186.4 259.4,187.4 260.9,183.1 263.5,183.0 263.5,177.9 245.8,176.7M304.9,200.8 291.9,200.9 277.2,192.4 261.2,193.2M275.3,144.7 282.0,134.8 285.5,135.3 288.7,142.5 294.3,142.2M357.3,211.1 350.6,209.5 345.1,212.8 348.7,224.5M348.7,224.5 337.3,228.6 336.2,238.5 331.7,239.5 322.2,228.1 317.7,232.5 317.6,226.3 313.3,231.0 309.0,227.7 297.5,234.4M297.5,234.4 294.3,231.9M294.3,231.9 297.5,227.0 297.7,210.1 302.9,211.0 304.9,200.8M380.7,239.4 371.6,251.7M371.6,251.7 359.8,247.0 357.9,231.2 354.0,224.6 348.7,224.5M389.8,283.1 381.9,284.5 374.3,280.6 366.2,281.5M366.2,281.5 362.1,283.5 356.5,279.0 351.2,286.6 348.7,280.8M348.7,280.8 361.2,259.7 372.0,260.2 371.6,251.7M290.1,461.5 279.5,463.6M279.5,463.6 278.8,455.9 275.5,455.7 274.5,452.3M296.8,464.3 293.8,477.9M293.8,477.9 288.1,478.8 283.1,472.4M283.1,472.4 280.8,472.8 282.3,470.7M282.3,470.7 283.1,468.2 279.2,466.9 279.1,464.0M279.1,464.0 279.5,463.6M317.7,489.3 310.7,494.6 306.8,492.6 306.5,494.5M294.1,483.4 293.8,477.9M299.8,494.5 295.2,489.6 294.1,483.4M306.5,494.5 299.8,494.5M318.6,505.6 304.1,506.1M304.1,506.1 307.2,499.3 306.5,494.5M267.4,489.7 283.1,472.4M294.1,483.4 285.4,486.1M262.7,463.4 265.1,468.8 282.3,470.7M297.3,542.2 302.3,533.1M302.3,533.1 305.6,534.8M284.5,518.3 294.1,520.3M297.4,525.6 302.3,533.1M294.1,520.3 296.9,520.7 297.4,525.6M286.3,514.5 294.4,515.4M294.4,515.4 294.1,520.3M289.6,505.3 296.3,508.1M301.3,508.4 300.3,509.0M296.3,508.1 301.3,508.4M300.3,509.0 294.4,515.4M299.8,494.5 296.3,508.1M319.8,511.7 312.4,515.3M312.4,515.3 308.0,517.2M301.3,508.4 304.1,506.1M308.0,517.2 303.4,513.6M303.4,513.6 300.3,509.0M318.8,523.3 314.2,523.4 312.4,515.3M307.1,530.1 307.3,525.1M307.3,525.1 308.0,517.2M303.5,521.5 307.3,525.1M297.4,525.6 303.5,521.5M366.2,330.2 377.7,335.8 383.5,343.4 387.1,340.5 401.2,339.2M350.6,368.9 355.7,358.9 356.0,343.5 366.2,330.2M397.5,297.3 395.1,308.5 402.9,306.8 404.8,312.1M366.2,330.2 368.5,321.9 379.4,320.2 378.0,315.4 383.0,308.8 377.6,305.0 378.0,300.4 371.4,299.2 372.2,290.0 366.2,281.5M401.0,284.8 403.7,284.0M401.8,289.8 401.0,284.8M401.0,284.8 399.2,284.8M412.0,264.1 414.7,264.6M334.9,316.6 339.5,298.9 343.9,292.1 344.0,284.0M344.0,284.0 348.7,280.8M308.6,355.7 308.1,348.0 314.8,349.0 315.8,352.1 316.9,346.8 325.9,337.4 330.9,335.9 331.8,332.3 341.7,330.5 346.5,323.3 335.8,319.7 334.9,316.6M308.1,256.8 312.1,257.0 315.1,248.0 330.7,240.9 332.1,252.6 329.4,271.1 344.0,284.0M301.9,305.9 301.4,301.1 305.0,299.4 305.0,282.8 308.0,276.9 301.7,263.8 308.1,256.8M334.9,316.6 326.2,310.8 301.9,305.9M308.1,256.8 296.9,245.6 300.4,239.1 297.5,234.4M267.4,457.4 270.7,464.0 279.1,464.0M303.5,521.5 303.4,513.6M339.6,172.7 345.9,168.9 350.4,171.2M264.2,306.4 265.0,298.7 276.7,289.2 277.7,274.3 281.8,269.5 274.7,263.8 274.9,250.4 283.2,237.4M301.9,305.9 298.1,305.1 293.4,311.5 280.5,315.2 274.9,319.6M286.1,235.6 294.3,231.9M283.2,237.4 286.1,235.6M215.4,245.0 221.6,241.6 221.8,237.5M221.8,237.5 228.2,240.0 228.5,246.7 234.1,244.1 238.7,245.5 241.6,240.9 243.1,243.2 246.0,242.5 246.0,236.1 249.5,234.4 266.8,233.7 283.2,237.4M261.2,193.2 271.4,206.0 264.9,209.0 262.7,219.4M241.2,217.6 243.2,212.0 237.6,206.0 238.9,203.6 228.0,198.4 226.2,192.7M262.7,219.4 255.4,223.1 247.4,219.1 244.5,223.5 241.2,217.6M286.1,235.6 280.1,225.9 262.7,219.4M241.2,217.6 237.3,220.4 233.4,219.3 232.3,228.8 225.2,230.5 221.8,237.5" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1"></path>
+                <path d="M314,33 322,33 325,37 348,39 373,57 383,56 406,62 415,51 436,41 446,49 463,48 441,75 441,163 454,182 448,189 442,190 442,187 440,191 438,188 441,195 440,197 438,195 433,202 424,205 421,219 417,220 415,227 413,226 415,229 413,235 411,235 411,238 410,236 408,237 410,239 404,251 399,253 361,225 364,220 362,214 274,166 274,139 288,116 295,113 300,97 297,81 287,67 287,55 280,53 281,50 278,50 276,42 285,33 310,23 309,25 313,26ZM443,190 445,192 442,194 441,192ZM292,417 285,432 289,460 292,464 297,464 302,469 320,492 321,498 319,505 319,526 309,528 303,538 307,542 307,553 302,552 303,545 286,532 286,526 282,522 290,508 288,490 285,485 270,488 268,491 259,478 256,474 253,477 245,466 253,457 251,446 253,442 261,440 265,436 261,435 259,431 260,422 258,413 262,407 258,401 269,393 265,385 260,381 261,375 257,370 252,371 251,365 263,370 270,369 274,373 277,367 284,373 289,380 292,397 291,406 299,415 299,417ZM263,370 239,359 228,357 228,354 221,353 214,346 205,345 189,311 175,299 171,290 170,284 173,277 166,258 168,247 176,248 182,243 191,232 192,226 202,217 201,212 192,209 194,200 202,197 203,191 201,188 202,180 195,173 193,167 276,166 362,214 364,220 361,225 400,253 389,285 392,294 408,308 402,315 400,327 402,325 405,328 401,339 403,349 408,354 405,352 404,353 410,360 408,366 410,366 413,375 411,380 414,379 418,385 419,383 421,386 424,387 424,384 426,388 428,387 428,391 418,399 401,407 392,407 382,413 377,410 369,410 367,416 358,421 348,417 338,421 328,420 328,417 320,413 314,418 299,417 291,406 292,397 289,380 284,373 277,367 274,373 270,369ZM416,323 414,330 410,331 408,330ZM406,287 406,295 404,291 404,293 399,289 399,282 401,280 402,277 404,289ZM410,269 413,266 412,266 410,265 412,265 411,258 414,260 415,258 413,270Z" fill="none" stroke="#fff" stroke-width="2.4"></path>
+                <path d="M157,539 153,545 151,542 145,545 146,547 144,543 137,546 136,549 137,550 134,550 127,555 125,561 119,564 112,574 114,570 113,569 120,563 118,560 121,556 126,551 128,551 127,550 128,548 132,547 129,546 130,545 133,544 136,546 139,542 139,541 142,540 141,538 144,540 150,537ZM182,404 179,406 181,410 178,414 172,413 175,404 171,410 170,409 170,408 170,409 175,402 176,403 177,401 175,405 180,400ZM162,347 152,363 152,366 146,364 145,367 147,368 142,368 142,358 156,343ZM206,351 198,343 195,345 195,344 193,344 196,335 188,328 185,314 177,309 171,302 170,296 163,286 162,282 166,280 167,275 161,262 161,251 163,249 164,239 164,238 162,245 159,244 163,221 166,221 167,234 174,246 172,258 177,260 176,270 181,280 176,285 175,290 181,296 186,295 195,307 195,310 194,310 196,316 196,320 205,338 209,342 210,349ZM166,191 160,198 159,196 155,200 158,195 156,197 155,193 157,191 156,190 160,181 160,180 159,182 160,179 164,182ZM160,188 158,194 159,195 160,194ZM168,158 166,154 170,146 176,144 180,145 178,151ZM306,485 297,476 296,481 293,483 289,478 291,469 284,461 284,449 280,437 277,434 278,428 284,419 281,393 283,390 274,375 277,367 289,380 292,397 291,406 299,415 299,423 297,429 293,432 293,438 296,445 294,450 297,469 302,470ZM242,335 232,330 227,331 224,323 228,321ZM275,178 268,177 267,179 269,181 266,182 268,184 261,185 259,187 264,186 266,190 259,189 258,192 267,194 270,191 273,194 262,200 263,202 258,201 255,198 251,199 250,206 253,210 250,208 247,213 248,211 246,210 250,206 248,204 249,201 245,201 245,198 241,202 242,200 238,199 238,197 234,195 233,198 231,198 233,202 230,200 228,203 229,207 227,204 224,209 224,205 226,203 223,204 223,202 224,200 223,197 220,198 222,189 220,189 226,166 224,167 222,161 226,153 230,150 227,145 231,144 230,143 234,144 234,143 234,142 234,141 236,142 235,141 238,143 238,140 240,139 239,141 242,141 244,135 245,138 247,138 245,140 250,137 250,140 252,140 254,136 256,137 259,133 257,132 261,130 260,134 264,134 264,136 262,135 264,138 266,138 268,134 270,134 269,137 271,136 272,138 276,136 276,143 280,144 279,146 282,148 283,151 286,149 285,146 294,144 296,149 287,150 288,153 286,154 285,152 281,152 278,155 277,159 281,163 273,172 275,172 276,174 271,174 273,175 271,176ZM236,149 233,150 233,148 231,148 232,150 235,151 233,152 232,155 236,153ZM257,192 255,188 249,188 250,189 249,191ZM262,135 258,136 261,140 260,137ZM214,90 215,97 212,102 204,106 196,118 194,118 194,113 191,111 194,106 217,85ZM340,74 340,84 337,85 333,75 327,71 327,66 322,63 322,58 322,60 320,56 323,32 324,35 325,32 328,33 329,63 333,71Z" fill="#dbe6e1" stroke="#c3d2cb" stroke-width=".8"></path>
+              </svg>
+              <button type="button" class="pin now" aria-pressed="true" style="left: 57%; top: 32.08%;"><span class="no">1</span>Kajiado</button>
+              <button type="button" class="pin" aria-pressed="false" style="left: 52.92%; top: 49.76%;"><span class="no">2</span>Dodoma</button>
+              <button type="button" class="pin" aria-pressed="false" style="left: 45.22%; top: 82.08%;"><span class="no">3</span>Lilongwe</button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="card tile t-rate w4 h4" id="card-rate" aria-label="Exchange rate">
+        <div class="oops">
+          <h2 style="color: rgb(26, 32, 25);">Exchange rate</h2>
+          <p>This card did not load. The others still work.</p>
+          <button type="button" class="btn w">Try again</button>
+        </div>
+      </section>
+      <section class="card tile t-node w4 h3" id="card-node" aria-label="Your own server">
+        <img src="../../../web/public/scenes/own-server-small.webp" alt="">
+        <div class="nd"><h2>Your own server</h2><span class="on1"><i></i>Connected</span><p>5 reports translated this week.</p></div>
+        <button type="button" class="go" aria-label="Open your server"><i class="i i-arrow" aria-hidden="true"></i></button>
+      </section>
+      <section class="card tile t-money w7 h6" id="card-money" aria-label="Asked for and granted">
+        <div class="hd">
+          <div><h2>Asked for and granted</h2></div>
+          <div class="keys"><span><i class="m0"></i>Asked for</span><span><i class="m1"></i>Granted</span><span><i class="m2"></i>Waiting</span></div>
+        </div>
+        <div class="mw">
+          <div class="ml"><span class="big">42%</span><p>of what you asked for was granted</p></div>
+          <div class="mb">
+            <div title="Q1 2025: €18,000 asked for, €18,000 granted">
+              <span class="q" style="height: 19.8%;"><i class="w" style="height: 0%;"></i><i class="a" style="height: 100%;"></i></span>
+              <span class="x">2025</span>
+            </div>
+            <div title="Q2 2025: €40,000 asked for, €0 granted">
+              <span class="q" style="height: 44.1%;"><i class="w" style="height: 0%;"></i><i class="a" style="height: 0%;"></i></span>
+              <span class="x"></span>
+            </div>
+            <div title="Q3 2025: €35,000 asked for, €15,000 granted">
+              <span class="q" style="height: 38.6%;"><i class="w" style="height: 0%;"></i><i class="a" style="height: 42.8571%;"></i></span>
+              <span class="x"></span>
+            </div>
+            <div title="Q4 2025: €50,000 asked for, €50,000 granted">
+              <span class="q" style="height: 55.1%;"><i class="w" style="height: 0%;"></i><i class="a" style="height: 100%;"></i></span>
+              <span class="x"></span>
+            </div>
+            <div class="y" title="Q1 2026: €22,000 asked for, €0 granted">
+              <span class="q" style="height: 24.3%;"><i class="w" style="height: 0%;"></i><i class="a" style="height: 0%;"></i></span>
+              <span class="x">2026</span>
+            </div>
+            <div class="y" title="Q2 2026: €60,000 asked for, €40,000 granted">
+              <span class="q" style="height: 66.2%;"><i class="w" style="height: 0%;"></i><i class="a" style="height: 66.6667%;"></i></span>
+              <span class="x"></span>
+            </div>
+            <div class="y" title="Q3 2026: €30,000 asked for, €12,000 granted">
+              <span class="q" style="height: 33.1%;"><i class="w" style="height: 0%;"></i><i class="a" style="height: 40%;"></i></span>
+              <span class="x"></span>
+            </div>
+            <div class="y" title="Q4 2026: €78,000 asked for, €28,000 granted">
+              <span class="q" style="height: 86%;"><i class="w" style="height: 53.8462%;"></i><i class="a" style="height: 35.8974%;"></i></span>
+              <span class="x"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="card tile t-letter w5 h6" id="card-letter" aria-label="Friday letter">
+        <img class="dv" src="../../../web/public/scenes/dove-4.webp" alt="">
+        <div class="hd"><div><h2>Friday letter</h2><p>Draft for Friday 15 January</p></div></div>
+        <div class="sheet">
+          <ul>
+            <li><span>Rabies in three villages near Kajiado.</span></li>
+            <li><span>“Mobile clinics” fits all our criteria.</span></li>
+            <li><span>Shade and water at the market are funded.</span></li>
+          </ul>
+        </div>
+        <div class="cta">
+          <button type="button" class="btn w">Read and change</button>
+          <button type="button" class="btn">Send now<i class="i i-send" aria-hidden="true"></i></button>
+        </div>
+      </section>
+    </main>
+    <footer class="foot"><span>Example data. The calls, funders and news stories are made up.</span></footer>
+  </div>
+</div>
+</body>
+</html>

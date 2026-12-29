@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Canopy: Home with a landscape</title>
+<link rel="stylesheet" href="../../../web/public/fonts/urbanist.css">
+<link rel="stylesheet" href="../../../web/canopy.css">
+</head>
+<body style="margin: 0">
+<div class="c app" lang="en">
+  <aside class="rail">
+    <button type="button" class="logo" aria-label="Canopy"><img src="../../../web/public/logo/canopy-tree-normal.svg" alt="" width="56" height="56"></button>
+    <nav aria-label="Main menu">
+      <button type="button" class="n" aria-current="page"><i class="i i-home" aria-hidden="true"></i>Home</button>
+      <button type="button" class="n"><i class="i i-letter" aria-hidden="true"></i>Funding</button>
+      <button type="button" class="n"><i class="i i-news" aria-hidden="true"></i>News</button>
+      <button type="button" class="n"><i class="i i-mark" aria-hidden="true"></i>Applications</button>
+      <button type="button" class="n"><i class="i i-gear" aria-hidden="true"></i>Our NGO</button>
+    </nav>
+  </aside>
+  <div class="body">
+    <header class="top">
+      <div class="ngo">
+        <button type="button" class="ngb" aria-expanded="false" aria-label="Switch NGO: Lake Schools">
+          <b class="sq">LS</b>
+          <span class="nm"><b>Lake Schools</b><small>Schools and children</small></span>
+          <i class="i i-down" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div class="find"><i class="i i-search" aria-hidden="true"></i><input type="search" placeholder="Search" aria-label="Search calls and news"></div>
+      <div class="seg" role="group" aria-label="Language">
+        <button type="button" aria-pressed="true" aria-label="English">EN</button>
+        <button type="button" aria-pressed="false" aria-label="Deutsch">DE</button>
+        <button type="button" aria-pressed="false" aria-label="Français">FR</button>
+      </div>
+      <button type="button" class="btn w ar" aria-pressed="false" aria-label="Arrange cards"><i class="i i-grid" aria-hidden="true"></i><span class="px">Arrange</span></button>
+      <button type="button" class="ib" aria-label="Notifications"><i class="i i-bell" aria-hidden="true"></i><b>3</b></button>
+      <span class="av me" role="img" aria-label="Clara">C</span>
+    </header>
+    <main class="grid">
+      <section class="card tile t-brief w8 h8" id="card-brief" aria-label="Home">
+        <div class="br">
+          <p class="date">Monday 11 January</p>
+          <h1>Good&nbsp;morning, Clara.</h1>
+          <ul class="bl">
+            <li>
+              <button type="button">
+                <span class="ic"><i class="i i-leaf" aria-hidden="true"></i></span>
+                <span class="tx"><b>“Learning spaces”</b> fits you. 18&nbsp;days are left.</span>
+              </button>
+            </li>
+            <li>
+              <button type="button"><span class="ic"><i class="i i-news" aria-hidden="true"></i></span><span class="tx">Rain closed two schools in <b>Rumonge</b>.</span></button>
+            </li>
+            <li>
+              <button type="button"><span class="ic"><i class="i i-news" aria-hidden="true"></i></span><span class="tx">The second term starts <b>a week later</b>.</span></button>
+            </li>
+          </ul>
+          <div class="cta"><button type="button" class="btn">Open the best call<i class="i i-up" aria-hidden="true"></i></button></div>
+        </div>
+        <div class="pic"><img src="../../../web/public/scenes/lake-morning.webp" alt="Neighbours sit together under a large old tree by a lake"></div>
+      </section>
+      <section class="card tile t-tasks w4 h8 g" id="card-tasks" aria-label="Needs you today">
+        <div class="hd"><div><h2>Needs you today</h2><p>0 of 4 done</p></div></div>
+        <ul class="tk">
+          <li>
+            <button type="button" class="tb" aria-pressed="false" aria-label="Mark as done: Decide on “School for girls”"><i class="i i-check" aria-hidden="true"></i></button>
+            <div class="tt"><b>Decide on “School for girls”</b><small><span class="due">by 15 Jan</span></small></div>
+            <button type="button" class="go" aria-label="Open: Decide on “School for girls”"><i class="i i-arrow" aria-hidden="true"></i></button>
+          </li>
+          <li>
+            <button type="button" class="tb" aria-pressed="false" aria-label="Mark as done: Ask the schools in Rumonge what they need">
+              <i class="i i-check" aria-hidden="true"></i>
+            </button>
+            <div class="tt"><b>Ask the schools in Rumonge what they need</b><small><span class="due now">today</span></small></div>
+            <button type="button" class="go" aria-label="Open: Ask the schools in Rumonge what they need"><i class="i i-arrow" aria-hidden="true"></i></button>
+          </li>
+          <li>
+            <button type="button" class="tb" aria-pressed="false" aria-label="Mark as done: Check the budget for teacher training">
+              <i class="i i-check" aria-hidden="true"></i>
+            </button>
+            <div class="tt"><b>Check the budget for teacher training</b><small><span class="due">by 13 Jan</span></small></div>
+            <button type="button" class="go" aria-label="Open: Check the budget for teacher training"><i class="i i-arrow" aria-hidden="true"></i></button>
+          </li>
+          <li>
+            <button type="button" class="tb" aria-pressed="false" aria-label="Mark as done: Tell the partner schools the new date">
+              <i class="i i-check" aria-hidden="true"></i>
+            </button>
+            <div class="tt"><b>Tell the partner schools the new date</b><small><span class="due">by 15 Jan</span></small></div>
+            <button type="button" class="go" aria-label="Open: Tell the partner schools the new date"><i class="i i-arrow" aria-hidden="true"></i></button>
+          </li>
+        </ul>
+      </section>
+      <section class="card tile t-numbers w12 h2" id="card-numbers" aria-label="Key numbers">
+        <button type="button" class="nb"><span class="big">3</span><span class="s">calls fit you</span></button>
+        <button type="button" class="nb"><span class="big">11</span><span class="s">days to the next deadline</span></button>
+        <button type="button" class="nb"><span class="big">€104,000</span><span class="s">granted in 12 months</span></button>
+        <button type="button" class="nb"><span class="big">7 of 8</span><span class="s">sources answered</span></button>
+      </section>
+      <section class="card tile t-calls w12 h9" id="card-calls" aria-label="Funding calls and their deadlines">
+        <div class="hd"><div><h2>Funding calls and their deadlines</h2></div><button type="button" class="btn w">All calls</button></div>
+        <div class="ctw">
+          <table class="ct" style="--m1: calc((100% - 92px) * 0.3134); --m2: calc((100% - 92px) * 0.7313); --m3: -9px;">
+            <thead>
+              <tr>
+                <th scope="col" style="width: 33%;">Call</th>
+                <th scope="col" style="width: 19%;">Fit</th>
+                <th scope="col" style="width: 36%;">
+                  <span class="mo">
+                    <span style="left: 0px;">Days</span>
+                    <span style="left: calc(31.34% - 28.8328px);">February</span>
+                    <span style="left: calc(73.13% - 67.2796px);">March</span>
+                  </span>
+                </th>
+                <th scope="col" style="width: 12%;">Next step</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="c0"><button type="button" class="cn"><b>Secondary school for girls in East Africa</b><small>Morgenpfad Stiftung, up to €100,000</small></button></td>
+                <td class="c1">
+                  <div class="fc">
+                    <span class="twigs sm" aria-hidden="true">
+                      <img src="../../../web/public/leaves/twig-s.webp" alt="">
+                      <img src="../../../web/public/leaves/leaf-0-fit-s.webp" alt="">
+                      <img src="../../../web/public/leaves/leaf-1-fit-s.webp" alt="">
+                      <img src="../../../web/public/leaves/leaf-2-fit-s.webp" alt="">
+                      <img src="../../../web/public/leaves/leaf-3-check-s.webp" alt="">
+                      <img src="../../../web/public/leaves/leaf-4-check-s.webp" alt="">
+                    </span>
+                    <span>Check first</span>
+                  </div>
+                </td>
+                <td class="c2">
+                  <div class="way">
+                    <i class="trl" style="width: calc(16.42% - 15.1064px);"></i>
+                    <b class="dot" style="left: calc(16.42% - 15.1064px);">11</b>
+                    <small style="left: calc(16.42% - 15.1064px);">22 Jan</small>
+                  </div>
+                </td>
+                <td class="c3"><span class="ns"><span class="av s" role="img" aria-label="Clara">C</span>Deciding</span></td>
+              </tr>
+              <tr>
+                <td class="c0"><button type="button" class="cn"><b>Learning spaces for rural primary schools</b><small>Fondation Rive Claire, €20,000 to €60,000</small></button></td>
+                <td class="c1">
+                  <div class="fc">
+                    <span class="twigs sm" aria-hidden="true">
+                      <img src="../../../web/public/leaves/twig-s.webp" alt="">
+                      <img src="../../../web/public/leaves/leaf-0-fit-s.webp" alt="">
+                      <img src="../../../web/public/leaves/leaf-1-fit-s.webp" alt="">
+                      <img src="../../../web/public/leaves/leaf-2-fit-s.webp" alt="">
+                      <img src="../../../web/public/leaves/leaf-3-fit-s.webp" alt="">
+                      <img src="../../../web/public/leaves/leaf-4-fit-s.webp" alt="">
+                    </span>
+                    <span>Good fit</span>
+                  </div>
+                </td>
+                <td class="c2">
+                  <div class="way">
+                    <i class="trl" style="width: calc(26.87% - 24.7204px);"></i>
+                    <b class="dot" style="left: calc(26.87% - 24.7204px);">18</b>
+                    <small style="left: calc(26.87% - 24.7204px);">29 Jan</small>
+                  </div>
+                </td>
+                <td class="c3"><button type="button" class="sv0" aria-label="Save this call: Learning spaces" title="Save"><i class="i i-mark" aria-hidden="true"></i></button></td>
+              </tr>
+              <tr>
+                <td class="c0"><button type="button" class="cn"><b>Emergency support after floods</b><small>Nordlicht Hilfsfonds, €10,000 to €25,000</small></button></td>
+                <td class="c1">
+                  <div class="fc">
+                    <span class="twigs sm" aria-hidden="true">
+                      <img src="../../../web/public/leaves/twig-s.webp" alt="">
+                      <img src="../../../web/public/leaves/leaf-0-fit-s.webp" alt="">
+                      <img src="../../../web/public/leaves/leaf-1-fit-s.webp" alt="">
+                      <img src="../../../web/public/leaves/leaf-2-fit-s.webp" alt="">
+                      <img src="../../../web/public/leaves/leaf-3-check-s.webp" alt="">
+                      <img src="../../../web/public/leaves/leaf-4-fit-s.webp" alt="">
+                    </span>
+                    <span>Check first</span>
+                  </div>
+                </td>
+                <td class="c2">
+                  <div class="way">
+                    <i class="trl" style="width: calc(37.31% - 34.3252px);"></i>
+                    <b class="dot" style="left: calc(37.31% - 34.3252px);">25</b>
+                    <small style="left: calc(37.31% - 34.3252px);">5 Feb</small>
+                  </div>
+                </td>
+                <td class="c3"><button type="button" class="sv0" aria-label="Save this call: Help after floods" title="Save"><i class="i i-mark" aria-hidden="true"></i></button></td>
+              </tr>
+              <tr>
+                <td class="c0"><button type="button" class="cn"><b>School meals and gardens</b><small>Stiftung Vierfeld, amount not stated</small></button></td>
+                <td class="c1">
+                  <div class="fc">
+                    <span class="twigs sm" aria-hidden="true">
+                      <img src="../../../web/public/leaves/twig-s.webp" alt="">
+                      <img src="../../../web/public/leaves/leaf-0-unknown-s.webp" alt="">
+                      <img src="../../../web/public/leaves/leaf-1-fit-s.webp" alt="">
+                      <img src="../../../web/public/leaves/leaf-2-unknown-s.webp" alt="">
+                      <img src="../../../web/public/leaves/leaf-3-fit-s.webp" alt="">
+                      <img src="../../../web/public/leaves/leaf-4-fit-s.webp" alt="">
+                    </span>
+                    <span>Not clear</span>
+                  </div>
+                </td>
+                <td class="c2">
+                  <div class="way">
+                    <i class="trl un" style="width: calc(89.55% - 82.386px);"></i>
+                    <b class="dot un" style="left: calc(89.55% - 82.386px);">60</b>
+                    <small style="left: calc(89.55% - 82.386px);">12 Mar</small>
+                  </div>
+                </td>
+                <td class="c3"><button type="button" class="sv0" aria-label="Save this call: School gardens" title="Save"><i class="i i-mark" aria-hidden="true"></i></button></td>
+              </tr>
+              <tr>
+                <td class="c0"><button type="button" class="cn"><b>Partnerships for teacher training</b><small>Pont des Savoirs, €30,000 to €80,000</small></button></td>
+                <td class="c1">
+                  <div class="fc">
+                    <span class="twigs sm" aria-hidden="true">
+                      <img src="../../../web/public/leaves/twig-s.webp" alt="">
+                      <img src="../../../web/public/leaves/leaf-0-fit-s.webp" alt="">
+                      <img src="../../../web/public/leaves/leaf-1-fit-s.webp" alt="">
+                      <img src="../../../web/public/leaves/leaf-2-fit-s.webp" alt="">
+                      <img src="../../../web/public/leaves/leaf-3-fit-s.webp" alt="">
+                      <img src="../../../web/public/leaves/leaf-4-fit-s.webp" alt="">
+                    </span>
+                    <span>Good fit</span>
+                  </div>
+                </td>
+                <td class="c2">
+                  <div class="way">
+                    <i class="trl" style="width: calc(100% - 92px);"></i>
+                    <b class="dot" style="left: calc(100% - 92px);">67</b>
+                    <small style="left: calc(100% - 92px);">19 Mar</small>
+                  </div>
+                </td>
+                <td class="c3"><span class="ns"><span class="av s" role="img" aria-label="Paul">P</span>Writing</span></td>
+              </tr>
+              <tr>
+                <td class="c0"><button type="button" class="cn"><b>Small grants for village schools</b><small>Stiftung Kieselweg, €10,000 to €15,000</small></button></td>
+                <td class="c1">
+                  <div class="fc">
+                    <span class="twigs sm" aria-hidden="true">
+                      <img src="../../../web/public/leaves/twig-s.webp" alt="">
+                      <img src="../../../web/public/leaves/leaf-0-fit-s.webp" alt="">
+                      <img src="../../../web/public/leaves/leaf-1-fit-s.webp" alt="">
+                      <img src="../../../web/public/leaves/leaf-2-fit-s.webp" alt="">
+                      <img src="../../../web/public/leaves/leaf-3-fit-s.webp" alt="">
+                      <img src="../../../web/public/leaves/leaf-4-fit-s.webp" alt="">
+                    </span>
+                    <span>Good fit</span>
+                  </div>
+                </td>
+                <td class="c2"><div class="way"><i class="trl ay"></i><b class="dot ay">Any time</b></div></td>
+                <td class="c3"><button type="button" class="sv0" aria-label="Save this call: Small grants" title="Save"><i class="i i-mark" aria-hidden="true"></i></button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section class="card tile t-places w8 h7" id="card-places" aria-label="Where you work, this week">
+        <div class="hd"><div><h2>Where you work, this week</h2></div><button type="button" class="btn w">See all</button></div>
+        <div class="two1">
+          <ul class="nl">
+            <li class="on">
+              <button type="button" class="nq" aria-expanded="true">
+                <span class="no">1</span>
+                <span><b class="ti">Heavy rain floods homes and two schools</b><small><span class="lv">Needs action</span>Local radio, Rumonge, today</small></span>
+              </button>
+              <div class="why">
+                <p>Schools in a province where you work are closed.</p>
+                <div class="cta">
+                  <button type="button" class="btn gr">One open call fits<i class="i i-arrow" aria-hidden="true"></i></button>
+                  <button type="button" class="btn w">Source</button>
+                </div>
+              </div>
+            </li>
+            <li>
+              <button type="button" class="nq" aria-expanded="false">
+                <span class="no">2</span>
+                <span><b class="ti">The second school term starts one week later</b><small>National newspaper, Gitega, yesterday</small></span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="nq" aria-expanded="false">
+                <span class="no">3</span>
+                <span><b class="ti">Prices for rice and beans go up</b><small>Market report, Bujumbura, 2 days ago</small></span>
+              </button>
+            </li>
+          </ul>
+          <div class="map" style="--a: 1.1050;">
+            <div class="mf">
+              <svg viewBox="0 0 600 543" role="img" aria-label="Map of Burundi with this week’s news">
+                <defs>
+                  <lineargradient id="ourland" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cbe7b9"></stop><stop offset="1" stop-color="#9fcc80"></stop></lineargradient>
+                </defs>
+                <path d="M-36.0,579.3 -36.0,-36.0 636.0,-36.0 636.0,579.3ZM241.9,504.5 262.8,508.2 274.2,488.3 277.8,486.0 288.3,487.5 322.8,465.6 333.6,445.1 355.4,424.3 364.7,405.6 368.5,389.5 382.9,373.0 391.4,358.2 397.1,354.6 406.9,357.8 405.0,339.0 417.4,316.4 418.2,305.2 426.4,296.5 434.9,296.1 435.8,293.1 443.3,291.2 464.1,275.7 464.4,269.9 456.2,265.3 464.5,256.4 480.4,249.5 482.5,244.8 488.4,247.8 494.6,247.1 503.2,237.5 502.0,230.6 507.2,215.3 502.6,209.9 503.8,204.5 495.1,193.0 505.5,177.8 484.9,181.1 474.1,175.8 463.9,176.8 462.0,170.8 442.0,160.0 430.7,170.0 426.5,163.4 427.4,161.0 423.5,159.9 414.5,149.5 414.0,145.5 421.4,134.0 422.2,124.9 438.2,104.6 416.3,111.5 413.7,109.1 414.6,103.5 423.8,92.9 435.0,63.0 445.2,49.2 430.7,45.4 418.6,35.5 415.2,29.5 402.8,28.5 395.9,35.7 384.2,39.6 368.4,35.5 357.0,53.2 348.2,56.1 338.4,51.0 325.1,37.5 316.9,36.5 307.1,30.6 305.1,45.1 306.7,62.3 301.9,79.1 299.6,109.3 287.3,127.4 278.5,130.7 265.5,129.1 260.0,139.2 237.6,135.3 212.0,144.0 194.5,138.8 175.5,143.9 170.6,129.6 174.9,121.0 165.4,104.9 125.2,92.3 112.3,93.2 107.3,98.1 103.5,120.2 106.5,125.7 99.1,128.7 97.2,137.2 98.9,140.8 111.0,144.0 120.0,165.9 130.8,171.3 134.9,183.4 147.1,187.0 152.3,192.8 154.0,207.1 147.7,219.5 148.3,234.3 153.6,241.7 147.4,247.4 146.0,256.9 150.1,313.4 146.0,356.5 147.9,382.7 175.5,425.8 182.9,451.4 189.9,505.2Z" fill="#ecefe8"></path>
+                <path d="M174.2,579.3 189.2,535.8 191.3,517.0 189.8,505.3M445.5,49.1 449.8,46.5 464.0,48.3 472.2,38.2 490.9,44.7 507.6,36.8 510.9,28.1 511.9,3.1 519.5,-21.7 517.7,-28.1 509.3,-36.0M504.5,-36.0 503.8,-36.0M132.2,-36.0 134.7,-15.9 133.5,-6.6 124.4,12.6 116.8,18.7 98.6,21.7 91.0,35.5 84.0,41.0 73.4,44.4 68.6,53.0 72.9,68.9 68.3,75.3 75.9,83.0 77.3,88.1 75.9,105.1 85.9,112.3 100.0,116.5 103.4,120.3" fill="none" stroke="#cfd6ca" stroke-width="1.2"></path>
+                <path class="our" d="M435.1,63.0 423.9,93.0 414.7,103.6 413.8,109.0 420.6,111.5 438.3,104.4 422.3,125.0 421.5,134.1 414.1,145.6 414.6,149.4 423.6,159.8 427.6,160.9 426.6,163.3 430.8,169.8 442.0,159.9 462.1,170.8 463.9,176.7 474.2,175.7 484.9,181.0 505.7,177.6 495.2,193.0 503.9,204.5 502.7,209.9 507.3,215.3 502.1,230.7 503.3,237.5 494.6,247.2 488.4,247.9 482.5,244.9 480.4,249.6 464.6,256.5 456.3,265.3 464.5,269.8 464.3,275.8 443.3,291.3 435.9,293.2 434.9,296.2 426.4,296.6 418.3,305.3 417.5,316.5 405.1,339.0 407.0,357.9 397.1,354.7 391.5,358.3 382.9,373.0 368.6,389.6 364.8,405.6 355.5,424.4 333.7,445.2 322.9,465.6 288.3,487.6 277.9,486.1 274.2,488.3 262.9,508.3 245.4,505.5 245.4,494.0 231.4,478.4 223.0,464.4 219.2,449.8 211.3,441.4 209.8,428.8 196.0,407.9 196.6,397.2 183.0,379.9 174.8,352.2 176.3,272.2 173.1,263.0 165.9,258.2 145.9,256.8 147.4,247.4 153.5,241.7 148.2,234.3 147.6,219.5 153.9,207.1 152.1,192.8 147.0,187.1 134.8,183.5 130.8,171.4 120.0,166.0 110.9,144.0 98.9,140.9 97.1,137.2 99.0,128.7 106.4,125.6 103.4,120.3 107.2,98.0 112.3,93.1 125.2,92.2 165.4,104.8 175.0,121.0 170.7,129.6 175.5,143.8 194.5,138.7 212.0,143.9 237.6,135.2 255.0,139.7 262.1,137.8 265.5,129.0 278.5,130.6 287.2,127.3 297.4,114.1 300.7,104.3 301.8,79.0 306.6,62.2 305.0,45.1 307.0,30.4 316.9,36.4 325.2,37.4 338.4,50.9 348.2,55.9 356.9,53.2 368.3,35.4 384.2,39.5 395.8,35.6 402.8,28.4 415.2,29.3 418.7,35.4 430.8,45.3 445.5,49.1Z" fill="url(#ourland)"></path>
+                <path d="M339.6,133.7 354.0,129.1 358.8,120.3 381.3,110.0 384.5,111.4 405.4,91.2 414.6,88.2 416.9,79.2 413.6,70.9 416.8,61.6 410.0,51.7 404.6,35.4 399.7,31.7M363.7,159.7 363.8,153.4 357.7,151.7 354.0,151.3 345.7,159.1 340.5,156.4 348.7,142.4 345.1,136.5 339.6,133.7M430.7,169.8 414.5,184.8 413.4,193.7 407.6,195.2 401.8,212.6 397.4,214.7M397.4,214.7 390.7,212.0 385.1,213.5 376.4,206.7 386.3,182.5 386.2,173.6 382.5,165.7 363.7,159.7M339.6,133.7 317.4,105.6 300.8,101.9M295.1,195.4 295.1,184.6 278.2,179.0 273.7,161.3 269.1,159.3 260.1,161.6 244.4,158.4 239.6,154.0 234.5,153.3 242.6,147.3 241.6,136.0M301.7,201.8 301.0,197.5 295.1,195.4M363.7,159.7 357.3,167.7 342.8,177.8 325.5,181.9 310.5,199.6 301.7,201.8M198.8,139.5 202.8,143.0 210.0,162.6M210.0,162.6 192.0,173.4 182.6,171.5 179.3,179.5 164.3,187.2 170.4,198.5 163.8,205.3 153.7,205.6M224.2,202.6 215.6,170.3 210.0,162.6M295.1,195.4 285.2,206.4 286.8,218.5 281.1,222.3M281.1,222.3 264.4,227.0 260.4,224.8 257.2,215.1 246.6,218.0 246.1,208.9 243.3,206.9 239.9,207.9 235.5,204.2 224.2,202.6M457.8,266.2 453.9,267.7 452.2,256.9 442.1,248.7 434.7,250.5 423.6,245.0 420.0,233.9 403.8,227.1 398.7,228.1 386.4,223.6M386.4,223.6 397.4,214.7M405.1,339.2 372.9,324.6 360.8,331.6 355.6,325.5 345.2,323.9M345.2,323.9 345.3,311.4 338.7,295.4 340.5,276.9 330.7,259.5M330.7,259.5 357.0,253.1 386.4,223.6M361.3,414.0 350.1,419.0 331.2,419.8 321.2,425.6 311.8,435.2 295.9,418.3M295.9,418.3 298.8,390.7 306.2,381.4 301.7,368.8 306.3,365.1M306.3,365.1 311.5,367.6 312.3,361.1 322.3,351.0 325.6,341.9 340.3,335.2 345.2,323.9M181.6,447.2 218.2,444.6 225.8,438.2 242.2,432.7 250.1,424.0 265.2,416.9 273.6,409.4 278.6,393.9 281.6,392.3 285.9,420.7 289.2,422.4 295.9,418.3M216.2,244.7 209.8,240.3 184.2,240.0 172.8,243.8 165.3,251.6 157.6,249.1 152.5,242.7M224.2,202.6 221.2,212.4 224.1,218.1 223.5,224.3 218.7,235.5 220.7,239.0 216.2,244.7M149.8,309.5 168.3,309.8 176.4,307.1 183.9,299.3 191.4,264.7 190.6,254.7 186.8,251.5 178.2,252.1 147.1,273.0M229.8,304.0 221.3,308.5 208.5,342.0 168.9,344.8 148.2,340.3M216.2,244.7 225.6,271.9 229.5,268.6 231.7,271.2M231.7,271.2 234.3,285.6 229.8,304.0M261.3,324.9 273.8,327.2 270.5,356.4 267.9,360.8 271.7,364.8 282.2,355.6 287.0,344.4 292.9,352.4 289.7,358.0 302.9,361.1 306.3,365.1M229.8,304.0 242.8,322.6 248.6,326.2 250.0,341.8 261.3,324.9M287.4,261.7 286.4,252.4 277.1,246.9 282.8,239.1 292.4,234.3 285.5,230.1 281.1,222.3M261.3,324.9 269.4,319.2 279.8,320.4 277.3,311.5 271.1,303.6 293.1,288.4 297.2,272.2 294.0,265.9 287.4,261.7M301.7,201.8 298.0,215.7 299.6,220.2 302.5,221.9 306.4,217.2 313.5,218.1 316.3,224.8 325.6,234.0 326.3,244.4 317.8,256.9 319.1,261.3 326.8,265.9 330.7,259.5M287.4,261.7 250.5,268.0 246.2,270.9 239.8,267.4 231.7,271.2" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1"></path>
+                <path d="M438.1,58.3 423.9,93.0 414.7,103.6 413.8,109.0 420.6,111.5 438.3,104.4 422.3,125.0 421.5,134.1 414.1,145.6 414.6,149.4 423.6,159.8 427.6,160.9 426.6,163.3 430.8,169.8 442.0,159.9 462.1,170.8 463.9,176.7 474.2,175.7 484.9,181.0 505.7,177.6 495.2,193.0 503.9,204.5 502.7,209.9 507.3,215.3 502.1,230.7 503.3,237.5 494.6,247.2 488.4,247.9 482.5,244.9 480.4,249.6 464.6,256.5 456.3,265.3 464.5,269.8 464.3,275.8 443.3,291.3 435.9,293.2 434.9,296.2 426.4,296.6 418.3,305.3 417.5,316.5 405.1,339.0 407.0,357.9 397.1,354.7 391.5,358.3 382.9,373.0 368.6,389.6 364.8,405.6 355.5,424.4 333.7,445.2 322.9,465.6 288.3,487.6 277.9,486.1 274.2,488.3 262.9,508.3 241.8,504.6 189.8,505.3 182.8,451.4 175.4,425.8 147.8,382.7 145.9,356.5 150.0,313.4 145.9,256.9 147.4,247.4 153.5,241.7 148.2,234.3 147.6,219.5 153.9,207.1 152.1,192.8 147.0,187.1 134.8,183.5 130.8,171.4 120.0,166.0 110.9,144.0 98.9,140.9 97.1,137.2 99.0,128.7 106.4,125.6 103.4,120.3 107.2,98.0 112.3,93.1 125.2,92.2 165.4,104.8 175.0,121.0 170.7,129.6 175.5,143.8 194.5,138.7 212.0,143.9 237.6,135.2 255.0,139.7 262.1,137.8 265.5,129.0 278.5,130.6 287.2,127.3 297.4,114.1 300.7,104.3 301.8,79.0 306.6,62.2 305.0,45.1 307.0,30.4 316.9,36.4 325.2,37.4 338.4,50.9 348.2,55.9 356.9,53.2 368.3,35.4 380.6,39.7 388.4,38.6 406.4,27.4 415.2,29.3 418.7,35.4 430.8,45.3 445.5,49.1Z" fill="none" stroke="#fff" stroke-width="2.4"></path>
+                <path d="M122.1,579.3 125.1,542.0 130.7,531.7 133.0,519.4 135.2,516.5 138.7,516.6 144.7,520.0 144.4,497.9 148.3,487.5 157.6,431.6 153.4,415.5 152.0,415.5 140.3,455.8 135.1,465.5 133.7,478.7 130.7,482.7 109.3,473.5 115.2,462.9 123.3,455.0 123.0,444.4 118.4,438.4 121.4,431.5 119.7,414.2 123.3,391.4 121.4,386.6 123.4,375.5 127.6,367.3 121.4,354.6 129.0,338.3 133.7,333.8 129.9,277.4 131.7,267.9 136.7,260.4 145.8,256.8 156.3,256.5 165.9,258.2 173.1,263.0 176.3,272.2 174.8,352.2 183.0,379.9 196.6,397.2 196.0,407.9 209.8,428.8 211.3,441.4 219.2,449.8 223.0,464.4 231.4,478.4 245.4,494.0 244.4,518.6 233.9,579.3ZM170.1,-26.8 171.6,-22.2 170.1,-17.6 167.6,-22.4 164.0,-23.8 161.0,-11.7 158.5,-13.7 159.6,-22.3 155.2,-17.9 155.1,-10.7 160.4,-6.1 161.0,-2.4 156.1,-7.1 149.9,-6.8 145.8,-2.6 147.5,3.9 143.0,3.3 140.7,5.7 141.3,14.5 144.4,12.8 143.6,16.0 141.2,17.0 135.2,14.5 126.0,32.6 127.6,23.6 121.4,31.3 118.4,29.6 112.8,45.6 109.3,47.9 113.8,38.9 110.5,25.0 106.2,23.6 103.1,26.8 99.2,38.6 78.8,50.9 72.0,66.2 65.0,64.6 63.3,55.4 64.8,43.0 91.0,29.0 93.9,18.7 94.0,14.5 80.3,29.2 74.2,32.6 82.0,22.0 83.5,16.2 80.4,9.8 75.7,16.0 72.6,14.5 69.7,17.5 71.2,9.8 68.5,6.0 72.6,0.6 69.7,-2.4 75.3,-3.4 77.3,-6.7 75.1,-9.3 68.1,-8.5 92.7,-28.2 90.4,-36.0 113.0,-36.0 106.2,-20.6 103.2,-7.0 95.6,5.2 101.7,3.9 100.9,7.1 103.2,9.8 106.2,8.3 103.4,12.2 103.2,17.5 108.1,18.3 120.9,9.0 119.9,-1.3 124.3,-10.2 116.9,-25.1 125.3,-32.1 124.9,-36.0 179.6,-36.0 180.3,-28.6 177.7,-31.4ZM81.1,-35.9 80.1,-32.3 75.7,-28.2 75.2,-36.0Z" fill="#dbe6e1" stroke="#c3d2cb" stroke-width=".8"></path>
+              </svg>
+              <button type="button" class="pin now" aria-pressed="true" style="left: 32.93%; top: 73.49%;"><span class="no">1</span>Rumonge</button>
+              <button type="button" class="pin" aria-pressed="false" style="left: 51.15%; top: 51.05%;"><span class="no">2</span>Gitega</button>
+              <button type="button" class="pin lf0" aria-pressed="false" style="left: 30.04%; top: 49.29%;"><span class="no">3</span>Bujumbura</button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="card tile t-rate w4 h4" id="card-rate" aria-label="Exchange rate">
+        <div class="hd"><div><h2>Exchange rate</h2></div></div>
+        <div class="rt"><span class="big">3,447.2</span><small>BIF for 1 EUR</small></div>
+        <div class="cv"><label><input inputmode="numeric" aria-label="Amount in euros" value="500">€</label><span>= 1,723,600 BIF</span></div>
+        <svg class="spk" viewBox="0 0 400 62" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 62L0.0 50.0L13.8 48.1L27.6 49.0L41.4 44.2L55.2 40.3L69.0 42.2L82.8 37.3L96.6 33.4L110.3 34.4L124.1 35.4L137.9 30.5L151.7 27.6L165.5 29.5L179.3 24.7L193.1 22.7L206.9 25.6L220.7 21.7L234.5 17.8L248.3 18.8L262.1 20.8L275.9 16.9L289.7 14.9L303.4 17.8L317.2 13.9L331.0 13.0L344.8 15.9L358.6 14.9L372.4 13.0L386.2 12.0L400.0 12.0L400 62Z" fill="#e3f0da"></path>
+          <path d="M0.0 50.0L13.8 48.1L27.6 49.0L41.4 44.2L55.2 40.3L69.0 42.2L82.8 37.3L96.6 33.4L110.3 34.4L124.1 35.4L137.9 30.5L151.7 27.6L165.5 29.5L179.3 24.7L193.1 22.7L206.9 25.6L220.7 21.7L234.5 17.8L248.3 18.8L262.1 20.8L275.9 16.9L289.7 14.9L303.4 17.8L317.2 13.9L331.0 13.0L344.8 15.9L358.6 14.9L372.4 13.0L386.2 12.0L400.0 12.0" fill="none" stroke="#3d8420" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linejoin="round"></path>
+        </svg>
+      </section>
+      <section class="card tile t-node w4 h3" id="card-node" aria-label="Your own server">
+        <img src="../../../web/public/scenes/own-server-small.webp" alt="">
+        <div class="nd"><h2>Your own server</h2><span class="on1"><i></i>Connected</span><p>3 reports translated this week.</p></div>
+        <button type="button" class="go" aria-label="Open your server"><i class="i i-arrow" aria-hidden="true"></i></button>
+      </section>
+      <section class="card tile t-money w7 h6" id="card-money" aria-label="Asked for and granted">
+        <div class="hd">
+          <div><h2>Asked for and granted</h2></div>
+          <div class="keys"><span><i class="m0"></i>Asked for</span><span><i class="m1"></i>Granted</span><span><i class="m2"></i>Waiting</span></div>
+        </div>
+        <div class="mw">
+          <div class="ml"><span class="big">43%</span><p>of what you asked for was granted</p></div>
+          <div class="mb">
+            <div title="Q1 2025: €30,000 asked for, €0 granted">
+              <span class="q" style="height: 29.3%;"><i class="w" style="height: 0%;"></i><i class="a" style="height: 0%;"></i></span>
+              <span class="x">2025</span>
+            </div>
+            <div title="Q2 2025: €45,000 asked for, €25,000 granted">
+              <span class="q" style="height: 44%;"><i class="w" style="height: 0%;"></i><i class="a" style="height: 55.5556%;"></i></span>
+              <span class="x"></span>
+            </div>
+            <div title="Q3 2025: €20,000 asked for, €20,000 granted">
+              <span class="q" style="height: 19.5%;"><i class="w" style="height: 0%;"></i><i class="a" style="height: 100%;"></i></span>
+              <span class="x"></span>
+            </div>
+            <div title="Q4 2025: €60,000 asked for, €0 granted">
+              <span class="q" style="height: 58.6%;"><i class="w" style="height: 0%;"></i><i class="a" style="height: 0%;"></i></span>
+              <span class="x"></span>
+            </div>
+            <div class="y" title="Q1 2026: €38,000 asked for, €38,000 granted">
+              <span class="q" style="height: 37.1%;"><i class="w" style="height: 0%;"></i><i class="a" style="height: 100%;"></i></span>
+              <span class="x">2026</span>
+            </div>
+            <div class="y" title="Q2 2026: €64,000 asked for, €20,000 granted">
+              <span class="q" style="height: 62.5%;"><i class="w" style="height: 0%;"></i><i class="a" style="height: 31.25%;"></i></span>
+              <span class="x"></span>
+            </div>
+            <div class="y" title="Q3 2026: €52,000 asked for, €0 granted">
+              <span class="q" style="height: 50.8%;"><i class="w" style="height: 0%;"></i><i class="a" style="height: 0%;"></i></span>
+              <span class="x"></span>
+            </div>
+            <div class="y" title="Q4 2026: €88,000 asked for, €46,000 granted">
+              <span class="q" style="height: 86%;"><i class="w" style="height: 34.0909%;"></i><i class="a" style="height: 52.2727%;"></i></span>
+              <span class="x"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="card tile t-letter w5 h6" id="card-letter" aria-label="Friday letter">
+        <img class="dv" src="../../../web/public/scenes/dove-4.webp" alt="">
+        <div class="hd"><div><h2>Friday letter</h2><p>Draft for Friday 15 January</p></div></div>
+        <div class="sheet">
+          <ul>
+            <li><span>Rain closed two schools in Rumonge.</span></li>
+            <li><span>One new funding call fits us well.</span></li>
+            <li><span>The school in Ngozi gets a new roof.</span></li>
+          </ul>
+        </div>
+        <div class="cta">
+          <button type="button" class="btn w">Read and change</button>
+          <button type="button" class="btn">Send now<i class="i i-send" aria-hidden="true"></i></button>
+        </div>
+      </section>
+    </main>
+    <footer class="foot"><span>Example data. The calls, funders and news stories are made up.</span></footer>
+  </div>
+</div>
+</body>
+</html>
