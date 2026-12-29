@@ -1,0 +1,199 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+@import "react-grid-layout/css/styles.css";
+@import "react-resizable/css/styles.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-metadata: var(--metadata);
+  --color-signal-red: var(--signal-red);
+  --color-signal-yellow: var(--signal-yellow);
+  --color-signal-green: var(--signal-green);
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  --radius: 0.75rem;
+
+  /* AidSignal tokens */
+  --background: oklch(0.985 0.003 95);     /* #FAFAF8 warm off-white */
+  --foreground: oklch(0.20 0.01 260);
+  --card: oklch(1 0 0);                    /* #FFFFFF */
+  --card-foreground: oklch(0.20 0.01 260);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.20 0.01 260);
+
+  /* Accent: deep teal #0F766E */
+  --primary: oklch(0.51 0.084 184);
+  --primary-foreground: oklch(0.99 0 0);
+  --accent: oklch(0.51 0.084 184);
+  --accent-foreground: oklch(0.99 0 0);
+
+  --secondary: oklch(0.96 0.005 95);
+  --secondary-foreground: oklch(0.20 0.01 260);
+  --muted: oklch(0.96 0.005 95);
+  --muted-foreground: oklch(0.55 0.015 260);  /* metadata #6B7280-ish */
+  --metadata: oklch(0.55 0.015 260);
+
+  --destructive: oklch(0.58 0.22 27);
+  --destructive-foreground: oklch(0.99 0 0);
+
+  --border: oklch(0.92 0.005 95);          /* #E5E5E0 */
+  --input: oklch(0.92 0.005 95);
+  --ring: oklch(0.51 0.084 184);
+
+  /* Traffic-light — reserved for traffic-light system only */
+  --signal-red: #DC2626;
+  --signal-yellow: #D97706;
+  --signal-green: #059669;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html, body {
+    font-family: var(--font-sans);
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-size: 14px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+}
+
+/* ----- Subtle landing-page motion ----- */
+@keyframes canopy-float-a {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50%      { transform: translate3d(0, -10px, 0); }
+}
+@keyframes canopy-float-b {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50%      { transform: translate3d(0, 8px, 0); }
+}
+@keyframes canopy-rise {
+  0%   { opacity: 0; transform: translate3d(0, 14px, 0); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes canopy-scale-in {
+  0%   { opacity: 0; transform: scale(0.985); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes canopy-pulse-ring {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(15,118,110,0.0); }
+  50%      { box-shadow: 0 0 0 6px rgba(15,118,110,0.10); }
+}
+@keyframes canopy-intro-umbrella {
+  0%   { opacity: 0; transform: scale(0.08); }
+  20%  { opacity: 1; transform: scale(0.22); }
+  42%  { opacity: 1; transform: scale(1); }
+  86%  { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.08); }
+}
+@keyframes canopy-intro-halo {
+  0%   { opacity: 0; transform: translate3d(-50%, -50%, 0) scale(0.08); }
+  20%  { opacity: 0.22; transform: translate3d(-50%, -50%, 0) scale(0.22); }
+  42%  { opacity: 0.58; transform: translate3d(-50%, -50%, 0) scale(1); }
+  86%  { opacity: 0.58; transform: translate3d(-50%, -50%, 0) scale(1); }
+  100% { opacity: 0; transform: translate3d(-50%, -50%, 0) scale(1.08); }
+}
+@keyframes canopy-intro-exit {
+  0%   { opacity: 1; visibility: visible; }
+  100% { opacity: 0; visibility: hidden; }
+}
+
+.canopy-logo-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 46%, #1D4B43 0%, #102824 42%, #0D211E 100%);
+  animation: canopy-intro-exit 600ms ease 2000ms both;
+}
+.canopy-logo-intro__content {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+.canopy-logo-intro__halo {
+  position: absolute;
+  top: min(44vw, 260px);
+  left: 50%;
+  width: min(100vw, 600px);
+  aspect-ratio: 1;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.22) 0%, rgba(214, 245, 232, 0.10) 38%, rgba(214, 245, 232, 0) 72%);
+  filter: blur(26px);
+  pointer-events: none;
+  animation: canopy-intro-halo 2600ms cubic-bezier(0.2, 0.75, 0.2, 1) both;
+}
+.canopy-logo-intro__umbrella {
+  width: min(88vw, 520px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  animation: canopy-intro-umbrella 2600ms cubic-bezier(0.2, 0.75, 0.2, 1) both;
+}
+.canopy-logo-intro__umbrella svg {
+  width: 100%;
+  height: 100%;
+}
+.canopy-logo-intro--exit {
+  animation-delay: 0ms;
+}
+
+@utility float-a {
+  animation: canopy-float-a 9s ease-in-out infinite;
+}
+@utility float-b {
+  animation: canopy-float-b 11s ease-in-out infinite;
+}
+@utility canopy-rise {
+  animation: canopy-rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@utility canopy-scale-in {
+  animation: canopy-scale-in 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@utility pulse-ring {
+  animation: canopy-pulse-ring 3.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .float-a, .float-b, .canopy-rise, .canopy-scale-in, .pulse-ring,
+  .canopy-logo-intro, .canopy-logo-intro__halo, .canopy-logo-intro__umbrella {
+    animation: none !important;
+  }
+}
