@@ -5,14 +5,46 @@ This is the start of the new web app. It holds everything that is shared by all 
 | File | What it does |
 | --- | --- |
 | `canopy.css` | The styles of the design. All colours, corners and fonts are tokens in the first lines |
+| `words/` | All labels in English, German and French |
+| `language.ts` | Labels, money and dates in the language of the person |
 | `types.ts` | The types of all answers. Made by `scripts/export.py`, never edited by hand |
 | `api.ts` | The only file that talks to the backend |
+| `cards.ts` | The nine cards of the home page and their sizes |
+| `map.ts` | Puts the pins and their names on the map |
 | `CallsCard.tsx`, `useAnswer.ts` | One finished card in React with loading and error state, as a pattern for the other eight |
+| `public/fonts/` | The font |
 | `public/logo/` | The logo, the app icon and the small icon for the browser tab |
 | `public/leaves/` | The five leaves that rate a call |
+| `public/maps/` | The shapes for the news map |
 | `public/scenes/` | The pictures: places, own server, first questions, empty screens |
 
-The font is [Urbanist](https://fonts.google.com/specimen/Urbanist).
+The markup of every screen is ready in [`docs/design`](../docs/design/README.md).
+
+## The font
+
+The font is Urbanist. It has an open licence (`public/fonts/OFL.txt`) and comes from our own server:
+
+```html
+<link rel="stylesheet" href="/fonts/urbanist.css">
+```
+
+Do not load it from Google. That would send the address of every visitor to Google.
+
+## The words
+
+```ts
+const { t, money, date } = language("en");
+t("tasks.count", { done: 1, total: 4 });  // 1 of 4 done
+t("calls.inDays", { count: 3 });          // 3 days
+money(20000, "EUR");                      // €20,000
+date("2027-01-22");                       // 22 Jan
+```
+
+`{{name}}` in a label is a value from the page. Two endings, `_one` and `_other`, are the forms for one and for many. All three files have the same names, and a test checks it. Names of countries, dates and money come from the browser, so they are not in the files.
+
+## The maps
+
+`org.map` in the answer of the API names the file. `spotOn()` turns the place of a story into a point on the map, and `nameSides()` finds the side of the pin with room for its name. The shapes come from [Natural Earth](https://www.naturalearthdata.com) and are free to use.
 
 ## The leaves
 

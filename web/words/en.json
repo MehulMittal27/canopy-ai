@@ -1,0 +1,338 @@
+{
+  "menu": {
+    "label": "Main menu",
+    "home": "Home",
+    "funding": "Funding",
+    "news": "News",
+    "applications": "Applications",
+    "ngo": "Our NGO"
+  },
+  "top": {
+    "switchNgo": "Switch NGO",
+    "addNgo": "Add an NGO",
+    "search": "Search",
+    "searchHelp": "Search calls and news",
+    "sources": "{{answered}} of {{total}} sources read at {{time}}",
+    "language": "Language",
+    "notifications": "Notifications",
+    "close": "Close"
+  },
+  "home": {
+    "morning": "Good\u00a0morning, {{name}}.",
+    "evening": "Good\u00a0evening, {{name}}.",
+    "openBest": "Open the best call",
+    "arrange": "Arrange",
+    "arrangeLabel": "Arrange cards",
+    "arrangeHelp": "Drag a card to move it. Pull its corner to change its size.",
+    "done": "Done",
+    "reset": "Reset",
+    "moveEarlier": "Move earlier: {{card}}",
+    "moveLater": "Move later: {{card}}",
+    "changeSize": "Change size: {{card}}",
+    "removeCard": "Remove: {{card}}",
+    "cardFailed": "This card did not load. The others still work."
+  },
+  "tasks": {
+    "title": "Needs you today",
+    "count": "{{done}} of {{total}} done",
+    "today": "today",
+    "by": "by {{date}}",
+    "tick": "Mark as done: {{task}}",
+    "open": "Open: {{task}}"
+  },
+  "numbers": {
+    "label": "Key numbers",
+    "fit_one": "call fits you",
+    "fit_other": "calls fit you",
+    "nextDeadline_one": "day to the next deadline",
+    "nextDeadline_other": "days to the next deadline",
+    "granted": "granted in 12 months",
+    "sources": "sources answered",
+    "partOf": "{{part}} of {{total}}"
+  },
+  "calls": {
+    "title": "Funding calls and their deadlines",
+    "all": "All calls",
+    "call": "Call",
+    "fit": "Fit",
+    "days": "Days",
+    "next": "Next step",
+    "anyTime": "Any time",
+    "anyTimeLong": "Apply any time",
+    "save": "Save",
+    "inDays_one": "{{count}} day",
+    "inDays_other": "{{count}} days",
+    "daysLeft": "days left"
+  },
+  "rating": {
+    "fit": "Good fit",
+    "check": "Check first",
+    "unknown": "Not clear",
+    "nofit": "Not a fit"
+  },
+  "criterion": {
+    "country": "Country",
+    "theme": "Theme",
+    "amount": "Amount",
+    "who": "Who can apply",
+    "time": "Deadline"
+  },
+  "result": {
+    "fit": "fits",
+    "check": "please check",
+    "unknown": "not stated",
+    "nofit": "does not fit"
+  },
+  "reason": {
+    "country": {
+      "fit": "The country is on the list.",
+      "unknown": "The call names no countries."
+    },
+    "theme": {
+      "fit": "It matches your work.",
+      "check": "Only a part matches your work."
+    },
+    "amount": {
+      "fit": "It is inside your range.",
+      "check": "A part is above your range.",
+      "nofit": "The smallest grant is above your limit.",
+      "unknown": "The call names no amount."
+    },
+    "who": {
+      "fit": "Organisations like yours can apply.",
+      "check": "Read the conditions for applicants first.",
+      "nofit": "Only universities can apply."
+    },
+    "time": {
+      "fit": "There is enough time to apply.",
+      "check": "You asked for at least {{days}}\u00a0days."
+    }
+  },
+  "criterionResult": "{{criterion}}: {{result}}",
+  "leaves": "{{count}} of 5 criteria fit",
+  "step": {
+    "deciding": "Deciding",
+    "writing": "Writing",
+    "sent": "Sent",
+    "granted": "Granted"
+  },
+  "amount": {
+    "range": "{{min}} to {{max}}",
+    "upTo": "up to {{max}}",
+    "notStated": "amount not stated"
+  },
+  "ago": {
+    "today": "today",
+    "yesterday": "yesterday",
+    "days": "{{count}} days ago"
+  },
+  "news": {
+    "title": "Where you work, this week",
+    "seeAll": "See all",
+    "all": "All",
+    "map": "Map of {{countries}} with this week’s news",
+    "callFits": "One open call fits",
+    "source": "Source",
+    "none": "No news from here this week.",
+    "level": {
+      "now": "Needs action",
+      "watch": "Good to know",
+      "info": "For information"
+    },
+    "topic": {
+      "emergency": "Emergency",
+      "education": "Education",
+      "rules": "Rules",
+      "health": "Health",
+      "climate": "Weather",
+      "community": "Community"
+    }
+  },
+  "rate": {
+    "title": "Exchange rate",
+    "unit": "{{quote}} for 1 {{base}}",
+    "amount": "Amount in {{currency}}"
+  },
+  "server": {
+    "title": "Your own server",
+    "connected": "Connected",
+    "done_one": "{{count}} report translated this week.",
+    "done_other": "{{count}} reports translated this week.",
+    "help": "Reports and emails never leave it.",
+    "open": "Open your server",
+    "notConnected": "Not connected yet",
+    "notConnectedHelp": "Translate reports there. Nothing leaves your server.",
+    "whatIsNeeded": "See what is needed"
+  },
+  "money": {
+    "title": "Asked for and granted",
+    "asked": "Asked for",
+    "granted": "Granted",
+    "waiting": "Waiting",
+    "share": "of what you asked for was granted",
+    "bar": "{{quarter}}: {{asked}} asked for, {{granted}} granted"
+  },
+  "letter": {
+    "title": "Friday letter",
+    "draft": "Draft for {{date}}",
+    "change": "Read and change",
+    "send": "Send now",
+    "sent": "The letter is on its way to: {{readers}}."
+  },
+  "funding": {
+    "help": "Sorted by deadline. The leaves show which of your criteria fit.",
+    "open": "Open calls",
+    "fitYou": "of {{count}} fit you",
+    "lookFor": "What we look for",
+    "change": "Change"
+  },
+  "call": {
+    "back": "All calls",
+    "save": "Save this call",
+    "saved": "We are on it",
+    "savedHelp": "Saved. Canopy reminds you 14, 7 and 2\u00a0days before the deadline.",
+    "share": "Share",
+    "source": "Source: text of the call, page {{page}}. Read today at {{time}}.",
+    "way": "Your way to the deadline",
+    "decide": "Decide together",
+    "write": "Draft and budget ready",
+    "check": "Last check",
+    "deadline": "Deadline",
+    "noDeadline": "This call has no deadline. Canopy reminds you once a month.",
+    "notes": "Team notes",
+    "writeNote": "Write a note for the team",
+    "addNote": "Add"
+  },
+  "share": {
+    "title": "Who should see this?",
+    "everyone": "Everyone",
+    "note": "Your note",
+    "noteHelp": "What should they look at?",
+    "send": "Send",
+    "cancel": "Cancel",
+    "sent": "Sent to {{name}}."
+  },
+  "applications": {
+    "next": "Next step",
+    "open": "Open",
+    "asked": "{{amount}} asked for",
+    "granted": "{{amount}} granted",
+    "empty": "Nothing here yet."
+  },
+  "ngo": {
+    "look": "Look",
+    "criteria": "Criteria",
+    "sources": "Sources",
+    "team": "Team",
+    "server": "Own server",
+    "picture": "Home picture",
+    "pictureHelp": "Canopy should feel like your own place. Everyone in your NGO sees what you choose here.",
+    "pictureNames": {
+      "auto": "With the time of day",
+      "lake-morning": "Tree in the morning",
+      "lake-evening": "Tree in the evening",
+      "village": "Village",
+      "savanna": "Savanna",
+      "mountains": "Mountains",
+      "own": "Your own photo"
+    },
+    "readyAt": "Ready at",
+    "readyAtHelp": "Canopy reads your sources during the night.",
+    "languageHelp": "News and calls are translated for you.",
+    "cardsHelp": "Move, resize or remove the cards on your home page.",
+    "criteriaHelp": "These answers decide what Canopy brings you.",
+    "minDays": "At least {{count}} days to apply",
+    "sourceRead": "read today at {{time}}",
+    "sourceFailed": "not reachable since yesterday",
+    "sourceOff": "switched off",
+    "admin": "Admin",
+    "editor": "Editor",
+    "invite": "Invite a colleague",
+    "inviteHelp": "They see the same calls, news and notes."
+  },
+  "state": {
+    "loading": "The letters are on their way",
+    "loadingHelp": "Canopy is reading {{count}} sources. This takes about a minute.",
+    "empty": "This seat is still free",
+    "emptyHelp": "No call matches this choice today. Canopy looks again tomorrow at {{time}}.",
+    "showAll": "Show all calls",
+    "error": "The light went out",
+    "errorHelp": "Canopy cannot reach its server. Your applications are safe. Please try again in a minute.",
+    "tryAgain": "Try again"
+  },
+  "login": {
+    "title": "Welcome back",
+    "help": "Your NGO’s morning is ready.",
+    "email": "Email",
+    "password": "Password",
+    "button": "Log in",
+    "forgot": "Forgot your password?",
+    "newHere": "New here? Bring your NGO"
+  },
+  "start": {
+    "count": "Question {{step}} of 5",
+    "back": "Back",
+    "next": "Next",
+    "finish": "Open my home page",
+    "country": {
+      "title": "Where do you work?",
+      "help": "Choose one country or many."
+    },
+    "theme": {
+      "title": "What do you work on?",
+      "help": "Choose what matters most to you.",
+      "options": [
+        "Schools",
+        "Health",
+        "Water",
+        "Animals",
+        "Food",
+        "Climate",
+        "Women’s rights",
+        "Refugees"
+      ]
+    },
+    "amount": {
+      "title": "How much do you need for a project?",
+      "help": "Canopy hides nothing. Calls outside this range get a brown leaf.",
+      "options": [
+        "up to €10,000",
+        "€10,000 to €50,000",
+        "€50,000 to €100,000",
+        "more than €100,000"
+      ]
+    },
+    "who": {
+      "title": "Who are you?",
+      "help": "Many calls are open only to certain organisations.",
+      "options": [
+        "German e.V.",
+        "Austrian association",
+        "Swiss association",
+        "French association",
+        "Local NGO"
+      ]
+    },
+    "time": {
+      "title": "How long do you need to apply?",
+      "help": "Canopy warns you when a deadline is closer than this.",
+      "options": [
+        "1 week",
+        "2 weeks",
+        "4 weeks",
+        "8 weeks"
+      ]
+    },
+    "ready": {
+      "title": "Your place is ready",
+      "help": "Canopy reads your sources tonight. The first letters arrive tomorrow at {{time}}."
+    }
+  },
+  "picture": {
+    "lake-morning": "Neighbours sit together under a large old tree by a lake",
+    "lake-evening": "Neighbours sit together by lantern light under a large old tree",
+    "village": "A village place with a house, a large tree and people in a circle",
+    "savanna": "A piece of savanna with animals and a small clinic",
+    "mountains": "A mountain village with green terraces"
+  }
+}

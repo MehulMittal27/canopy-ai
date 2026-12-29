@@ -1,0 +1,338 @@
+{
+  "menu": {
+    "label": "Menu principal",
+    "home": "Accueil",
+    "funding": "Financements",
+    "news": "Actualités",
+    "applications": "Demandes",
+    "ngo": "Notre ONG"
+  },
+  "top": {
+    "switchNgo": "Changer d’ONG",
+    "addNgo": "Ajouter une ONG",
+    "search": "Chercher",
+    "searchHelp": "Chercher un appel ou une actualité",
+    "sources": "{{answered}} sources sur {{total}} lues à {{time}}",
+    "language": "Langue",
+    "notifications": "Notifications",
+    "close": "Fermer"
+  },
+  "home": {
+    "morning": "Bonjour {{name}}.",
+    "evening": "Bonsoir {{name}}.",
+    "openBest": "Voir le meilleur appel",
+    "arrange": "Organiser",
+    "arrangeLabel": "Organiser les cartes",
+    "arrangeHelp": "Glissez une carte pour la déplacer. Tirez son coin pour changer sa taille.",
+    "done": "Terminé",
+    "reset": "Réinitialiser",
+    "moveEarlier": "Avancer\u00a0: {{card}}",
+    "moveLater": "Reculer\u00a0: {{card}}",
+    "changeSize": "Changer la taille\u00a0: {{card}}",
+    "removeCard": "Retirer\u00a0: {{card}}",
+    "cardFailed": "Cette carte ne s’est pas chargée. Les autres fonctionnent."
+  },
+  "tasks": {
+    "title": "À faire aujourd’hui",
+    "count": "{{done}} sur {{total}} fait",
+    "today": "aujourd’hui",
+    "by": "d’ici {{date}}",
+    "tick": "Marquer comme fait\u00a0: {{task}}",
+    "open": "Ouvrir\u00a0: {{task}}"
+  },
+  "numbers": {
+    "label": "Chiffres clés",
+    "fit_one": "appel vous convient",
+    "fit_other": "appels vous conviennent",
+    "nextDeadline_one": "jour avant la prochaine échéance",
+    "nextDeadline_other": "jours avant la prochaine échéance",
+    "granted": "accordés en 12 mois",
+    "sources": "sources ont répondu",
+    "partOf": "{{part}} sur {{total}}"
+  },
+  "calls": {
+    "title": "Les appels et leurs échéances",
+    "all": "Tous les appels",
+    "call": "Appel",
+    "fit": "Convient",
+    "days": "Jours",
+    "next": "Étape suivante",
+    "anyTime": "À tout moment",
+    "anyTimeLong": "Candidature à tout moment",
+    "save": "Garder",
+    "inDays_one": "{{count}} jour",
+    "inDays_other": "{{count}} jours",
+    "daysLeft": "jours restants"
+  },
+  "rating": {
+    "fit": "Convient",
+    "check": "À vérifier",
+    "unknown": "Pas clair",
+    "nofit": "Ne convient pas"
+  },
+  "criterion": {
+    "country": "Pays",
+    "theme": "Thème",
+    "amount": "Montant",
+    "who": "Qui peut postuler",
+    "time": "Échéance"
+  },
+  "result": {
+    "fit": "convient",
+    "check": "à vérifier",
+    "unknown": "non précisé",
+    "nofit": "ne convient pas"
+  },
+  "reason": {
+    "country": {
+      "fit": "Le pays est sur la liste.",
+      "unknown": "L’appel ne nomme aucun pays."
+    },
+    "theme": {
+      "fit": "Il correspond à votre travail.",
+      "check": "Une partie seulement correspond."
+    },
+    "amount": {
+      "fit": "Le montant est dans votre fourchette.",
+      "check": "Une partie dépasse votre fourchette.",
+      "nofit": "La plus petite subvention dépasse votre limite.",
+      "unknown": "L’appel ne donne aucun montant."
+    },
+    "who": {
+      "fit": "Les organisations comme la vôtre peuvent postuler.",
+      "check": "Lisez d’abord les conditions.",
+      "nofit": "Seules les universités peuvent postuler."
+    },
+    "time": {
+      "fit": "Il reste assez de temps pour postuler.",
+      "check": "Vous vouliez au moins {{days}}\u00a0jours."
+    }
+  },
+  "criterionResult": "{{criterion}}\u00a0: {{result}}",
+  "leaves": "{{count}} critères sur 5 conviennent",
+  "step": {
+    "deciding": "En réflexion",
+    "writing": "En rédaction",
+    "sent": "Envoyé",
+    "granted": "Accordé"
+  },
+  "amount": {
+    "range": "{{min}} à {{max}}",
+    "upTo": "jusqu’à {{max}}",
+    "notStated": "montant non précisé"
+  },
+  "ago": {
+    "today": "aujourd’hui",
+    "yesterday": "hier",
+    "days": "il y a {{count}} jours"
+  },
+  "news": {
+    "title": "Là où vous travaillez, cette semaine",
+    "seeAll": "Tout voir",
+    "all": "Tous",
+    "map": "Carte\u00a0: {{countries}}, avec les actualités de la semaine",
+    "callFits": "Un appel ouvert convient",
+    "source": "Source",
+    "none": "Pas d’actualité d’ici cette semaine.",
+    "level": {
+      "now": "À traiter",
+      "watch": "Bon à savoir",
+      "info": "Pour information"
+    },
+    "topic": {
+      "emergency": "Urgence",
+      "education": "Éducation",
+      "rules": "Règles",
+      "health": "Santé",
+      "climate": "Météo",
+      "community": "Communauté"
+    }
+  },
+  "rate": {
+    "title": "Taux de change",
+    "unit": "{{quote}} pour 1 {{base}}",
+    "amount": "Montant en {{currency}}"
+  },
+  "server": {
+    "title": "Votre propre serveur",
+    "connected": "Connecté",
+    "done_one": "{{count}} rapport traduit cette semaine.",
+    "done_other": "{{count}} rapports traduits cette semaine.",
+    "help": "Rapports et e-mails n’en sortent jamais.",
+    "open": "Ouvrir votre serveur",
+    "notConnected": "Pas encore connecté",
+    "notConnectedHelp": "Traduisez-y vos rapports. Rien ne sort de votre serveur.",
+    "whatIsNeeded": "Voir ce qu’il faut"
+  },
+  "money": {
+    "title": "Demandé et accordé",
+    "asked": "Demandé",
+    "granted": "Accordé",
+    "waiting": "En attente",
+    "share": "du montant demandé a été accordé",
+    "bar": "{{quarter}}\u00a0: {{asked}} demandés, {{granted}} accordés"
+  },
+  "letter": {
+    "title": "La lettre du vendredi",
+    "draft": "Brouillon pour le {{date}}",
+    "change": "Lire et modifier",
+    "send": "Envoyer",
+    "sent": "La lettre part vers\u00a0: {{readers}}."
+  },
+  "funding": {
+    "help": "Triés par échéance. Les feuilles montrent quels critères conviennent.",
+    "open": "Appels ouverts",
+    "fitYou": "sur {{count}} conviennent",
+    "lookFor": "Ce que nous cherchons",
+    "change": "Modifier"
+  },
+  "call": {
+    "back": "Tous les appels",
+    "save": "Garder cet appel",
+    "saved": "On s’en occupe",
+    "savedHelp": "Gardé. Canopy vous prévient 14, 7 et 2\u00a0jours avant l’échéance.",
+    "share": "Partager",
+    "source": "Source\u00a0: texte de l’appel, page {{page}}. Lu aujourd’hui à {{time}}.",
+    "way": "Votre chemin jusqu’à l’échéance",
+    "decide": "Décider ensemble",
+    "write": "Brouillon et budget prêts",
+    "check": "Dernière vérification",
+    "deadline": "Échéance",
+    "noDeadline": "Cet appel n’a pas d’échéance. Canopy vous le rappelle une fois par mois.",
+    "notes": "Notes de l’équipe",
+    "writeNote": "Écrire une note pour l’équipe",
+    "addNote": "Ajouter"
+  },
+  "share": {
+    "title": "Qui doit voir cet appel\u00a0?",
+    "everyone": "Tous",
+    "note": "Votre note",
+    "noteHelp": "Que faut-il regarder\u00a0?",
+    "send": "Envoyer",
+    "cancel": "Annuler",
+    "sent": "Envoyé à {{name}}."
+  },
+  "applications": {
+    "next": "Étape suivante",
+    "open": "Ouvrir",
+    "asked": "{{amount}} demandés",
+    "granted": "{{amount}} accordés",
+    "empty": "Rien ici pour l’instant."
+  },
+  "ngo": {
+    "look": "Apparence",
+    "criteria": "Critères",
+    "sources": "Sources",
+    "team": "Équipe",
+    "server": "Serveur",
+    "picture": "Image d’accueil",
+    "pictureHelp": "Canopy doit être comme chez vous. Toute votre ONG voit ce que vous choisissez ici.",
+    "pictureNames": {
+      "auto": "Selon l’heure",
+      "lake-morning": "L’arbre le matin",
+      "lake-evening": "L’arbre le soir",
+      "village": "Village",
+      "savanna": "Savane",
+      "mountains": "Montagnes",
+      "own": "Votre propre photo"
+    },
+    "readyAt": "Prêt à",
+    "readyAtHelp": "Canopy lit vos sources pendant la nuit.",
+    "languageHelp": "Actualités et appels sont traduits pour vous.",
+    "cardsHelp": "Déplacer, agrandir ou retirer les cartes de l’accueil.",
+    "criteriaHelp": "Ces réponses décident de ce que Canopy vous apporte.",
+    "minDays": "Au moins {{count}} jours pour postuler",
+    "sourceRead": "lue aujourd’hui à {{time}}",
+    "sourceFailed": "injoignable depuis hier",
+    "sourceOff": "désactivée",
+    "admin": "Admin",
+    "editor": "Rédaction",
+    "invite": "Inviter un collègue",
+    "inviteHelp": "Tous voient les mêmes appels, actualités et notes."
+  },
+  "state": {
+    "loading": "Les lettres arrivent",
+    "loadingHelp": "Canopy lit {{count}} sources. Cela prend environ une minute.",
+    "empty": "Cette place est encore libre",
+    "emptyHelp": "Aucun appel ne correspond aujourd’hui. Canopy cherchera de nouveau demain à {{time}}.",
+    "showAll": "Voir tous les appels",
+    "error": "La lumière s’est éteinte",
+    "errorHelp": "Canopy ne joint pas son serveur. Vos demandes sont en sécurité. Réessayez dans une minute.",
+    "tryAgain": "Réessayer"
+  },
+  "login": {
+    "title": "Heureux de vous revoir",
+    "help": "Le matin de votre ONG est prêt.",
+    "email": "E-mail",
+    "password": "Mot de passe",
+    "button": "Se connecter",
+    "forgot": "Mot de passe oublié\u00a0?",
+    "newHere": "Nouveau ici\u00a0? Inscrivez votre ONG"
+  },
+  "start": {
+    "count": "Question {{step}} sur 5",
+    "back": "Retour",
+    "next": "Suivant",
+    "finish": "Voir mon accueil",
+    "country": {
+      "title": "Où travaillez-vous\u00a0?",
+      "help": "Choisissez un pays ou plusieurs."
+    },
+    "theme": {
+      "title": "Sur quoi travaillez-vous\u00a0?",
+      "help": "Choisissez ce qui compte le plus.",
+      "options": [
+        "Écoles",
+        "Santé",
+        "Eau",
+        "Animaux",
+        "Alimentation",
+        "Climat",
+        "Droits des femmes",
+        "Réfugiés"
+      ]
+    },
+    "amount": {
+      "title": "De combien avez-vous besoin par projet\u00a0?",
+      "help": "Canopy ne cache rien. Hors de cette fourchette, la feuille est brune.",
+      "options": [
+        "jusqu’à 10\u202f000\u00a0€",
+        "10\u202f000 à 50\u202f000\u00a0€",
+        "50\u202f000 à 100\u202f000\u00a0€",
+        "plus de 100\u202f000\u00a0€"
+      ]
+    },
+    "who": {
+      "title": "Qui êtes-vous\u00a0?",
+      "help": "Beaucoup d’appels sont réservés à certaines organisations.",
+      "options": [
+        "Association allemande",
+        "Association autrichienne",
+        "Association suisse",
+        "Association française",
+        "ONG locale"
+      ]
+    },
+    "time": {
+      "title": "Combien de temps pour postuler\u00a0?",
+      "help": "Canopy vous prévient si une échéance est plus proche.",
+      "options": [
+        "1 semaine",
+        "2 semaines",
+        "4 semaines",
+        "8 semaines"
+      ]
+    },
+    "ready": {
+      "title": "Votre place est prête",
+      "help": "Canopy lit vos sources cette nuit. Les premières lettres arrivent demain à {{time}}."
+    }
+  },
+  "picture": {
+    "lake-morning": "Des voisins sont assis ensemble sous un grand arbre au bord d’un lac",
+    "lake-evening": "Des voisins sont assis à la lumière des lanternes sous un grand arbre",
+    "village": "Une place de village avec une maison, un grand arbre et des gens en cercle",
+    "savanna": "Un morceau de savane avec des animaux et une petite clinique",
+    "mountains": "Un village de montagne avec des terrasses vertes"
+  }
+}

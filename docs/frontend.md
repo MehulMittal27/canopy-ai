@@ -1,6 +1,6 @@
 # The plan for the pages
 
-Every page loads from its own addresses, and an NGO can change its home page, criteria, sources and picture without code. The pages can be built one by one. [Pictures of the design](design) show how each page looks.
+Every page loads from its own addresses, and an NGO can change its home page, criteria, sources and picture without code. The pages can be built one by one. [The design](design/README.md) has every screen as a picture and as a finished page.
 
 ## Sitemap
 
@@ -63,7 +63,7 @@ One part of a page asks one address. If an address fails, only its card shows an
 | Applications | `GET /v1/applications` | sent and granted, with amount | new |
 | Asked for and granted | `GET /v1/money?by=quarter` | asked, granted, waiting per quarter | new |
 | News and map | `GET /v1/news?days=7` | title in the person's language, source, date, place with coordinates, call that fits. Home shows the first three stories | partly |
-| Exchange rate | `GET /v1/rates?pair=EUR-BIF` | rate of today and the last 30 days | new |
+| Exchange rate | `GET /v1/rates` | the currency pair of the NGO, the rate of today and the last 30 days | new |
 | Your own server | `GET /v1/node/status` | connected or not, counts, never a file name | new |
 | Friday letter | `GET /v1/letters/next`, `POST /v1/letters/{id}/send` | draft, readers, sending day | partly |
 | Notifications | `GET /v1/me/notifications` | who, what, when | new |
@@ -112,11 +112,13 @@ The layout of the home page belongs to each person. It is a short list of cards 
 Four rules keep it calm and easy to extend:
 
 - **A card says one thing, once.** One number with one short line, or one short list. If a chart shows it, no text repeats it.
-- **A new card is one file and one line.** The line names the card, its address and its allowed sizes.
+- **A new card is one file and one line.** The line in `web/cards.ts` names the card, its title and its sizes.
 - **The look is one file.** Colours, corners and type are tokens in `web/canopy.css`.
-- **The words are one file per language.** Nobody edits a page to change a text.
+- **The words are one file per language.** They are in `web/words/`. Nobody edits a page to change a text.
 
 ## Build order
+
+Every step copies its markup from the finished pages of the design. A page is done when it looks like its picture on a wide screen and on a phone, loads everything from the API, and works in three languages.
 
 1. **Frame and log in.** Left bar, top bar, tokens, three languages, log in through Keycloak.
 2. **Home and funding list.** With the example data behind the real addresses, so the backend can replace them one by one.

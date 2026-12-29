@@ -1,0 +1,338 @@
+{
+  "menu": {
+    "label": "Hauptmenü",
+    "home": "Übersicht",
+    "funding": "Förderung",
+    "news": "Nachrichten",
+    "applications": "Anträge",
+    "ngo": "Unsere NGO"
+  },
+  "top": {
+    "switchNgo": "NGO wechseln",
+    "addNgo": "NGO hinzufügen",
+    "search": "Suchen",
+    "searchHelp": "Ausschreibungen und Nachrichten suchen",
+    "sources": "{{answered}} von {{total}} Quellen um {{time}} Uhr gelesen",
+    "language": "Sprache",
+    "notifications": "Mitteilungen",
+    "close": "Schließen"
+  },
+  "home": {
+    "morning": "Guten\u00a0Morgen, {{name}}.",
+    "evening": "Guten\u00a0Abend, {{name}}.",
+    "openBest": "Beste ansehen",
+    "arrange": "Anordnen",
+    "arrangeLabel": "Karten anordnen",
+    "arrangeHelp": "Karte ziehen, um sie zu verschieben. An der Ecke ziehen, um die Größe zu ändern.",
+    "done": "Fertig",
+    "reset": "Zurücksetzen",
+    "moveEarlier": "Nach vorn: {{card}}",
+    "moveLater": "Nach hinten: {{card}}",
+    "changeSize": "Größe ändern: {{card}}",
+    "removeCard": "Entfernen: {{card}}",
+    "cardFailed": "Diese Karte wurde nicht geladen. Die anderen funktionieren weiter."
+  },
+  "tasks": {
+    "title": "Heute für Sie",
+    "count": "{{done}} von {{total}} erledigt",
+    "today": "heute",
+    "by": "bis {{date}}",
+    "tick": "Als erledigt markieren: {{task}}",
+    "open": "Öffnen: {{task}}"
+  },
+  "numbers": {
+    "label": "Wichtige Zahlen",
+    "fit_one": "Ausschreibung passt",
+    "fit_other": "Ausschreibungen passen",
+    "nextDeadline_one": "Tag bis zur nächsten Frist",
+    "nextDeadline_other": "Tage bis zur nächsten Frist",
+    "granted": "in 12 Monaten bewilligt",
+    "sources": "Quellen haben geantwortet",
+    "partOf": "{{part}} von {{total}}"
+  },
+  "calls": {
+    "title": "Ausschreibungen und ihre Fristen",
+    "all": "Alle ansehen",
+    "call": "Ausschreibung",
+    "fit": "Passt",
+    "days": "Tage",
+    "next": "Nächster Schritt",
+    "anyTime": "Jederzeit",
+    "anyTimeLong": "Bewerbung jederzeit",
+    "save": "Merken",
+    "inDays_one": "{{count}} Tag",
+    "inDays_other": "{{count}} Tage",
+    "daysLeft": "Tage übrig"
+  },
+  "rating": {
+    "fit": "Passt gut",
+    "check": "Erst prüfen",
+    "unknown": "Unklar",
+    "nofit": "Passt nicht"
+  },
+  "criterion": {
+    "country": "Land",
+    "theme": "Thema",
+    "amount": "Betrag",
+    "who": "Wer sich bewerben darf",
+    "time": "Frist"
+  },
+  "result": {
+    "fit": "passt",
+    "check": "bitte prüfen",
+    "unknown": "nicht angegeben",
+    "nofit": "passt nicht"
+  },
+  "reason": {
+    "country": {
+      "fit": "Das Land steht auf der Liste.",
+      "unknown": "Es sind keine Länder genannt."
+    },
+    "theme": {
+      "fit": "Es passt zu Ihrer Arbeit.",
+      "check": "Nur ein Teil passt zu Ihrer Arbeit."
+    },
+    "amount": {
+      "fit": "Der Betrag liegt in Ihrem Rahmen.",
+      "check": "Ein Teil liegt über Ihrem Rahmen.",
+      "nofit": "Die kleinste Förderung liegt über Ihrer Grenze.",
+      "unknown": "Es ist kein Betrag genannt."
+    },
+    "who": {
+      "fit": "Organisationen wie Ihre können sich bewerben.",
+      "check": "Lesen Sie zuerst die Bedingungen für Bewerber.",
+      "nofit": "Nur Universitäten dürfen sich bewerben."
+    },
+    "time": {
+      "fit": "Die Zeit reicht für einen Antrag.",
+      "check": "Sie wollten mindestens {{days}}\u00a0Tage."
+    }
+  },
+  "criterionResult": "{{criterion}}: {{result}}",
+  "leaves": "{{count}} von 5 Kriterien passen",
+  "step": {
+    "deciding": "Entscheidung",
+    "writing": "Antrag läuft",
+    "sent": "Eingereicht",
+    "granted": "Bewilligt"
+  },
+  "amount": {
+    "range": "{{min}} bis {{max}}",
+    "upTo": "bis {{max}}",
+    "notStated": "Betrag nicht angegeben"
+  },
+  "ago": {
+    "today": "heute",
+    "yesterday": "gestern",
+    "days": "vor {{count}} Tagen"
+  },
+  "news": {
+    "title": "Wo Sie arbeiten, diese Woche",
+    "seeAll": "Alle ansehen",
+    "all": "Alle",
+    "map": "Karte von {{countries}} mit den Nachrichten der Woche",
+    "callFits": "Eine Ausschreibung passt dazu",
+    "source": "Quelle",
+    "none": "Diese Woche keine Nachrichten von hier.",
+    "level": {
+      "now": "Bitte handeln",
+      "watch": "Gut zu wissen",
+      "info": "Zur Information"
+    },
+    "topic": {
+      "emergency": "Notfall",
+      "education": "Bildung",
+      "rules": "Regeln",
+      "health": "Gesundheit",
+      "climate": "Wetter",
+      "community": "Gemeinschaft"
+    }
+  },
+  "rate": {
+    "title": "Wechselkurs",
+    "unit": "{{quote}} für 1 {{base}}",
+    "amount": "Betrag in {{currency}}"
+  },
+  "server": {
+    "title": "Ihr eigener Server",
+    "connected": "Verbunden",
+    "done_one": "{{count}} Bericht diese Woche übersetzt.",
+    "done_other": "{{count}} Berichte diese Woche übersetzt.",
+    "help": "Berichte und E-Mails verlassen ihn nie.",
+    "open": "Eigenen Server öffnen",
+    "notConnected": "Noch nicht verbunden",
+    "notConnectedHelp": "Dort Berichte übersetzen. Nichts verlässt Ihren Server.",
+    "whatIsNeeded": "Was dafür nötig ist"
+  },
+  "money": {
+    "title": "Beantragt und bewilligt",
+    "asked": "Beantragt",
+    "granted": "Bewilligt",
+    "waiting": "Offen",
+    "share": "der beantragten Summe wurden bewilligt",
+    "bar": "{{quarter}}: {{asked}} beantragt, {{granted}} bewilligt"
+  },
+  "letter": {
+    "title": "Brief am Freitag",
+    "draft": "Entwurf für {{date}}",
+    "change": "Lesen und ändern",
+    "send": "Jetzt senden",
+    "sent": "Der Brief ist unterwegs an: {{readers}}."
+  },
+  "funding": {
+    "help": "Nach Frist sortiert. Die Blätter zeigen, welche Ihrer Kriterien passen.",
+    "open": "Offene Ausschreibungen",
+    "fitYou": "von {{count}} passen",
+    "lookFor": "Was wir suchen",
+    "change": "Ändern"
+  },
+  "call": {
+    "back": "Alle Ausschreibungen",
+    "save": "Ausschreibung merken",
+    "saved": "Wir sind dran",
+    "savedHelp": "Gemerkt. Canopy erinnert Sie 14, 7 und 2\u00a0Tage vor der Frist.",
+    "share": "Teilen",
+    "source": "Quelle: Ausschreibungstext, Seite {{page}}. Heute um {{time}} Uhr gelesen.",
+    "way": "Ihr Weg bis zur Frist",
+    "decide": "Gemeinsam entscheiden",
+    "write": "Entwurf und Kostenplan fertig",
+    "check": "Letzte Prüfung",
+    "deadline": "Frist",
+    "noDeadline": "Diese Ausschreibung hat keine Frist. Canopy erinnert Sie einmal im Monat.",
+    "notes": "Notizen im Team",
+    "writeNote": "Notiz für das Team schreiben",
+    "addNote": "Hinzufügen"
+  },
+  "share": {
+    "title": "Wer soll das sehen?",
+    "everyone": "Alle",
+    "note": "Ihre Notiz",
+    "noteHelp": "Worauf soll die Person achten?",
+    "send": "Senden",
+    "cancel": "Abbrechen",
+    "sent": "Gesendet an {{name}}."
+  },
+  "applications": {
+    "next": "Nächster Schritt",
+    "open": "Öffnen",
+    "asked": "{{amount}} beantragt",
+    "granted": "{{amount}} bewilligt",
+    "empty": "Hier ist noch nichts."
+  },
+  "ngo": {
+    "look": "Aussehen",
+    "criteria": "Kriterien",
+    "sources": "Quellen",
+    "team": "Team",
+    "server": "Eigener Server",
+    "picture": "Bild auf der Startseite",
+    "pictureHelp": "Canopy soll sich wie Ihr eigener Platz anfühlen. Alle in Ihrer NGO sehen, was Sie hier wählen.",
+    "pictureNames": {
+      "auto": "Nach Tageszeit",
+      "lake-morning": "Baum am Morgen",
+      "lake-evening": "Baum am Abend",
+      "village": "Dorf",
+      "savanna": "Savanne",
+      "mountains": "Berge",
+      "own": "Ihr eigenes Foto"
+    },
+    "readyAt": "Fertig um",
+    "readyAtHelp": "Canopy liest Ihre Quellen in der Nacht.",
+    "languageHelp": "Nachrichten und Ausschreibungen werden für Sie übersetzt.",
+    "cardsHelp": "Karten auf der Startseite verschieben, vergrößern oder entfernen.",
+    "criteriaHelp": "Diese Antworten entscheiden, was Canopy Ihnen bringt.",
+    "minDays": "Mindestens {{count}} Tage für den Antrag",
+    "sourceRead": "heute um {{time}} Uhr gelesen",
+    "sourceFailed": "seit gestern nicht erreichbar",
+    "sourceOff": "ausgeschaltet",
+    "admin": "Admin",
+    "editor": "Bearbeitung",
+    "invite": "Jemanden einladen",
+    "inviteHelp": "Alle sehen dieselben Ausschreibungen, Nachrichten und Notizen."
+  },
+  "state": {
+    "loading": "Die Briefe sind unterwegs",
+    "loadingHelp": "Canopy liest {{count}} Quellen. Das dauert etwa eine Minute.",
+    "empty": "Dieser Platz ist noch frei",
+    "emptyHelp": "Heute passt keine Ausschreibung zu dieser Auswahl. Canopy sucht morgen um {{time}} Uhr wieder.",
+    "showAll": "Alle anzeigen",
+    "error": "Das Licht ist ausgegangen",
+    "errorHelp": "Canopy erreicht seinen Server nicht. Ihre Anträge sind sicher. Bitte versuchen Sie es in einer Minute noch einmal.",
+    "tryAgain": "Noch einmal versuchen"
+  },
+  "login": {
+    "title": "Schön, dass Sie da sind",
+    "help": "Der Morgen Ihrer NGO ist fertig.",
+    "email": "E-Mail",
+    "password": "Passwort",
+    "button": "Anmelden",
+    "forgot": "Passwort vergessen?",
+    "newHere": "Neu hier? NGO anmelden"
+  },
+  "start": {
+    "count": "Frage {{step}} von 5",
+    "back": "Zurück",
+    "next": "Weiter",
+    "finish": "Zu meiner Übersicht",
+    "country": {
+      "title": "Wo arbeiten Sie?",
+      "help": "Wählen Sie ein Land oder viele."
+    },
+    "theme": {
+      "title": "Woran arbeiten Sie?",
+      "help": "Wählen Sie, was Ihnen am wichtigsten ist.",
+      "options": [
+        "Schulen",
+        "Gesundheit",
+        "Wasser",
+        "Tiere",
+        "Ernährung",
+        "Klima",
+        "Frauenrechte",
+        "Geflüchtete"
+      ]
+    },
+    "amount": {
+      "title": "Wie viel brauchen Sie für ein Projekt?",
+      "help": "Canopy verschweigt nichts. Was außerhalb liegt, bekommt ein braunes Blatt.",
+      "options": [
+        "bis 10.000\u00a0€",
+        "10.000 bis 50.000\u00a0€",
+        "50.000 bis 100.000\u00a0€",
+        "mehr als 100.000\u00a0€"
+      ]
+    },
+    "who": {
+      "title": "Wer sind Sie?",
+      "help": "Viele Ausschreibungen gelten nur für bestimmte Organisationen.",
+      "options": [
+        "Deutscher e. V.",
+        "Verein in Österreich",
+        "Verein in der Schweiz",
+        "Verein in Frankreich",
+        "NGO vor Ort"
+      ]
+    },
+    "time": {
+      "title": "Wie lange brauchen Sie für einen Antrag?",
+      "help": "Canopy warnt Sie, wenn eine Frist kürzer ist.",
+      "options": [
+        "1 Woche",
+        "2 Wochen",
+        "4 Wochen",
+        "8 Wochen"
+      ]
+    },
+    "ready": {
+      "title": "Ihr Platz ist fertig",
+      "help": "Canopy liest heute Nacht Ihre Quellen. Die ersten Briefe kommen morgen um {{time}}\u00a0Uhr."
+    }
+  },
+  "picture": {
+    "lake-morning": "Nachbarn sitzen zusammen unter einem großen alten Baum am See",
+    "lake-evening": "Nachbarn sitzen im Laternenlicht unter einem großen alten Baum",
+    "village": "Ein Dorfplatz mit Haus, großem Baum und Menschen im Kreis",
+    "savanna": "Ein Stück Savanne mit Tieren und einer kleinen Klinik",
+    "mountains": "Ein Bergdorf mit grünen Terrassen"
+  }
+}

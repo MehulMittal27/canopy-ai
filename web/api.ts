@@ -1,7 +1,7 @@
 /* The only file that talks to the backend. A page never calls fetch() itself. */
+import type { Lang } from "./language";
 import type { Application, Call, CallDetail, Home, LayoutCard, Letter, Money, News, NodeStatus, Note, Notification, Numbers, Org, Person, Rate, Source, Task } from "./types";
 
-export type Lang = "en" | "de" | "fr";
 type List<T> = { items: T[] };
 
 export class ApiError extends Error {
@@ -27,7 +27,7 @@ export function canopy(options: { host: string; org: string; lang: Lang; token?:
     numbers: () => get<Numbers>("/v1/numbers"),
     calls: () => get<List<Call> & { total: number }>("/v1/calls?sort=deadline"),
     news: (days = 7) => get<List<News>>(`/v1/news?days=${days}`),
-    rate: (pair: string) => get<Rate>(`/v1/rates?pair=${pair}`),
+    rate: (pair?: string) => get<Rate>(pair ? `/v1/rates?pair=${pair}` : "/v1/rates"), // without a pair: the one of the NGO
     node: () => get<NodeStatus>("/v1/node/status"),
     money: () => get<Money>("/v1/money?by=quarter"),
     letter: () => get<Letter>("/v1/letters/next"),
