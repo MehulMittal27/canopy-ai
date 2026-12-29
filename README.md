@@ -61,7 +61,7 @@ The design is finished, and an API with example data answers for every page. The
 | Folder | What it holds |
 | --- | --- |
 | [`api/`](api/README.md) | The API with example data for three made-up NGOs. "Lake Schools" has the same needs as Burundi Kids |
-| [`web/`](web/README.md) | The start of the web app: styles, types, the logo, the leaves and one finished card |
+| [`web/`](web/README.md) | The start of the web app: styles, types, the logo, the pictures and one finished card |
 | [`docs/`](docs/architecture.md) | The [architecture](docs/architecture.md), the [plan for the pages](docs/frontend.md) and [pictures of the design](docs/design) |
 | `tests/` | 188 tests for the API, the rules and the example data |
 | [`prototype/`](prototype/README.md) | The app from the hackathon, for reference |
