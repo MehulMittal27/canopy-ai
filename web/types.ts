@@ -1,0 +1,356 @@
+/* Made by scripts/export.py from api/models.py. Do not edit by hand. */
+
+export interface AmountRange {
+  /** Missing when the text only says 'up to' */
+  min: number | null;
+  max: number;
+  currency?: string;
+}
+
+export interface Application {
+  id: string;
+  title: string;
+  funder: string;
+  step: "sent" | "granted";
+  amount: number;
+  date: string;
+  owner: string;
+}
+
+export interface Applications {
+  items: Application[];
+}
+
+export interface BriefLine {
+  kind: "call" | "news" | "rule";
+  ref: Ref;
+  /** One sentence or two. Words between ** are shown bold. */
+  text: string;
+}
+
+export interface Call {
+  id: string;
+  title: string;
+  /** Two or three words for small places */
+  short: string;
+  funder: string;
+  /** Null when the call names no amount */
+  amount: AmountRange | null;
+  /** Null when people can apply at any time */
+  deadline: string | null;
+  published: string;
+  new: boolean;
+  url: string;
+  rating: "fit" | "check" | "unknown" | "nofit";
+  criteria: CriteriaResult;
+  /** Empty when the call does not fit or is not clear */
+  plan: PlanStep[];
+  /** Null until somebody saves the call */
+  step: "deciding" | "writing" | "sent" | "granted" | null;
+  owner: string | null;
+}
+
+export interface CallDetail {
+  id: string;
+  title: string;
+  /** Two or three words for small places */
+  short: string;
+  funder: string;
+  /** Null when the call names no amount */
+  amount: AmountRange | null;
+  /** Null when people can apply at any time */
+  deadline: string | null;
+  published: string;
+  new: boolean;
+  url: string;
+  rating: "fit" | "check" | "unknown" | "nofit";
+  criteria: CriteriaResult;
+  /** Empty when the call does not fit or is not clear */
+  plan: PlanStep[];
+  /** Null until somebody saves the call */
+  step: "deciding" | "writing" | "sent" | "granted" | null;
+  owner: string | null;
+  /** The text of the call in the asked language */
+  text: string;
+  passages: Passage[];
+}
+
+export interface CallNumbers {
+  open: number;
+  fit: number;
+  check: number;
+  unknown: number;
+  nofit: number;
+  /** Published in the last four days */
+  new: number;
+}
+
+export interface CallPatch {
+  step?: "deciding" | "writing" | "sent" | "granted" | null;
+  owner?: string | null;
+}
+
+export interface Calls {
+  items: Call[];
+  total: number;
+}
+
+export interface Country {
+  /** Two letters, ISO 3166 */
+  code: string;
+  name: string;
+}
+
+/** The five answers an NGO gives once. They decide every rating. */
+export interface Criteria {
+  country: string;
+  theme: string;
+  amount: AmountRange;
+  who: string;
+  time: TimeRule;
+}
+
+/** One result per criterion. Missing information is 'unknown', never a guess. */
+export interface CriteriaResult {
+  country: "fit" | "check" | "unknown" | "nofit";
+  theme: "fit" | "check" | "unknown" | "nofit";
+  amount: "fit" | "check" | "unknown" | "nofit";
+  who: "fit" | "check" | "unknown" | "nofit";
+  time: "fit" | "check" | "unknown" | "nofit";
+}
+
+export interface Home {
+  date: string;
+  ready_at: string;
+  person: Person;
+  picture: string;
+  brief: BriefLine[];
+  layout: LayoutCard[];
+}
+
+export interface LayoutCard {
+  card: "brief" | "tasks" | "numbers" | "calls" | "places" | "rate" | "node" | "money" | "letter";
+  /** Width in columns, the page has 12 */
+  w: number;
+  /** Height in rows of 44 px */
+  h: number;
+}
+
+export interface Letter {
+  id: string;
+  for: string;
+  send_on: string;
+  state: "draft" | "sent";
+  points: string[];
+}
+
+export interface Money {
+  currency: string;
+  quarters: Quarter[];
+}
+
+export interface MoneyNumbers {
+  currency: string;
+  asked: number;
+  granted: number;
+  waiting: number;
+}
+
+export interface News {
+  id: string;
+  date: string;
+  level: "now" | "watch" | "info";
+  topic: string;
+  title: string;
+  /** One sentence: why this matters to this NGO */
+  why: string;
+  source: string;
+  url: string;
+  place: Place;
+  /** Id of an open call that fits the story */
+  call: string | null;
+}
+
+export interface NewsList {
+  items: News[];
+}
+
+export interface NextDeadline {
+  call: string;
+  title: string;
+  date: string;
+  days: number;
+}
+
+/** What the NGO's own server tells the cloud. Never a file name, never a text. */
+export interface NodeStatus {
+  connected: boolean;
+  done_this_week: number;
+  running: number;
+  waiting: number;
+  last_seen: string | null;
+}
+
+export interface Note {
+  who: string;
+  date: string;
+  text: string;
+}
+
+export interface NoteIn {
+  text: string;
+}
+
+export interface Notes {
+  items: Note[];
+}
+
+export interface Notification {
+  /** A person's id, or 'canopy' */
+  who: string;
+  text: string;
+  object: string;
+  days_ago: number;
+}
+
+export interface Notifications {
+  items: Notification[];
+}
+
+export interface Numbers {
+  calls: CallNumbers;
+  next_deadline: NextDeadline | null;
+  /** The last four quarters */
+  money: MoneyNumbers;
+  sources: SourceNumbers;
+}
+
+export interface Org {
+  id: string;
+  name: string;
+  /** Two letters for the small square in the top bar */
+  short: string;
+  legal_form: string;
+  /** One line: what the NGO works on */
+  field: string;
+  countries: Country[];
+  languages: string[];
+  /** When the morning must be ready */
+  ready_at: string;
+  /** lake, village, savanna, mountains, or the address of the NGO's own photo */
+  picture: string;
+  /** Which map the page draws */
+  map: string;
+  criteria: Criteria;
+}
+
+export interface OrgPatch {
+  ready_at?: string | null;
+  picture?: string | null;
+}
+
+/** Where in the text a rating comes from. */
+export interface Passage {
+  criterion: "country" | "theme" | "amount" | "who" | "time";
+  rating: "fit" | "check" | "unknown" | "nofit";
+  start: number;
+  end: number;
+  page: number;
+}
+
+export interface People {
+  items: Person[];
+}
+
+export interface Person {
+  id: string;
+  name: string;
+}
+
+export interface Place {
+  name: string;
+  lat: number;
+  lon: number;
+  country: string;
+}
+
+export interface PlanStep {
+  key: "decide" | "write" | "check";
+  until: string;
+}
+
+export interface Quarter {
+  quarter: string;
+  asked: number;
+  granted: number;
+  waiting: number;
+}
+
+export interface Rate {
+  base: string;
+  quote: string;
+  value: number;
+  /** The amount the page shows first */
+  amount: number;
+  source: string;
+  date: string;
+  /** One value per day, oldest first */
+  history: number[];
+}
+
+export interface Ref {
+  type: "call" | "news";
+  id: string;
+}
+
+export interface ShareIn {
+  /** Ids of the people */
+  to: string[];
+  note?: string;
+}
+
+export interface Source {
+  id: string;
+  name: string;
+  on: boolean;
+  /** False when the source did not answer in the last run */
+  ok: boolean;
+  read_at: string | null;
+}
+
+export interface SourceNumbers {
+  total: number;
+  answered: number;
+  /** Names of the sources that did not answer */
+  failed: string[];
+}
+
+export interface SourcePatch {
+  on: boolean;
+}
+
+export interface Sources {
+  items: Source[];
+}
+
+export interface Task {
+  id: string;
+  text: string;
+  note: string;
+  due: string;
+  ref: Ref;
+  done: boolean;
+}
+
+export interface TaskPatch {
+  done: boolean;
+}
+
+export interface Tasks {
+  items: Task[];
+}
+
+export interface TimeRule {
+  /** The NGO needs at least this many days to apply */
+  min_days: number;
+}
