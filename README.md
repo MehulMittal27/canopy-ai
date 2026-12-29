@@ -1,5 +1,8 @@
 <p align="center">
-  <img src="web/public/logo/canopy-name.svg" width="340" alt="Canopy">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="web/public/logo/canopy-name-white.svg">
+    <img src="web/public/logo/canopy-name.svg" width="340" alt="Canopy">
+  </picture>
 </p>
 
 <p align="center">Canopy does the searching for small NGOs, so they can spend their day with people.</p>
