@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+.pytest_cache/
+.venv/
+
+# Node
+node_modules/
+dist/
+.output/
+.tanstack/
+
+# Secrets stay out of the project
+.env
+.env.*
+!.env.example
+
+.DS_Store
