@@ -1,0 +1,64 @@
+# The API
+
+A small backend that answers every address the new design asks for. The frontend can start on it today. The backend can replace the example data one function at a time.
+
+All NGOs, people, calls, funders and news stories in the example data are made up.
+
+## Try it
+
+Run these commands in the main folder of the project:
+
+```bash
+pip install -r requirements.txt -r requirements-dev.txt
+uvicorn api.main:app --reload
+curl -H "X-Org: savanna-vets" -H "Accept-Language: de" "http://localhost:8000/v1/calls?sort=deadline"
+```
+
+`X-Org` chooses the NGO: `lake-schools`, `savanna-vets` or `mountain-water`. `Accept-Language` chooses the language: `en`, `de` or `fr`.
+
+## The files
+
+| File | What it does |
+| --- | --- |
+| `api/models.py` | The contract: every field of every answer |
+| `api/main.py` | 21 addresses |
+| `api/rules.py` | The fixed rules for the five criteria and for the plan until the deadline |
+| `api/store.py` | Where the answers come from. The only file that changes when Postgres arrives |
+| `api/data/` | Example data for three NGOs in three languages |
+| `openapi.json`, `web/types.ts` | Made from the models by `scripts/export.py`. Never edit them by hand |
+| `tests/` | 188 tests. They also check that the example data follows the rules |
+
+## Where each card gets its data
+
+The page takes the order and the size of the cards from the answer of `/v1/me/home`. A person who moves a card saves the new order with `PUT /v1/me/layout`.
+
+"Have" means the column exists in the tables of the prototype (`prototype/supabase/migrations`).
+
+| Card | Address | Have | Still needed |
+| --- | --- | --- | --- |
+| Good morning | `/v1/me/home` | `dashboard_layouts.layout_json` for the order of the cards | Three sentences per morning. Rules choose them: the best call, the most urgent story, the newest rule. A model only writes the wording |
+| Needs you today | `/v1/me/tasks` | – | A table `tasks`. Rows come from two rules (a decision date is near, a story has the level "now") or from a person |
+| Four numbers | `/v1/numbers` | Counts from `funding_opportunities` | A log of every source run |
+| Funding calls | `/v1/calls` | `funding_opportunities`: `title`, `funder`, `amount_min`, `amount_max`, `amount_currency`, `deadline`, `published_date`, `source_url`, `raw_text` | One row per criterion (result, passage, page), `step`, `owner`, titles in English and French |
+| Where you work | `/v1/news` | `news_items`: `headline`, `source`, `source_url`, `topic`, `published_at`, `ai_priority` (red, amber, green are now, watch, info), `ai_why_relevant` | Place with latitude and longitude, link to a fitting call |
+| Exchange rate | `/v1/rates` | – | One value per day and currency pair, stored by a daily job |
+| Your own server | `/v1/node/status` | – | The heartbeat of the private node: counts and status, never a file name |
+| Asked for and granted | `/v1/money` | – | A table `applications` with amount, step and dates. The quarters are one query |
+| Friday letter | `/v1/letters/next` | The function `news-digest` already writes a summary | A draft per week, the list of readers, sending |
+
+A new NGO has no applications yet. Until the first one is sent, leave the card "Asked for and granted" out of its layout.
+
+## Replace the example data
+
+1. Take one function in `api/store.py`, for example the calls.
+2. Read the rows from Postgres instead of the JSON file.
+3. Run `pytest`. If the tests are green, the page looks the same as before.
+
+In `api/main.py` the function `who()` stands for the log in. Later it checks the Keycloak token and sets the NGO for row-level security, so that no address can ever return data of another NGO.
+
+## Change something
+
+- **A new field:** add it in `api/models.py`, then run `python scripts/export.py`. The API description and the TypeScript types follow.
+- **A new card:** one address, one line in the list of cards, one component like `web/CallsCard.tsx`.
+- **A new language:** one more key next to `en`, `de` and `fr` in the data, and one more file with the words of the pages.
+- **Another NGO:** one more file in `api/data/`. No page has a name, a country or a currency written into it.

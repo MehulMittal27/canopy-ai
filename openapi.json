@@ -1,0 +1,3309 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Canopy API",
+    "description": "Everything the Canopy pages ask for. The answers are example data. All NGOs, people, calls, funders and news stories are made up.",
+    "version": "0.2.0"
+  },
+  "paths": {
+    "/v1/org": {
+      "get": {
+        "tags": [
+          "NGO"
+        ],
+        "summary": "Name, countries, picture and the five criteria",
+        "operationId": "get_org_v1_org_get",
+        "parameters": [
+          {
+            "name": "x-org",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Which NGO. A person can belong to several.",
+              "default": "lake-schools",
+              "title": "X-Org"
+            },
+            "description": "Which NGO. A person can belong to several."
+          },
+          {
+            "name": "accept-language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "en, de or fr",
+              "default": "en",
+              "title": "Accept-Language"
+            },
+            "description": "en, de or fr"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Org"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "NGO"
+        ],
+        "summary": "Change the picture or the hour",
+        "operationId": "patch_org_v1_org_patch",
+        "parameters": [
+          {
+            "name": "x-org",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Which NGO. A person can belong to several.",
+              "default": "lake-schools",
+              "title": "X-Org"
+            },
+            "description": "Which NGO. A person can belong to several."
+          },
+          {
+            "name": "accept-language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "en, de or fr",
+              "default": "en",
+              "title": "Accept-Language"
+            },
+            "description": "en, de or fr"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OrgPatch"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Org"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/org/team": {
+      "get": {
+        "tags": [
+          "NGO"
+        ],
+        "summary": "The people of the NGO",
+        "operationId": "get_team_v1_org_team_get",
+        "parameters": [
+          {
+            "name": "x-org",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Which NGO. A person can belong to several.",
+              "default": "lake-schools",
+              "title": "X-Org"
+            },
+            "description": "Which NGO. A person can belong to several."
+          },
+          {
+            "name": "accept-language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "en, de or fr",
+              "default": "en",
+              "title": "Accept-Language"
+            },
+            "description": "en, de or fr"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/People"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/org/sources": {
+      "get": {
+        "tags": [
+          "NGO"
+        ],
+        "summary": "Which sources are read, and which did not answer",
+        "operationId": "get_sources_v1_org_sources_get",
+        "parameters": [
+          {
+            "name": "x-org",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Which NGO. A person can belong to several.",
+              "default": "lake-schools",
+              "title": "X-Org"
+            },
+            "description": "Which NGO. A person can belong to several."
+          },
+          {
+            "name": "accept-language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "en, de or fr",
+              "default": "en",
+              "title": "Accept-Language"
+            },
+            "description": "en, de or fr"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sources"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/org/sources/{source_id}": {
+      "patch": {
+        "tags": [
+          "NGO"
+        ],
+        "summary": "Switch a source on or off",
+        "operationId": "patch_source_v1_org_sources__source_id__patch",
+        "parameters": [
+          {
+            "name": "source_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Source Id"
+            }
+          },
+          {
+            "name": "x-org",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Which NGO. A person can belong to several.",
+              "default": "lake-schools",
+              "title": "X-Org"
+            },
+            "description": "Which NGO. A person can belong to several."
+          },
+          {
+            "name": "accept-language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "en, de or fr",
+              "default": "en",
+              "title": "Accept-Language"
+            },
+            "description": "en, de or fr"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SourcePatch"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Source"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/me/home": {
+      "get": {
+        "tags": [
+          "Home"
+        ],
+        "summary": "Card “Good morning”: three sentences, the picture and the order of the cards",
+        "operationId": "get_home_v1_me_home_get",
+        "parameters": [
+          {
+            "name": "x-org",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Which NGO. A person can belong to several.",
+              "default": "lake-schools",
+              "title": "X-Org"
+            },
+            "description": "Which NGO. A person can belong to several."
+          },
+          {
+            "name": "accept-language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "en, de or fr",
+              "default": "en",
+              "title": "Accept-Language"
+            },
+            "description": "en, de or fr"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Home"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/me/layout": {
+      "put": {
+        "tags": [
+          "Home"
+        ],
+        "summary": "Save the order and size of the cards",
+        "operationId": "put_layout_v1_me_layout_put",
+        "parameters": [
+          {
+            "name": "x-org",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Which NGO. A person can belong to several.",
+              "default": "lake-schools",
+              "title": "X-Org"
+            },
+            "description": "Which NGO. A person can belong to several."
+          },
+          {
+            "name": "accept-language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "en, de or fr",
+              "default": "en",
+              "title": "Accept-Language"
+            },
+            "description": "en, de or fr"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/LayoutCard"
+                },
+                "title": "Cards"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/LayoutCard"
+                  },
+                  "title": "Response Put Layout V1 Me Layout Put"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/me/tasks": {
+      "get": {
+        "tags": [
+          "Home"
+        ],
+        "summary": "Card “Needs you today”",
+        "operationId": "get_tasks_v1_me_tasks_get",
+        "parameters": [
+          {
+            "name": "x-org",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Which NGO. A person can belong to several.",
+              "default": "lake-schools",
+              "title": "X-Org"
+            },
+            "description": "Which NGO. A person can belong to several."
+          },
+          {
+            "name": "accept-language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "en, de or fr",
+              "default": "en",
+              "title": "Accept-Language"
+            },
+            "description": "en, de or fr"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Tasks"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/me/tasks/{task_id}": {
+      "patch": {
+        "tags": [
+          "Home"
+        ],
+        "summary": "Mark a task as done",
+        "operationId": "patch_task_v1_me_tasks__task_id__patch",
+        "parameters": [
+          {
+            "name": "task_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Task Id"
+            }
+          },
+          {
+            "name": "x-org",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Which NGO. A person can belong to several.",
+              "default": "lake-schools",
+              "title": "X-Org"
+            },
+            "description": "Which NGO. A person can belong to several."
+          },
+          {
+            "name": "accept-language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "en, de or fr",
+              "default": "en",
+              "title": "Accept-Language"
+            },
+            "description": "en, de or fr"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TaskPatch"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Task"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/me/notifications": {
+      "get": {
+        "tags": [
+          "Home"
+        ],
+        "summary": "The list behind the bell",
+        "operationId": "get_notifications_v1_me_notifications_get",
+        "parameters": [
+          {
+            "name": "x-org",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Which NGO. A person can belong to several.",
+              "default": "lake-schools",
+              "title": "X-Org"
+            },
+            "description": "Which NGO. A person can belong to several."
+          },
+          {
+            "name": "accept-language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "en, de or fr",
+              "default": "en",
+              "title": "Accept-Language"
+            },
+            "description": "en, de or fr"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Notifications"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/numbers": {
+      "get": {
+        "tags": [
+          "Home"
+        ],
+        "summary": "The four number cards",
+        "operationId": "get_numbers_v1_numbers_get",
+        "parameters": [
+          {
+            "name": "x-org",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Which NGO. A person can belong to several.",
+              "default": "lake-schools",
+              "title": "X-Org"
+            },
+            "description": "Which NGO. A person can belong to several."
+          },
+          {
+            "name": "accept-language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "en, de or fr",
+              "default": "en",
+              "title": "Accept-Language"
+            },
+            "description": "en, de or fr"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Numbers"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/calls": {
+      "get": {
+        "tags": [
+          "Funding"
+        ],
+        "summary": "Card “Funding calls and their deadlines”, and the funding page",
+        "operationId": "get_calls_v1_calls_get",
+        "parameters": [
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "deadline",
+                "published"
+              ],
+              "type": "string",
+              "default": "deadline",
+              "title": "Sort"
+            }
+          },
+          {
+            "name": "rating",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "fit",
+                      "check",
+                      "unknown",
+                      "nofit"
+                    ],
+                    "type": "string"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Rating"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Q"
+            }
+          },
+          {
+            "name": "x-org",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Which NGO. A person can belong to several.",
+              "default": "lake-schools",
+              "title": "X-Org"
+            },
+            "description": "Which NGO. A person can belong to several."
+          },
+          {
+            "name": "accept-language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "en, de or fr",
+              "default": "en",
+              "title": "Accept-Language"
+            },
+            "description": "en, de or fr"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Calls"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/calls/{call_id}": {
+      "get": {
+        "tags": [
+          "Funding"
+        ],
+        "summary": "One call with its text and the passage behind every rating",
+        "operationId": "get_call_v1_calls__call_id__get",
+        "parameters": [
+          {
+            "name": "call_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Call Id"
+            }
+          },
+          {
+            "name": "x-org",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Which NGO. A person can belong to several.",
+              "default": "lake-schools",
+              "title": "X-Org"
+            },
+            "description": "Which NGO. A person can belong to several."
+          },
+          {
+            "name": "accept-language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "en, de or fr",
+              "default": "en",
+              "title": "Accept-Language"
+            },
+            "description": "en, de or fr"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CallDetail"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "Funding"
+        ],
+        "summary": "Save a call, take the next step, or let it go (step: null)",
+        "operationId": "patch_call_v1_calls__call_id__patch",
+        "parameters": [
+          {
+            "name": "call_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Call Id"
+            }
+          },
+          {
+            "name": "x-org",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Which NGO. A person can belong to several.",
+              "default": "lake-schools",
+              "title": "X-Org"
+            },
+            "description": "Which NGO. A person can belong to several."
+          },
+          {
+            "name": "accept-language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "en, de or fr",
+              "default": "en",
+              "title": "Accept-Language"
+            },
+            "description": "en, de or fr"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CallPatch"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Call"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/calls/{call_id}/notes": {
+      "get": {
+        "tags": [
+          "Funding"
+        ],
+        "summary": "Notes of the team",
+        "operationId": "get_notes_v1_calls__call_id__notes_get",
+        "parameters": [
+          {
+            "name": "call_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Call Id"
+            }
+          },
+          {
+            "name": "x-org",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Which NGO. A person can belong to several.",
+              "default": "lake-schools",
+              "title": "X-Org"
+            },
+            "description": "Which NGO. A person can belong to several."
+          },
+          {
+            "name": "accept-language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "en, de or fr",
+              "default": "en",
+              "title": "Accept-Language"
+            },
+            "description": "en, de or fr"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Notes"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Funding"
+        ],
+        "summary": "Write a note",
+        "operationId": "post_note_v1_calls__call_id__notes_post",
+        "parameters": [
+          {
+            "name": "call_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Call Id"
+            }
+          },
+          {
+            "name": "x-org",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Which NGO. A person can belong to several.",
+              "default": "lake-schools",
+              "title": "X-Org"
+            },
+            "description": "Which NGO. A person can belong to several."
+          },
+          {
+            "name": "accept-language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "en, de or fr",
+              "default": "en",
+              "title": "Accept-Language"
+            },
+            "description": "en, de or fr"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NoteIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Note"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/calls/{call_id}/share": {
+      "post": {
+        "tags": [
+          "Funding"
+        ],
+        "summary": "Show a call to colleagues",
+        "operationId": "post_share_v1_calls__call_id__share_post",
+        "parameters": [
+          {
+            "name": "call_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Call Id"
+            }
+          },
+          {
+            "name": "x-org",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Which NGO. A person can belong to several.",
+              "default": "lake-schools",
+              "title": "X-Org"
+            },
+            "description": "Which NGO. A person can belong to several."
+          },
+          {
+            "name": "accept-language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "en, de or fr",
+              "default": "en",
+              "title": "Accept-Language"
+            },
+            "description": "en, de or fr"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ShareIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/applications": {
+      "get": {
+        "tags": [
+          "Funding"
+        ],
+        "summary": "Applications that were sent or granted",
+        "operationId": "get_applications_v1_applications_get",
+        "parameters": [
+          {
+            "name": "x-org",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Which NGO. A person can belong to several.",
+              "default": "lake-schools",
+              "title": "X-Org"
+            },
+            "description": "Which NGO. A person can belong to several."
+          },
+          {
+            "name": "accept-language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "en, de or fr",
+              "default": "en",
+              "title": "Accept-Language"
+            },
+            "description": "en, de or fr"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Applications"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/money": {
+      "get": {
+        "tags": [
+          "Funding"
+        ],
+        "summary": "Card “Asked for and granted”",
+        "operationId": "get_money_v1_money_get",
+        "parameters": [
+          {
+            "name": "by",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "const": "quarter",
+              "type": "string",
+              "default": "quarter",
+              "title": "By"
+            }
+          },
+          {
+            "name": "x-org",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Which NGO. A person can belong to several.",
+              "default": "lake-schools",
+              "title": "X-Org"
+            },
+            "description": "Which NGO. A person can belong to several."
+          },
+          {
+            "name": "accept-language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "en, de or fr",
+              "default": "en",
+              "title": "Accept-Language"
+            },
+            "description": "en, de or fr"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Money"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/news": {
+      "get": {
+        "tags": [
+          "News"
+        ],
+        "summary": "Card “Where you work, this week”: list and map",
+        "operationId": "get_news_v1_news_get",
+        "parameters": [
+          {
+            "name": "days",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 90,
+              "minimum": 1,
+              "default": 7,
+              "title": "Days"
+            }
+          },
+          {
+            "name": "country",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Country"
+            }
+          },
+          {
+            "name": "topic",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Topic"
+            }
+          },
+          {
+            "name": "x-org",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Which NGO. A person can belong to several.",
+              "default": "lake-schools",
+              "title": "X-Org"
+            },
+            "description": "Which NGO. A person can belong to several."
+          },
+          {
+            "name": "accept-language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "en, de or fr",
+              "default": "en",
+              "title": "Accept-Language"
+            },
+            "description": "en, de or fr"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NewsList"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/rates": {
+      "get": {
+        "tags": [
+          "Other cards"
+        ],
+        "summary": "Card “Exchange rate”",
+        "operationId": "get_rate_v1_rates_get",
+        "parameters": [
+          {
+            "name": "pair",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "examples": [
+                "EUR-BIF"
+              ],
+              "title": "Pair"
+            }
+          },
+          {
+            "name": "x-org",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Which NGO. A person can belong to several.",
+              "default": "lake-schools",
+              "title": "X-Org"
+            },
+            "description": "Which NGO. A person can belong to several."
+          },
+          {
+            "name": "accept-language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "en, de or fr",
+              "default": "en",
+              "title": "Accept-Language"
+            },
+            "description": "en, de or fr"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Rate"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/node/status": {
+      "get": {
+        "tags": [
+          "Other cards"
+        ],
+        "summary": "Card “Your own server”",
+        "operationId": "get_node_v1_node_status_get",
+        "parameters": [
+          {
+            "name": "x-org",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Which NGO. A person can belong to several.",
+              "default": "lake-schools",
+              "title": "X-Org"
+            },
+            "description": "Which NGO. A person can belong to several."
+          },
+          {
+            "name": "accept-language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "en, de or fr",
+              "default": "en",
+              "title": "Accept-Language"
+            },
+            "description": "en, de or fr"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NodeStatus"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/letters/next": {
+      "get": {
+        "tags": [
+          "Other cards"
+        ],
+        "summary": "Card “Friday letter”",
+        "operationId": "get_letter_v1_letters_next_get",
+        "parameters": [
+          {
+            "name": "x-org",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Which NGO. A person can belong to several.",
+              "default": "lake-schools",
+              "title": "X-Org"
+            },
+            "description": "Which NGO. A person can belong to several."
+          },
+          {
+            "name": "accept-language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "en, de or fr",
+              "default": "en",
+              "title": "Accept-Language"
+            },
+            "description": "en, de or fr"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Letter"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/letters/{letter_id}/send": {
+      "post": {
+        "tags": [
+          "Other cards"
+        ],
+        "summary": "Send the letter now",
+        "operationId": "send_letter_v1_letters__letter_id__send_post",
+        "parameters": [
+          {
+            "name": "letter_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Letter Id"
+            }
+          },
+          {
+            "name": "x-org",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Which NGO. A person can belong to several.",
+              "default": "lake-schools",
+              "title": "X-Org"
+            },
+            "description": "Which NGO. A person can belong to several."
+          },
+          {
+            "name": "accept-language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "en, de or fr",
+              "default": "en",
+              "title": "Accept-Language"
+            },
+            "description": "en, de or fr"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Letter"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AmountRange": {
+        "properties": {
+          "min": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Min",
+            "description": "Missing when the text only says 'up to'"
+          },
+          "max": {
+            "type": "integer",
+            "title": "Max"
+          },
+          "currency": {
+            "type": "string",
+            "title": "Currency",
+            "default": "EUR"
+          }
+        },
+        "type": "object",
+        "required": [
+          "min",
+          "max"
+        ],
+        "title": "AmountRange"
+      },
+      "Application": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "funder": {
+            "type": "string",
+            "title": "Funder"
+          },
+          "step": {
+            "type": "string",
+            "enum": [
+              "sent",
+              "granted"
+            ],
+            "title": "Step"
+          },
+          "amount": {
+            "type": "integer",
+            "title": "Amount"
+          },
+          "date": {
+            "type": "string",
+            "format": "date",
+            "title": "Date"
+          },
+          "owner": {
+            "type": "string",
+            "title": "Owner"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "funder",
+          "step",
+          "amount",
+          "date",
+          "owner"
+        ],
+        "title": "Application"
+      },
+      "Applications": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/Application"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items"
+        ],
+        "title": "Applications"
+      },
+      "BriefLine": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "call",
+              "news",
+              "rule"
+            ],
+            "title": "Kind"
+          },
+          "ref": {
+            "$ref": "#/components/schemas/Ref"
+          },
+          "text": {
+            "type": "string",
+            "title": "Text",
+            "description": "One sentence or two. Words between ** are shown bold."
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "ref",
+          "text"
+        ],
+        "title": "BriefLine"
+      },
+      "Call": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "short": {
+            "type": "string",
+            "title": "Short",
+            "description": "Two or three words for small places"
+          },
+          "funder": {
+            "type": "string",
+            "title": "Funder"
+          },
+          "amount": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AmountRange"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null when the call names no amount"
+          },
+          "deadline": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Deadline",
+            "description": "Null when people can apply at any time"
+          },
+          "published": {
+            "type": "string",
+            "format": "date",
+            "title": "Published"
+          },
+          "new": {
+            "type": "boolean",
+            "title": "New"
+          },
+          "url": {
+            "type": "string",
+            "title": "Url"
+          },
+          "rating": {
+            "type": "string",
+            "enum": [
+              "fit",
+              "check",
+              "unknown",
+              "nofit"
+            ],
+            "title": "Rating"
+          },
+          "criteria": {
+            "$ref": "#/components/schemas/CriteriaResult"
+          },
+          "plan": {
+            "items": {
+              "$ref": "#/components/schemas/PlanStep"
+            },
+            "type": "array",
+            "title": "Plan",
+            "description": "Empty when the call does not fit or is not clear"
+          },
+          "step": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "deciding",
+                  "writing",
+                  "sent",
+                  "granted"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Step",
+            "description": "Null until somebody saves the call"
+          },
+          "owner": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Owner"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "short",
+          "funder",
+          "amount",
+          "deadline",
+          "published",
+          "new",
+          "url",
+          "rating",
+          "criteria",
+          "plan",
+          "step",
+          "owner"
+        ],
+        "title": "Call"
+      },
+      "CallDetail": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "short": {
+            "type": "string",
+            "title": "Short",
+            "description": "Two or three words for small places"
+          },
+          "funder": {
+            "type": "string",
+            "title": "Funder"
+          },
+          "amount": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AmountRange"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null when the call names no amount"
+          },
+          "deadline": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Deadline",
+            "description": "Null when people can apply at any time"
+          },
+          "published": {
+            "type": "string",
+            "format": "date",
+            "title": "Published"
+          },
+          "new": {
+            "type": "boolean",
+            "title": "New"
+          },
+          "url": {
+            "type": "string",
+            "title": "Url"
+          },
+          "rating": {
+            "type": "string",
+            "enum": [
+              "fit",
+              "check",
+              "unknown",
+              "nofit"
+            ],
+            "title": "Rating"
+          },
+          "criteria": {
+            "$ref": "#/components/schemas/CriteriaResult"
+          },
+          "plan": {
+            "items": {
+              "$ref": "#/components/schemas/PlanStep"
+            },
+            "type": "array",
+            "title": "Plan",
+            "description": "Empty when the call does not fit or is not clear"
+          },
+          "step": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "deciding",
+                  "writing",
+                  "sent",
+                  "granted"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Step",
+            "description": "Null until somebody saves the call"
+          },
+          "owner": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Owner"
+          },
+          "text": {
+            "type": "string",
+            "title": "Text",
+            "description": "The text of the call in the asked language"
+          },
+          "passages": {
+            "items": {
+              "$ref": "#/components/schemas/Passage"
+            },
+            "type": "array",
+            "title": "Passages"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "short",
+          "funder",
+          "amount",
+          "deadline",
+          "published",
+          "new",
+          "url",
+          "rating",
+          "criteria",
+          "plan",
+          "step",
+          "owner",
+          "text",
+          "passages"
+        ],
+        "title": "CallDetail"
+      },
+      "CallNumbers": {
+        "properties": {
+          "open": {
+            "type": "integer",
+            "title": "Open"
+          },
+          "fit": {
+            "type": "integer",
+            "title": "Fit"
+          },
+          "check": {
+            "type": "integer",
+            "title": "Check"
+          },
+          "unknown": {
+            "type": "integer",
+            "title": "Unknown"
+          },
+          "nofit": {
+            "type": "integer",
+            "title": "Nofit"
+          },
+          "new": {
+            "type": "integer",
+            "title": "New",
+            "description": "Published in the last four days"
+          }
+        },
+        "type": "object",
+        "required": [
+          "open",
+          "fit",
+          "check",
+          "unknown",
+          "nofit",
+          "new"
+        ],
+        "title": "CallNumbers"
+      },
+      "CallPatch": {
+        "properties": {
+          "step": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "deciding",
+                  "writing",
+                  "sent",
+                  "granted"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Step"
+          },
+          "owner": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Owner"
+          }
+        },
+        "type": "object",
+        "title": "CallPatch"
+      },
+      "Calls": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/Call"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items",
+          "total"
+        ],
+        "title": "Calls"
+      },
+      "Country": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code",
+            "description": "Two letters, ISO 3166",
+            "examples": [
+              "KE"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          }
+        },
+        "type": "object",
+        "required": [
+          "code",
+          "name"
+        ],
+        "title": "Country"
+      },
+      "Criteria": {
+        "properties": {
+          "country": {
+            "type": "string",
+            "title": "Country"
+          },
+          "theme": {
+            "type": "string",
+            "title": "Theme"
+          },
+          "amount": {
+            "$ref": "#/components/schemas/AmountRange"
+          },
+          "who": {
+            "type": "string",
+            "title": "Who"
+          },
+          "time": {
+            "$ref": "#/components/schemas/TimeRule"
+          }
+        },
+        "type": "object",
+        "required": [
+          "country",
+          "theme",
+          "amount",
+          "who",
+          "time"
+        ],
+        "title": "Criteria",
+        "description": "The five answers an NGO gives once. They decide every rating."
+      },
+      "CriteriaResult": {
+        "properties": {
+          "country": {
+            "type": "string",
+            "enum": [
+              "fit",
+              "check",
+              "unknown",
+              "nofit"
+            ],
+            "title": "Country"
+          },
+          "theme": {
+            "type": "string",
+            "enum": [
+              "fit",
+              "check",
+              "unknown",
+              "nofit"
+            ],
+            "title": "Theme"
+          },
+          "amount": {
+            "type": "string",
+            "enum": [
+              "fit",
+              "check",
+              "unknown",
+              "nofit"
+            ],
+            "title": "Amount"
+          },
+          "who": {
+            "type": "string",
+            "enum": [
+              "fit",
+              "check",
+              "unknown",
+              "nofit"
+            ],
+            "title": "Who"
+          },
+          "time": {
+            "type": "string",
+            "enum": [
+              "fit",
+              "check",
+              "unknown",
+              "nofit"
+            ],
+            "title": "Time"
+          }
+        },
+        "type": "object",
+        "required": [
+          "country",
+          "theme",
+          "amount",
+          "who",
+          "time"
+        ],
+        "title": "CriteriaResult",
+        "description": "One result per criterion. Missing information is 'unknown', never a guess."
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "Home": {
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date",
+            "title": "Date"
+          },
+          "ready_at": {
+            "type": "string",
+            "title": "Ready At"
+          },
+          "person": {
+            "$ref": "#/components/schemas/Person"
+          },
+          "picture": {
+            "type": "string",
+            "title": "Picture"
+          },
+          "brief": {
+            "items": {
+              "$ref": "#/components/schemas/BriefLine"
+            },
+            "type": "array",
+            "maxItems": 3,
+            "title": "Brief"
+          },
+          "layout": {
+            "items": {
+              "$ref": "#/components/schemas/LayoutCard"
+            },
+            "type": "array",
+            "title": "Layout"
+          }
+        },
+        "type": "object",
+        "required": [
+          "date",
+          "ready_at",
+          "person",
+          "picture",
+          "brief",
+          "layout"
+        ],
+        "title": "Home"
+      },
+      "LayoutCard": {
+        "properties": {
+          "card": {
+            "type": "string",
+            "enum": [
+              "brief",
+              "tasks",
+              "numbers",
+              "calls",
+              "places",
+              "rate",
+              "node",
+              "money",
+              "letter"
+            ],
+            "title": "Card"
+          },
+          "w": {
+            "type": "integer",
+            "maximum": 12.0,
+            "minimum": 3.0,
+            "title": "W",
+            "description": "Width in columns, the page has 12"
+          },
+          "h": {
+            "type": "integer",
+            "maximum": 12.0,
+            "minimum": 3.0,
+            "title": "H",
+            "description": "Height in rows of 44 px"
+          }
+        },
+        "type": "object",
+        "required": [
+          "card",
+          "w",
+          "h"
+        ],
+        "title": "LayoutCard"
+      },
+      "Letter": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "for": {
+            "type": "string",
+            "title": "For"
+          },
+          "send_on": {
+            "type": "string",
+            "format": "date",
+            "title": "Send On"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "sent"
+            ],
+            "title": "State"
+          },
+          "points": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Points"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "for",
+          "send_on",
+          "state",
+          "points"
+        ],
+        "title": "Letter"
+      },
+      "Money": {
+        "properties": {
+          "currency": {
+            "type": "string",
+            "title": "Currency"
+          },
+          "quarters": {
+            "items": {
+              "$ref": "#/components/schemas/Quarter"
+            },
+            "type": "array",
+            "title": "Quarters"
+          }
+        },
+        "type": "object",
+        "required": [
+          "currency",
+          "quarters"
+        ],
+        "title": "Money"
+      },
+      "MoneyNumbers": {
+        "properties": {
+          "currency": {
+            "type": "string",
+            "title": "Currency"
+          },
+          "asked": {
+            "type": "integer",
+            "title": "Asked"
+          },
+          "granted": {
+            "type": "integer",
+            "title": "Granted"
+          },
+          "waiting": {
+            "type": "integer",
+            "title": "Waiting"
+          }
+        },
+        "type": "object",
+        "required": [
+          "currency",
+          "asked",
+          "granted",
+          "waiting"
+        ],
+        "title": "MoneyNumbers"
+      },
+      "News": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "date": {
+            "type": "string",
+            "format": "date",
+            "title": "Date"
+          },
+          "level": {
+            "type": "string",
+            "enum": [
+              "now",
+              "watch",
+              "info"
+            ],
+            "title": "Level"
+          },
+          "topic": {
+            "type": "string",
+            "title": "Topic"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "why": {
+            "type": "string",
+            "title": "Why",
+            "description": "One sentence: why this matters to this NGO"
+          },
+          "source": {
+            "type": "string",
+            "title": "Source"
+          },
+          "url": {
+            "type": "string",
+            "title": "Url"
+          },
+          "place": {
+            "$ref": "#/components/schemas/Place"
+          },
+          "call": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Call",
+            "description": "Id of an open call that fits the story"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "date",
+          "level",
+          "topic",
+          "title",
+          "why",
+          "source",
+          "url",
+          "place",
+          "call"
+        ],
+        "title": "News"
+      },
+      "NewsList": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/News"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items"
+        ],
+        "title": "NewsList"
+      },
+      "NextDeadline": {
+        "properties": {
+          "call": {
+            "type": "string",
+            "title": "Call"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "date": {
+            "type": "string",
+            "format": "date",
+            "title": "Date"
+          },
+          "days": {
+            "type": "integer",
+            "title": "Days"
+          }
+        },
+        "type": "object",
+        "required": [
+          "call",
+          "title",
+          "date",
+          "days"
+        ],
+        "title": "NextDeadline"
+      },
+      "NodeStatus": {
+        "properties": {
+          "connected": {
+            "type": "boolean",
+            "title": "Connected"
+          },
+          "done_this_week": {
+            "type": "integer",
+            "title": "Done This Week"
+          },
+          "running": {
+            "type": "integer",
+            "title": "Running"
+          },
+          "waiting": {
+            "type": "integer",
+            "title": "Waiting"
+          },
+          "last_seen": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Seen"
+          }
+        },
+        "type": "object",
+        "required": [
+          "connected",
+          "done_this_week",
+          "running",
+          "waiting",
+          "last_seen"
+        ],
+        "title": "NodeStatus",
+        "description": "What the NGO's own server tells the cloud. Never a file name, never a text."
+      },
+      "Note": {
+        "properties": {
+          "who": {
+            "type": "string",
+            "title": "Who"
+          },
+          "date": {
+            "type": "string",
+            "format": "date",
+            "title": "Date"
+          },
+          "text": {
+            "type": "string",
+            "title": "Text"
+          }
+        },
+        "type": "object",
+        "required": [
+          "who",
+          "date",
+          "text"
+        ],
+        "title": "Note"
+      },
+      "NoteIn": {
+        "properties": {
+          "text": {
+            "type": "string",
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Text"
+          }
+        },
+        "type": "object",
+        "required": [
+          "text"
+        ],
+        "title": "NoteIn"
+      },
+      "Notes": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/Note"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items"
+        ],
+        "title": "Notes"
+      },
+      "Notification": {
+        "properties": {
+          "who": {
+            "type": "string",
+            "title": "Who",
+            "description": "A person's id, or 'canopy'"
+          },
+          "text": {
+            "type": "string",
+            "title": "Text"
+          },
+          "object": {
+            "type": "string",
+            "title": "Object"
+          },
+          "days_ago": {
+            "type": "integer",
+            "title": "Days Ago"
+          }
+        },
+        "type": "object",
+        "required": [
+          "who",
+          "text",
+          "object",
+          "days_ago"
+        ],
+        "title": "Notification"
+      },
+      "Notifications": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/Notification"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items"
+        ],
+        "title": "Notifications"
+      },
+      "Numbers": {
+        "properties": {
+          "calls": {
+            "$ref": "#/components/schemas/CallNumbers"
+          },
+          "next_deadline": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/NextDeadline"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "money": {
+            "$ref": "#/components/schemas/MoneyNumbers",
+            "description": "The last four quarters"
+          },
+          "sources": {
+            "$ref": "#/components/schemas/SourceNumbers"
+          }
+        },
+        "type": "object",
+        "required": [
+          "calls",
+          "next_deadline",
+          "money",
+          "sources"
+        ],
+        "title": "Numbers"
+      },
+      "Org": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "short": {
+            "type": "string",
+            "title": "Short",
+            "description": "Two letters for the small square in the top bar"
+          },
+          "legal_form": {
+            "type": "string",
+            "title": "Legal Form"
+          },
+          "field": {
+            "type": "string",
+            "title": "Field",
+            "description": "One line: what the NGO works on"
+          },
+          "countries": {
+            "items": {
+              "$ref": "#/components/schemas/Country"
+            },
+            "type": "array",
+            "title": "Countries"
+          },
+          "languages": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Languages"
+          },
+          "ready_at": {
+            "type": "string",
+            "title": "Ready At",
+            "description": "When the morning must be ready",
+            "examples": [
+              "06:00"
+            ]
+          },
+          "picture": {
+            "type": "string",
+            "title": "Picture",
+            "description": "lake, village, savanna, mountains, or the address of the NGO's own photo"
+          },
+          "map": {
+            "type": "string",
+            "title": "Map",
+            "description": "Which map the page draws"
+          },
+          "criteria": {
+            "$ref": "#/components/schemas/Criteria"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "short",
+          "legal_form",
+          "field",
+          "countries",
+          "languages",
+          "ready_at",
+          "picture",
+          "map",
+          "criteria"
+        ],
+        "title": "Org"
+      },
+      "OrgPatch": {
+        "properties": {
+          "ready_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^\\d{2}:\\d{2}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ready At"
+          },
+          "picture": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Picture"
+          }
+        },
+        "type": "object",
+        "title": "OrgPatch"
+      },
+      "Passage": {
+        "properties": {
+          "criterion": {
+            "type": "string",
+            "enum": [
+              "country",
+              "theme",
+              "amount",
+              "who",
+              "time"
+            ],
+            "title": "Criterion"
+          },
+          "rating": {
+            "type": "string",
+            "enum": [
+              "fit",
+              "check",
+              "unknown",
+              "nofit"
+            ],
+            "title": "Rating"
+          },
+          "start": {
+            "type": "integer",
+            "title": "Start"
+          },
+          "end": {
+            "type": "integer",
+            "title": "End"
+          },
+          "page": {
+            "type": "integer",
+            "title": "Page"
+          }
+        },
+        "type": "object",
+        "required": [
+          "criterion",
+          "rating",
+          "start",
+          "end",
+          "page"
+        ],
+        "title": "Passage",
+        "description": "Where in the text a rating comes from."
+      },
+      "People": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/Person"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items"
+        ],
+        "title": "People"
+      },
+      "Person": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name"
+        ],
+        "title": "Person"
+      },
+      "Place": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "lat": {
+            "type": "number",
+            "title": "Lat"
+          },
+          "lon": {
+            "type": "number",
+            "title": "Lon"
+          },
+          "country": {
+            "type": "string",
+            "title": "Country"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "lat",
+          "lon",
+          "country"
+        ],
+        "title": "Place"
+      },
+      "PlanStep": {
+        "properties": {
+          "key": {
+            "type": "string",
+            "enum": [
+              "decide",
+              "write",
+              "check"
+            ],
+            "title": "Key"
+          },
+          "until": {
+            "type": "string",
+            "format": "date",
+            "title": "Until"
+          }
+        },
+        "type": "object",
+        "required": [
+          "key",
+          "until"
+        ],
+        "title": "PlanStep"
+      },
+      "Quarter": {
+        "properties": {
+          "quarter": {
+            "type": "string",
+            "title": "Quarter",
+            "examples": [
+              "2026-Q4"
+            ]
+          },
+          "asked": {
+            "type": "integer",
+            "title": "Asked"
+          },
+          "granted": {
+            "type": "integer",
+            "title": "Granted"
+          },
+          "waiting": {
+            "type": "integer",
+            "title": "Waiting"
+          }
+        },
+        "type": "object",
+        "required": [
+          "quarter",
+          "asked",
+          "granted",
+          "waiting"
+        ],
+        "title": "Quarter"
+      },
+      "Rate": {
+        "properties": {
+          "base": {
+            "type": "string",
+            "title": "Base"
+          },
+          "quote": {
+            "type": "string",
+            "title": "Quote"
+          },
+          "value": {
+            "type": "number",
+            "title": "Value"
+          },
+          "amount": {
+            "type": "integer",
+            "title": "Amount",
+            "description": "The amount the page shows first"
+          },
+          "source": {
+            "type": "string",
+            "title": "Source"
+          },
+          "date": {
+            "type": "string",
+            "format": "date",
+            "title": "Date"
+          },
+          "history": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "History",
+            "description": "One value per day, oldest first"
+          }
+        },
+        "type": "object",
+        "required": [
+          "base",
+          "quote",
+          "value",
+          "amount",
+          "source",
+          "date",
+          "history"
+        ],
+        "title": "Rate"
+      },
+      "Ref": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "call",
+              "news"
+            ],
+            "title": "Type"
+          },
+          "id": {
+            "type": "string",
+            "title": "Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "type",
+          "id"
+        ],
+        "title": "Ref"
+      },
+      "ShareIn": {
+        "properties": {
+          "to": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "minItems": 1,
+            "title": "To",
+            "description": "Ids of the people"
+          },
+          "note": {
+            "type": "string",
+            "title": "Note",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "required": [
+          "to"
+        ],
+        "title": "ShareIn"
+      },
+      "Source": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "on": {
+            "type": "boolean",
+            "title": "On"
+          },
+          "ok": {
+            "type": "boolean",
+            "title": "Ok",
+            "description": "False when the source did not answer in the last run"
+          },
+          "read_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Read At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "on",
+          "ok",
+          "read_at"
+        ],
+        "title": "Source"
+      },
+      "SourceNumbers": {
+        "properties": {
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "answered": {
+            "type": "integer",
+            "title": "Answered"
+          },
+          "failed": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Failed",
+            "description": "Names of the sources that did not answer"
+          }
+        },
+        "type": "object",
+        "required": [
+          "total",
+          "answered",
+          "failed"
+        ],
+        "title": "SourceNumbers"
+      },
+      "SourcePatch": {
+        "properties": {
+          "on": {
+            "type": "boolean",
+            "title": "On"
+          }
+        },
+        "type": "object",
+        "required": [
+          "on"
+        ],
+        "title": "SourcePatch"
+      },
+      "Sources": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/Source"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items"
+        ],
+        "title": "Sources"
+      },
+      "Task": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "text": {
+            "type": "string",
+            "title": "Text"
+          },
+          "note": {
+            "type": "string",
+            "title": "Note"
+          },
+          "due": {
+            "type": "string",
+            "format": "date",
+            "title": "Due"
+          },
+          "ref": {
+            "$ref": "#/components/schemas/Ref"
+          },
+          "done": {
+            "type": "boolean",
+            "title": "Done"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "text",
+          "note",
+          "due",
+          "ref",
+          "done"
+        ],
+        "title": "Task"
+      },
+      "TaskPatch": {
+        "properties": {
+          "done": {
+            "type": "boolean",
+            "title": "Done"
+          }
+        },
+        "type": "object",
+        "required": [
+          "done"
+        ],
+        "title": "TaskPatch"
+      },
+      "Tasks": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/Task"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items"
+        ],
+        "title": "Tasks"
+      },
+      "TimeRule": {
+        "properties": {
+          "min_days": {
+            "type": "integer",
+            "title": "Min Days",
+            "description": "The NGO needs at least this many days to apply"
+          }
+        },
+        "type": "object",
+        "required": [
+          "min_days"
+        ],
+        "title": "TimeRule"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}

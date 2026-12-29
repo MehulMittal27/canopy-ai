@@ -1,0 +1,983 @@
+{
+ "org": {
+  "id": "savanna-vets",
+  "name": "Savanna Vets",
+  "short": "SV",
+  "legal_form": "german_ev",
+  "field": {
+   "en": "Animals and the people who live with them",
+   "de": "Tiere und die Menschen, die mit ihnen leben",
+   "fr": "Les animaux et les gens qui vivent avec eux"
+  },
+  "countries": [
+   {
+    "code": "KE",
+    "name": {
+     "en": "Kenya",
+     "de": "Kenia",
+     "fr": "Kenya"
+    }
+   },
+   {
+    "code": "TZ",
+    "name": {
+     "en": "Tanzania",
+     "de": "Tansania",
+     "fr": "Tanzanie"
+    }
+   },
+   {
+    "code": "MW",
+    "name": {
+     "en": "Malawi",
+     "de": "Malawi",
+     "fr": "Malawi"
+    }
+   }
+  ],
+  "languages": [
+   "de",
+   "en"
+  ],
+  "ready_at": "06:00",
+  "picture": "savanna",
+  "map": "ea",
+  "criteria": {
+   "country": {
+    "en": "Kenya, Tanzania, Malawi",
+    "de": "Kenia, Tansania, Malawi",
+    "fr": "Kenya, Tanzanie, Malawi"
+   },
+   "theme": {
+    "en": "Working animals, rabies, training",
+    "de": "Arbeitstiere, Tollwut, Ausbildung",
+    "fr": "Animaux de travail, rage, formation"
+   },
+   "amount": {
+    "min": 10000,
+    "max": 80000,
+    "currency": "EUR"
+   },
+   "who": {
+    "en": "German non-profit (e.V.)",
+    "de": "Gemeinnütziger Verein (e. V.)",
+    "fr": "Association allemande (e.V.)"
+   },
+   "time": {
+    "min_days": 14
+   }
+  }
+ },
+ "team": {
+  "items": [
+   {
+    "id": "jonas",
+    "name": "Jonas"
+   },
+   {
+    "id": "amina",
+    "name": "Amina"
+   },
+   {
+    "id": "tobias",
+    "name": "Tobias"
+   }
+  ]
+ },
+ "home": {
+  "date": "2027-01-11",
+  "ready_at": "06:00",
+  "person": {
+   "id": "jonas",
+   "name": "Jonas"
+  },
+  "picture": "savanna",
+  "brief": [
+   {
+    "kind": "news",
+    "ref": {
+     "type": "news",
+     "id": "n1"
+    },
+    "text": {
+     "en": "Villages near **Kajiado** report rabies. A vaccine fund is open.",
+     "de": "Dörfer bei **Kajiado** melden Tollwut. Ein Impffonds ist offen.",
+     "fr": "Des villages près de **Kajiado** signalent la rage. Un fonds pour les vaccins est ouvert."
+    }
+   },
+   {
+    "kind": "call",
+    "ref": {
+     "type": "call",
+     "id": "c1"
+    },
+    "text": {
+     "en": "**“Mobile clinics”** fits all five of your criteria. 14 days are left.",
+     "de": "**„Mobile Kliniken“** passt zu allen fünf Kriterien. Noch 14 Tage.",
+     "fr": "**« Cliniques mobiles »** remplit vos cinq critères. Il reste 14 jours."
+    }
+   },
+   {
+    "kind": "rule",
+    "ref": {
+     "type": "news",
+     "id": "n2"
+    },
+    "text": {
+     "en": "**Tanzania** debates new rules for the donkey trade this week.",
+     "de": "**Tansania** berät diese Woche neue Regeln für den Eselhandel.",
+     "fr": "La **Tanzanie** débat cette semaine de nouvelles règles pour le commerce des ânes."
+    }
+   }
+  ],
+  "layout": [
+   {
+    "card": "brief",
+    "w": 8,
+    "h": 8
+   },
+   {
+    "card": "tasks",
+    "w": 4,
+    "h": 8
+   },
+   {
+    "card": "numbers",
+    "w": 12,
+    "h": 3
+   },
+   {
+    "card": "calls",
+    "w": 12,
+    "h": 9
+   },
+   {
+    "card": "places",
+    "w": 8,
+    "h": 9
+   },
+   {
+    "card": "rate",
+    "w": 4,
+    "h": 4
+   },
+   {
+    "card": "node",
+    "w": 4,
+    "h": 5
+   },
+   {
+    "card": "money",
+    "w": 7,
+    "h": 7
+   },
+   {
+    "card": "letter",
+    "w": 5,
+    "h": 7
+   }
+  ]
+ },
+ "tasks": {
+  "items": [
+   {
+    "id": "t1",
+    "text": {
+     "en": "Decide on “Mobile clinics”",
+     "de": "Über „Mobile Kliniken“ entscheiden",
+     "fr": "Décider pour « Cliniques mobiles »"
+    },
+    "note": {
+     "en": "Amina wants to apply",
+     "de": "Amina möchte sich bewerben",
+     "fr": "Amina veut postuler"
+    },
+    "due": "2027-01-15",
+    "ref": {
+     "type": "call",
+     "id": "c1"
+    },
+    "done": false
+   },
+   {
+    "id": "t2",
+    "text": {
+     "en": "Call the vet team in Kajiado",
+     "de": "Das Tierarztteam in Kajiado anrufen",
+     "fr": "Appeler l’équipe vétérinaire de Kajiado"
+    },
+    "note": {
+     "en": "How many doses are left?",
+     "de": "Wie viele Impfdosen sind noch da?",
+     "fr": "Combien de doses reste-t-il ?"
+    },
+    "due": "2027-01-11",
+    "ref": {
+     "type": "news",
+     "id": "n1"
+    },
+    "done": false
+   },
+   {
+    "id": "t3",
+    "text": {
+     "en": "Send the training plan to Amina",
+     "de": "Den Ausbildungsplan an Amina schicken",
+     "fr": "Envoyer le plan de formation à Amina"
+    },
+    "note": {
+     "en": "She writes the application",
+     "de": "Sie schreibt den Antrag",
+     "fr": "Elle rédige la demande"
+    },
+    "due": "2027-01-14",
+    "ref": {
+     "type": "call",
+     "id": "c3"
+    },
+    "done": false
+   },
+   {
+    "id": "t4",
+    "text": {
+     "en": "Write one page about the new rules",
+     "de": "Eine Seite über die neuen Regeln schreiben",
+     "fr": "Écrire une page sur les nouvelles règles"
+    },
+    "note": {
+     "en": "For the board",
+     "de": "Für den Vorstand",
+     "fr": "Pour le comité"
+    },
+    "due": "2027-01-20",
+    "ref": {
+     "type": "news",
+     "id": "n2"
+    },
+    "done": false
+   }
+  ]
+ },
+ "numbers": {
+  "calls": {
+   "open": 6,
+   "fit": 3,
+   "check": 2,
+   "unknown": 0,
+   "nofit": 1,
+   "new": 2
+  },
+  "next_deadline": {
+   "call": "c1",
+   "title": {
+    "en": "Mobile clinics",
+    "de": "Mobile Kliniken",
+    "fr": "Cliniques mobiles"
+   },
+   "date": "2027-01-25",
+   "days": 14
+  },
+  "money": {
+   "currency": "EUR",
+   "asked": 190000,
+   "granted": 80000,
+   "waiting": 42000
+  },
+  "sources": {
+   "total": 8,
+   "answered": 8,
+   "failed": []
+  }
+ },
+ "calls": {
+  "items": [
+   {
+    "id": "c1",
+    "funder": "Stiftung Weidegrund",
+    "amount": {
+     "min": 15000,
+     "max": 50000,
+     "currency": "EUR"
+    },
+    "deadline": "2027-01-25",
+    "published": "2027-01-07",
+    "rating": "fit",
+    "step": "deciding",
+    "owner": "jonas",
+    "title": {
+     "en": "Mobile clinics for working animals",
+     "de": "Mobile Kliniken für Arbeitstiere",
+     "fr": "Des cliniques mobiles pour les animaux de travail"
+    },
+    "short": {
+     "en": "Mobile clinics",
+     "de": "Mobile Kliniken",
+     "fr": "Cliniques mobiles"
+    },
+    "criteria": {
+     "country": "fit",
+     "theme": "fit",
+     "amount": "fit",
+     "who": "fit",
+     "time": "fit"
+    },
+    "plan": [
+     {
+      "key": "decide",
+      "until": "2027-01-15"
+     },
+     {
+      "key": "write",
+      "until": "2027-01-23"
+     },
+     {
+      "key": "check",
+      "until": "2027-01-25"
+     }
+    ],
+    "url": "https://example.org/savanna-vets/c1",
+    "new": true
+   },
+   {
+    "id": "c2",
+    "funder": "One Herd Fund",
+    "amount": {
+     "min": 20000,
+     "max": 75000,
+     "currency": "EUR"
+    },
+    "deadline": "2027-02-08",
+    "published": "2027-01-10",
+    "rating": "fit",
+    "step": null,
+    "owner": null,
+    "title": {
+     "en": "Vaccines against rabies in villages",
+     "de": "Impfungen gegen Tollwut in Dörfern",
+     "fr": "Des vaccins contre la rage dans les villages"
+    },
+    "short": {
+     "en": "Rabies vaccines",
+     "de": "Tollwut-Impfungen",
+     "fr": "Vaccins contre la rage"
+    },
+    "criteria": {
+     "country": "fit",
+     "theme": "fit",
+     "amount": "fit",
+     "who": "fit",
+     "time": "fit"
+    },
+    "plan": [
+     {
+      "key": "decide",
+      "until": "2027-01-15"
+     },
+     {
+      "key": "write",
+      "until": "2027-02-06"
+     },
+     {
+      "key": "check",
+      "until": "2027-02-08"
+     }
+    ],
+    "url": "https://example.org/savanna-vets/c2",
+    "new": true
+   },
+   {
+    "id": "c6",
+    "funder": "Global Livestock Lab",
+    "amount": {
+     "min": 300000,
+     "max": 900000,
+     "currency": "EUR"
+    },
+    "deadline": "2027-02-19",
+    "published": "2026-12-11",
+    "rating": "nofit",
+    "step": null,
+    "owner": null,
+    "title": {
+     "en": "Research on livestock and climate",
+     "de": "Forschung zu Vieh und Klima",
+     "fr": "Recherche sur le bétail et le climat"
+    },
+    "short": {
+     "en": "Livestock research",
+     "de": "Viehforschung",
+     "fr": "Recherche bétail"
+    },
+    "criteria": {
+     "country": "fit",
+     "theme": "check",
+     "amount": "nofit",
+     "who": "nofit",
+     "time": "fit"
+    },
+    "plan": [],
+    "url": "https://example.org/savanna-vets/c6",
+    "new": false
+   },
+   {
+    "id": "c3",
+    "funder": "Fonds Grünes Handwerk",
+    "amount": {
+     "min": 40000,
+     "max": 120000,
+     "currency": "EUR"
+    },
+    "deadline": "2027-03-01",
+    "published": "2026-12-09",
+    "rating": "check",
+    "step": "writing",
+    "owner": "amina",
+    "title": {
+     "en": "Training for young animal health workers",
+     "de": "Ausbildung für junge Tiergesundheitshelfer",
+     "fr": "Former de jeunes agents de santé animale"
+    },
+    "short": {
+     "en": "Training",
+     "de": "Ausbildung",
+     "fr": "Formation"
+    },
+    "criteria": {
+     "country": "fit",
+     "theme": "fit",
+     "amount": "check",
+     "who": "fit",
+     "time": "fit"
+    },
+    "plan": [
+     {
+      "key": "write",
+      "until": "2027-02-22"
+     },
+     {
+      "key": "check",
+      "until": "2027-03-01"
+     }
+    ],
+    "url": "https://example.org/savanna-vets/c3",
+    "new": false
+   },
+   {
+    "id": "c4",
+    "funder": "Treeline Trust",
+    "amount": {
+     "min": null,
+     "max": 60000,
+     "currency": "EUR"
+    },
+    "deadline": "2027-03-26",
+    "published": "2026-12-16",
+    "rating": "check",
+    "step": null,
+    "owner": null,
+    "title": {
+     "en": "Safe paths for wild animals near villages",
+     "de": "Sichere Wege für Wildtiere in Dorfnähe",
+     "fr": "Des passages sûrs pour la faune près des villages"
+    },
+    "short": {
+     "en": "Wild paths",
+     "de": "Wildwege",
+     "fr": "Passages sauvages"
+    },
+    "criteria": {
+     "country": "fit",
+     "theme": "check",
+     "amount": "fit",
+     "who": "fit",
+     "time": "fit"
+    },
+    "plan": [
+     {
+      "key": "decide",
+      "until": "2027-01-22"
+     },
+     {
+      "key": "write",
+      "until": "2027-03-19"
+     },
+     {
+      "key": "check",
+      "until": "2027-03-26"
+     }
+    ],
+    "url": "https://example.org/savanna-vets/c4",
+    "new": false
+   },
+   {
+    "id": "c5",
+    "funder": "Stiftung Kieselweg",
+    "amount": {
+     "min": 10000,
+     "max": 15000,
+     "currency": "EUR"
+    },
+    "deadline": null,
+    "published": "2026-11-20",
+    "rating": "fit",
+    "step": null,
+    "owner": null,
+    "title": {
+     "en": "Tools and repairs for small teams",
+     "de": "Geräte und Reparaturen für kleine Teams",
+     "fr": "Outils et réparations pour petites équipes"
+    },
+    "short": {
+     "en": "Tools",
+     "de": "Geräte",
+     "fr": "Outils"
+    },
+    "criteria": {
+     "country": "fit",
+     "theme": "fit",
+     "amount": "fit",
+     "who": "fit",
+     "time": "fit"
+    },
+    "plan": [],
+    "url": "https://example.org/savanna-vets/c5",
+    "new": false
+   }
+  ],
+  "total": 6
+ },
+ "applications": {
+  "items": [
+   {
+    "id": "p1",
+    "title": {
+     "en": "A vehicle for the clinic in Dodoma",
+     "de": "Ein Fahrzeug für die Klinik in Dodoma",
+     "fr": "Un véhicule pour la clinique de Dodoma"
+    },
+    "funder": "Stiftung Vierfeld",
+    "step": "sent",
+    "amount": 42000,
+    "date": "2026-12-10",
+    "owner": "tobias"
+   },
+   {
+    "id": "p2",
+    "title": {
+     "en": "Shade and water at the cattle market",
+     "de": "Schatten und Wasser am Viehmarkt",
+     "fr": "De l’ombre et de l’eau au marché au bétail"
+    },
+    "funder": "Stiftung Weidegrund",
+    "step": "granted",
+    "amount": 28000,
+    "date": "2026-11-24",
+    "owner": "jonas"
+   }
+  ]
+ },
+ "news": {
+  "items": [
+   {
+    "id": "n1",
+    "date": "2027-01-11",
+    "level": "now",
+    "topic": "health",
+    "call": "c2",
+    "source": {
+     "en": "County radio",
+     "de": "Regionalradio",
+     "fr": "Radio du comté"
+    },
+    "title": {
+     "en": "Rabies in three villages, dogs get vaccinated",
+     "de": "Tollwut in drei Dörfern, Hunde werden geimpft",
+     "fr": "La rage dans trois villages, les chiens sont vaccinés"
+    },
+    "why": {
+     "en": "Your team works in this county.",
+     "de": "Ihr Team arbeitet in diesem Bezirk.",
+     "fr": "Votre équipe travaille dans ce comté."
+    },
+    "url": "https://example.org/news/savanna-vets/n1",
+    "place": {
+     "name": "Kajiado",
+     "lat": -1.852,
+     "lon": 36.777,
+     "country": "KE"
+    }
+   },
+   {
+    "id": "n2",
+    "date": "2027-01-10",
+    "level": "watch",
+    "topic": "rules",
+    "call": null,
+    "source": {
+     "en": "National newspaper",
+     "de": "Überregionale Zeitung",
+     "fr": "Journal national"
+    },
+    "title": {
+     "en": "Parliament debates rules for the donkey trade",
+     "de": "Parlament berät Regeln für den Eselhandel",
+     "fr": "Le parlement débat du commerce des ânes"
+    },
+    "why": {
+     "en": "The rules would protect the animals you treat.",
+     "de": "Die Regeln würden die Tiere schützen, die Sie behandeln.",
+     "fr": "Ces règles protégeraient les animaux que vous soignez."
+    },
+    "url": "https://example.org/news/savanna-vets/n2",
+    "place": {
+     "name": "Dodoma",
+     "lat": -6.173,
+     "lon": 35.742,
+     "country": "TZ"
+    }
+   },
+   {
+    "id": "n3",
+    "date": "2027-01-09",
+    "level": "watch",
+    "topic": "climate",
+    "call": null,
+    "source": {
+     "en": "Weather service",
+     "de": "Wetterdienst",
+     "fr": "Service météo"
+    },
+    "title": {
+     "en": "Dry weeks ahead, grass is short",
+     "de": "Trockene Wochen, das Gras wird knapp",
+     "fr": "Des semaines sèches, l’herbe se fait rare"
+    },
+    "why": {
+     "en": "Cattle walk further to reach water.",
+     "de": "Rinder laufen weiter bis zum Wasser.",
+     "fr": "Le bétail marche plus loin pour boire."
+    },
+    "url": "https://example.org/news/savanna-vets/n3",
+    "place": {
+     "name": "Lilongwe",
+     "lat": -13.967,
+     "lon": 33.787,
+     "country": "MW"
+    }
+   },
+   {
+    "id": "n4",
+    "date": "2027-01-08",
+    "level": "info",
+    "topic": "education",
+    "call": null,
+    "source": {
+     "en": "University news",
+     "de": "Universitätsnachrichten",
+     "fr": "Nouvelles de l’université"
+    },
+    "title": {
+     "en": "Vet school offers forty free places",
+     "de": "Tierarztschule bietet vierzig freie Plätze",
+     "fr": "L’école vétérinaire offre quarante places gratuites"
+    },
+    "why": {
+     "en": "Your young helpers can apply.",
+     "de": "Ihre jungen Helfer können sich bewerben.",
+     "fr": "Vos jeunes aides peuvent postuler."
+    },
+    "url": "https://example.org/news/savanna-vets/n4",
+    "place": {
+     "name": "Arusha",
+     "lat": -3.367,
+     "lon": 36.683,
+     "country": "TZ"
+    }
+   },
+   {
+    "id": "n5",
+    "date": "2027-01-07",
+    "level": "info",
+    "topic": "health",
+    "call": null,
+    "source": {
+     "en": "City notice",
+     "de": "Mitteilung der Stadt",
+     "fr": "Avis de la ville"
+    },
+    "title": {
+     "en": "The city treats street dogs for free",
+     "de": "Die Stadt behandelt Straßenhunde kostenlos",
+     "fr": "La ville soigne gratuitement les chiens errants"
+    },
+    "why": {
+     "en": "It works like your programme.",
+     "de": "Es arbeitet wie Ihr Programm.",
+     "fr": "Cela ressemble à votre programme."
+    },
+    "url": "https://example.org/news/savanna-vets/n5",
+    "place": {
+     "name": "Blantyre",
+     "lat": -15.786,
+     "lon": 35.006,
+     "country": "MW"
+    }
+   }
+  ]
+ },
+ "sources": {
+  "items": [
+   {
+    "id": "s1",
+    "name": {
+     "en": "County radio",
+     "de": "Regionalradio",
+     "fr": "Radio du comté"
+    },
+    "on": true,
+    "ok": true,
+    "read_at": "2027-01-11T06:00:00"
+   },
+   {
+    "id": "s2",
+    "name": {
+     "en": "National newspaper",
+     "de": "Überregionale Zeitung",
+     "fr": "Journal national"
+    },
+    "on": true,
+    "ok": true,
+    "read_at": "2027-01-11T06:00:00"
+   },
+   {
+    "id": "s3",
+    "name": {
+     "en": "Weather service",
+     "de": "Wetterdienst",
+     "fr": "Service météo"
+    },
+    "on": true,
+    "ok": true,
+    "read_at": "2027-01-11T06:00:00"
+   },
+   {
+    "id": "s4",
+    "name": {
+     "en": "University news",
+     "de": "Universitätsnachrichten",
+     "fr": "Nouvelles de l’université"
+    },
+    "on": true,
+    "ok": true,
+    "read_at": "2027-01-11T06:00:00"
+   },
+   {
+    "id": "s5",
+    "name": {
+     "en": "City notices",
+     "de": "Mitteilungen der Städte",
+     "fr": "Avis des villes"
+    },
+    "on": true,
+    "ok": true,
+    "read_at": "2027-01-11T06:00:00"
+   },
+   {
+    "id": "s6",
+    "name": {
+     "en": "EU funding portal",
+     "de": "EU-Förderportal",
+     "fr": "Fonds européens"
+    },
+    "on": true,
+    "ok": true,
+    "read_at": "2027-01-11T06:00:00"
+   },
+   {
+    "id": "s7",
+    "name": {
+     "en": "Foundation directory",
+     "de": "Stiftungsverzeichnis",
+     "fr": "Annuaire des fondations"
+    },
+    "on": true,
+    "ok": true,
+    "read_at": "2027-01-11T06:00:00"
+   },
+   {
+    "id": "s8",
+    "name": {
+     "en": "Animal health bulletin",
+     "de": "Tiergesundheitsbulletin",
+     "fr": "Bulletin de santé animale"
+    },
+    "on": true,
+    "ok": true,
+    "read_at": "2027-01-11T06:00:00"
+   }
+  ]
+ },
+ "money": {
+  "currency": "EUR",
+  "quarters": [
+   {
+    "quarter": "2025-Q1",
+    "asked": 18000,
+    "granted": 18000,
+    "waiting": 0
+   },
+   {
+    "quarter": "2025-Q2",
+    "asked": 40000,
+    "granted": 0,
+    "waiting": 0
+   },
+   {
+    "quarter": "2025-Q3",
+    "asked": 35000,
+    "granted": 15000,
+    "waiting": 0
+   },
+   {
+    "quarter": "2025-Q4",
+    "asked": 50000,
+    "granted": 50000,
+    "waiting": 0
+   },
+   {
+    "quarter": "2026-Q1",
+    "asked": 22000,
+    "granted": 0,
+    "waiting": 0
+   },
+   {
+    "quarter": "2026-Q2",
+    "asked": 60000,
+    "granted": 40000,
+    "waiting": 0
+   },
+   {
+    "quarter": "2026-Q3",
+    "asked": 30000,
+    "granted": 12000,
+    "waiting": 0
+   },
+   {
+    "quarter": "2026-Q4",
+    "asked": 78000,
+    "granted": 28000,
+    "waiting": 42000
+   }
+  ]
+ },
+ "rate": {
+  "base": "EUR",
+  "quote": "KES",
+  "value": 151.4,
+  "amount": 500,
+  "source": {
+   "en": "Central bank of Kenya",
+   "de": "Zentralbank von Kenia",
+   "fr": "Banque centrale du Kenya"
+  },
+  "date": "2027-01-11",
+  "history": [
+   149.2,
+   149.4,
+   149.1,
+   149.6,
+   149.8,
+   149.7,
+   150.1,
+   150.0,
+   150.3,
+   150.2,
+   150.6,
+   150.5,
+   150.4,
+   150.8,
+   150.7,
+   151.0,
+   150.9,
+   150.8,
+   151.1,
+   151.0,
+   151.3,
+   151.2,
+   151.0,
+   151.2,
+   151.4,
+   151.3,
+   151.5,
+   151.4,
+   151.3,
+   151.4
+  ]
+ },
+ "node": {
+  "connected": true,
+  "done_this_week": 5,
+  "running": 0,
+  "waiting": 0,
+  "last_seen": "2027-01-11T05:59:00"
+ },
+ "letter": {
+  "id": "d2",
+  "for": {
+   "en": "Board, 4 people",
+   "de": "Vorstand, 4 Personen",
+   "fr": "Comité, 4 personnes"
+  },
+  "send_on": "2027-01-15",
+  "state": "draft",
+  "points": [
+   {
+    "en": "Rabies in three villages near Kajiado. Our team calls them today.",
+    "de": "Tollwut in drei Dörfern bei Kajiado. Unser Team ruft heute an.",
+    "fr": "La rage dans trois villages près de Kajiado. Notre équipe les appelle aujourd’hui."
+   },
+   {
+    "en": "“Mobile clinics” fits all our criteria. We decide by Friday.",
+    "de": "„Mobile Kliniken“ passt zu allen Kriterien. Wir entscheiden bis Freitag.",
+    "fr": "« Cliniques mobiles » remplit tous nos critères. Nous décidons d’ici vendredi."
+   },
+   {
+    "en": "Shade and water at the market are funded: €28,000.",
+    "de": "Schatten und Wasser am Viehmarkt sind finanziert: 28.000 €.",
+    "fr": "L’ombre et l’eau au marché sont financées : 28 000 €."
+   }
+  ]
+ },
+ "notifications": {
+  "items": [
+   {
+    "who": "amina",
+    "text": {
+     "en": "shared a call with you",
+     "de": "hat eine Ausschreibung geteilt",
+     "fr": "a partagé un appel avec vous"
+    },
+    "object": {
+     "en": "Mobile clinics",
+     "de": "Mobile Kliniken",
+     "fr": "Cliniques mobiles"
+    },
+    "days_ago": 1
+   },
+   {
+    "who": "canopy",
+    "text": {
+     "en": "found a fund that fits the rabies news",
+     "de": "hat einen Fonds zur Tollwut gefunden",
+     "fr": "a trouvé un fonds lié à la rage"
+    },
+    "object": {
+     "en": "Rabies vaccines",
+     "de": "Tollwut-Impfungen",
+     "fr": "Vaccins contre la rage"
+    },
+    "days_ago": 0
+   }
+  ]
+ }
+}

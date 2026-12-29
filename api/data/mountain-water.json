@@ -1,0 +1,973 @@
+{
+ "org": {
+  "id": "mountain-water",
+  "name": "Mountain Water",
+  "short": "MW",
+  "legal_form": "german_ev",
+  "field": {
+   "en": "Safe water for mountain villages",
+   "de": "Sauberes Wasser für Bergdörfer",
+   "fr": "De l’eau potable pour les villages de montagne"
+  },
+  "countries": [
+   {
+    "code": "NP",
+    "name": {
+     "en": "Nepal",
+     "de": "Nepal",
+     "fr": "Népal"
+    }
+   }
+  ],
+  "languages": [
+   "en",
+   "de"
+  ],
+  "ready_at": "07:00",
+  "picture": "mountains",
+  "map": "np",
+  "criteria": {
+   "country": {
+    "en": "Nepal",
+    "de": "Nepal",
+    "fr": "Népal"
+   },
+   "theme": {
+    "en": "Drinking water, toilets, repairs",
+    "de": "Trinkwasser, Toiletten, Reparaturen",
+    "fr": "Eau potable, toilettes, réparations"
+   },
+   "amount": {
+    "min": 10000,
+    "max": 90000,
+    "currency": "EUR"
+   },
+   "who": {
+    "en": "German non-profit (e.V.)",
+    "de": "Gemeinnütziger Verein (e. V.)",
+    "fr": "Association allemande (e.V.)"
+   },
+   "time": {
+    "min_days": 14
+   }
+  }
+ },
+ "team": {
+  "items": [
+   {
+    "id": "mira",
+    "name": "Mira"
+   },
+   {
+    "id": "suraj",
+    "name": "Suraj"
+   },
+   {
+    "id": "lena",
+    "name": "Lena"
+   }
+  ]
+ },
+ "home": {
+  "date": "2027-01-11",
+  "ready_at": "07:00",
+  "person": {
+   "id": "mira",
+   "name": "Mira"
+  },
+  "picture": "mountains",
+  "brief": [
+   {
+    "kind": "news",
+    "ref": {
+     "type": "news",
+     "id": "n1"
+    },
+    "text": {
+     "en": "A landslide cut the water line of three villages in **Sindhupalchok**.",
+     "de": "Ein Erdrutsch hat die Wasserleitung von drei Dörfern in **Sindhupalchok** zerstört.",
+     "fr": "Un glissement de terrain a coupé l’eau de trois villages à **Sindhupalchok**."
+    }
+   },
+   {
+    "kind": "call",
+    "ref": {
+     "type": "call",
+     "id": "c1"
+    },
+    "text": {
+     "en": "**“Safe springs”** fits all five of your criteria. 21 days are left.",
+     "de": "**„Sichere Quellen“** passt zu allen fünf Kriterien. Noch 21 Tage.",
+     "fr": "**« Sources protégées »** remplit vos cinq critères. Il reste 21 jours."
+    }
+   },
+   {
+    "kind": "rule",
+    "ref": {
+     "type": "news",
+     "id": "n2"
+    },
+    "text": {
+     "en": "New rule: drinking water is tested **every three months**.",
+     "de": "Neue Regel: Trinkwasser wird **alle drei Monate** geprüft.",
+     "fr": "Nouvelle règle : l’eau potable est testée **tous les trois mois**."
+    }
+   }
+  ],
+  "layout": [
+   {
+    "card": "brief",
+    "w": 8,
+    "h": 8
+   },
+   {
+    "card": "tasks",
+    "w": 4,
+    "h": 8
+   },
+   {
+    "card": "numbers",
+    "w": 12,
+    "h": 3
+   },
+   {
+    "card": "calls",
+    "w": 12,
+    "h": 9
+   },
+   {
+    "card": "places",
+    "w": 8,
+    "h": 9
+   },
+   {
+    "card": "rate",
+    "w": 4,
+    "h": 4
+   },
+   {
+    "card": "node",
+    "w": 4,
+    "h": 5
+   },
+   {
+    "card": "money",
+    "w": 7,
+    "h": 7
+   },
+   {
+    "card": "letter",
+    "w": 5,
+    "h": 7
+   }
+  ]
+ },
+ "tasks": {
+  "items": [
+   {
+    "id": "t1",
+    "text": {
+     "en": "Ask Suraj which villages need water tanks",
+     "de": "Suraj fragen, welche Dörfer Wassertanks brauchen",
+     "fr": "Demander à Suraj quels villages ont besoin de citernes"
+    },
+    "note": {
+     "en": "A fund for landslides is open",
+     "de": "Ein Fonds für Erdrutsche ist offen",
+     "fr": "Un fonds pour les glissements est ouvert"
+    },
+    "due": "2027-01-11",
+    "ref": {
+     "type": "news",
+     "id": "n1"
+    },
+    "done": false
+   },
+   {
+    "id": "t2",
+    "text": {
+     "en": "Decide on “Toilets for schools”",
+     "de": "Über „Toiletten für Schulen“ entscheiden",
+     "fr": "Décider pour « Toilettes scolaires »"
+    },
+    "note": {
+     "en": "Only 9 days are left",
+     "de": "Nur noch 9 Tage",
+     "fr": "Il ne reste que 9 jours"
+    },
+    "due": "2027-01-13",
+    "ref": {
+     "type": "call",
+     "id": "c2"
+    },
+    "done": false
+   },
+   {
+    "id": "t3",
+    "text": {
+     "en": "Read Lena’s draft",
+     "de": "Lenas Entwurf lesen",
+     "fr": "Relire le brouillon de Lena"
+    },
+    "note": {
+     "en": "Women run the water",
+     "de": "Frauen leiten die Wasserversorgung",
+     "fr": "Les femmes gèrent l’eau"
+    },
+    "due": "2027-01-18",
+    "ref": {
+     "type": "call",
+     "id": "c4"
+    },
+    "done": false
+   }
+  ]
+ },
+ "numbers": {
+  "calls": {
+   "open": 7,
+   "fit": 3,
+   "check": 2,
+   "unknown": 1,
+   "nofit": 1,
+   "new": 2
+  },
+  "next_deadline": {
+   "call": "c2",
+   "title": {
+    "en": "Toilets for schools",
+    "de": "Toiletten für Schulen",
+    "fr": "Toilettes scolaires"
+   },
+   "date": "2027-01-20",
+   "days": 9
+  },
+  "money": {
+   "currency": "EUR",
+   "asked": 183000,
+   "granted": 100000,
+   "waiting": 25000
+  },
+  "sources": {
+   "total": 7,
+   "answered": 6,
+   "failed": [
+    {
+     "en": "EU funding portal",
+     "de": "EU-Förderportal",
+     "fr": "Fonds européens"
+    }
+   ]
+  }
+ },
+ "calls": {
+  "items": [
+   {
+    "id": "c2",
+    "funder": "Fonds Handwerk und Hygiene",
+    "amount": {
+     "min": 10000,
+     "max": 30000,
+     "currency": "EUR"
+    },
+    "deadline": "2027-01-20",
+    "published": "2026-12-12",
+    "rating": "check",
+    "step": "deciding",
+    "owner": "mira",
+    "title": {
+     "en": "Toilets for schools in the hills",
+     "de": "Toiletten für Schulen in den Bergen",
+     "fr": "Des toilettes pour les écoles de montagne"
+    },
+    "short": {
+     "en": "Toilets for schools",
+     "de": "Toiletten für Schulen",
+     "fr": "Toilettes scolaires"
+    },
+    "criteria": {
+     "country": "fit",
+     "theme": "fit",
+     "amount": "fit",
+     "who": "fit",
+     "time": "check"
+    },
+    "plan": [
+     {
+      "key": "decide",
+      "until": "2027-01-15"
+     },
+     {
+      "key": "write",
+      "until": "2027-01-18"
+     },
+     {
+      "key": "check",
+      "until": "2027-01-20"
+     }
+    ],
+    "url": "https://example.org/mountain-water/c2",
+    "new": false
+   },
+   {
+    "id": "c1",
+    "funder": "Stiftung Quellgrund",
+    "amount": {
+     "min": 25000,
+     "max": 90000,
+     "currency": "EUR"
+    },
+    "deadline": "2027-02-01",
+    "published": "2027-01-09",
+    "rating": "fit",
+    "step": null,
+    "owner": null,
+    "title": {
+     "en": "Safe springs for mountain villages",
+     "de": "Sichere Quellen für Bergdörfer",
+     "fr": "Des sources protégées pour les villages"
+    },
+    "short": {
+     "en": "Safe springs",
+     "de": "Sichere Quellen",
+     "fr": "Sources protégées"
+    },
+    "criteria": {
+     "country": "fit",
+     "theme": "fit",
+     "amount": "fit",
+     "who": "fit",
+     "time": "fit"
+    },
+    "plan": [
+     {
+      "key": "decide",
+      "until": "2027-01-15"
+     },
+     {
+      "key": "write",
+      "until": "2027-01-30"
+     },
+     {
+      "key": "check",
+      "until": "2027-02-01"
+     }
+    ],
+    "url": "https://example.org/mountain-water/c1",
+    "new": true
+   },
+   {
+    "id": "c3",
+    "funder": "Nordlicht Hilfsfonds",
+    "amount": {
+     "min": 10000,
+     "max": 25000,
+     "currency": "EUR"
+    },
+    "deadline": "2027-02-12",
+    "published": "2027-01-10",
+    "rating": "check",
+    "step": null,
+    "owner": null,
+    "title": {
+     "en": "Rebuilding after landslides",
+     "de": "Wiederaufbau nach Erdrutschen",
+     "fr": "Reconstruire après les glissements de terrain"
+    },
+    "short": {
+     "en": "After landslides",
+     "de": "Nach Erdrutschen",
+     "fr": "Après les glissements"
+    },
+    "criteria": {
+     "country": "fit",
+     "theme": "fit",
+     "amount": "fit",
+     "who": "check",
+     "time": "fit"
+    },
+    "plan": [
+     {
+      "key": "decide",
+      "until": "2027-01-22"
+     },
+     {
+      "key": "write",
+      "until": "2027-02-05"
+     },
+     {
+      "key": "check",
+      "until": "2027-02-12"
+     }
+    ],
+    "url": "https://example.org/mountain-water/c3",
+    "new": true
+   },
+   {
+    "id": "c4",
+    "funder": "Stiftung Gemeinsinn Süd",
+    "amount": {
+     "min": null,
+     "max": 50000,
+     "currency": "EUR"
+    },
+    "deadline": "2027-03-05",
+    "published": "2026-12-03",
+    "rating": "fit",
+    "step": "writing",
+    "owner": "lena",
+    "title": {
+     "en": "Women run the village water",
+     "de": "Frauen leiten die Wasserversorgung im Dorf",
+     "fr": "Les femmes gèrent l’eau du village"
+    },
+    "short": {
+     "en": "Women run the water",
+     "de": "Frauen leiten das Wasser",
+     "fr": "Les femmes gèrent l’eau"
+    },
+    "criteria": {
+     "country": "fit",
+     "theme": "fit",
+     "amount": "fit",
+     "who": "fit",
+     "time": "fit"
+    },
+    "plan": [
+     {
+      "key": "write",
+      "until": "2027-02-26"
+     },
+     {
+      "key": "check",
+      "until": "2027-03-05"
+     }
+    ],
+    "url": "https://example.org/mountain-water/c4",
+    "new": false
+   },
+   {
+    "id": "c7",
+    "funder": "Stiftung Vierfeld",
+    "amount": null,
+    "deadline": "2027-03-12",
+    "published": "2026-12-18",
+    "rating": "unknown",
+    "step": null,
+    "owner": null,
+    "title": {
+     "en": "Clean hands: lessons for schools",
+     "de": "Saubere Hände: Unterricht für Schulen",
+     "fr": "Mains propres : des leçons pour les écoles"
+    },
+    "short": {
+     "en": "Clean hands",
+     "de": "Saubere Hände",
+     "fr": "Mains propres"
+    },
+    "criteria": {
+     "country": "unknown",
+     "theme": "fit",
+     "amount": "unknown",
+     "who": "fit",
+     "time": "fit"
+    },
+    "plan": [],
+    "url": "https://example.org/mountain-water/c7",
+    "new": false
+   },
+   {
+    "id": "c5",
+    "funder": "High Range Climate Fund",
+    "amount": {
+     "min": 200000,
+     "max": 500000,
+     "currency": "EUR"
+    },
+    "deadline": "2027-03-31",
+    "published": "2026-12-20",
+    "rating": "nofit",
+    "step": null,
+    "owner": null,
+    "title": {
+     "en": "Climate plans for mountain regions",
+     "de": "Klimapläne für Bergregionen",
+     "fr": "Des plans climat pour les régions de montagne"
+    },
+    "short": {
+     "en": "Climate plans",
+     "de": "Klimapläne",
+     "fr": "Plans climat"
+    },
+    "criteria": {
+     "country": "fit",
+     "theme": "check",
+     "amount": "nofit",
+     "who": "fit",
+     "time": "fit"
+    },
+    "plan": [],
+    "url": "https://example.org/mountain-water/c5",
+    "new": false
+   },
+   {
+    "id": "c6",
+    "funder": "Stiftung Kieselweg",
+    "amount": {
+     "min": 10000,
+     "max": 15000,
+     "currency": "EUR"
+    },
+    "deadline": null,
+    "published": "2026-11-20",
+    "rating": "fit",
+    "step": null,
+    "owner": null,
+    "title": {
+     "en": "Spare parts and repairs",
+     "de": "Ersatzteile und Reparaturen",
+     "fr": "Pièces de rechange et réparations"
+    },
+    "short": {
+     "en": "Repairs",
+     "de": "Reparaturen",
+     "fr": "Réparations"
+    },
+    "criteria": {
+     "country": "fit",
+     "theme": "fit",
+     "amount": "fit",
+     "who": "fit",
+     "time": "fit"
+    },
+    "plan": [],
+    "url": "https://example.org/mountain-water/c6",
+    "new": false
+   }
+  ],
+  "total": 7
+ },
+ "applications": {
+  "items": [
+   {
+    "id": "p1",
+    "title": {
+     "en": "Ten taps for the upper valley",
+     "de": "Zehn Wasserhähne für das obere Tal",
+     "fr": "Dix robinets pour la haute vallée"
+    },
+    "funder": "Stiftung Vierfeld",
+    "step": "sent",
+    "amount": 25000,
+    "date": "2026-12-18",
+    "owner": "suraj"
+   },
+   {
+    "id": "p2",
+    "title": {
+     "en": "A water school in Pokhara",
+     "de": "Eine Wasserschule in Pokhara",
+     "fr": "Une école de l’eau à Pokhara"
+    },
+    "funder": "Stiftung Quellgrund",
+    "step": "granted",
+    "amount": 38000,
+    "date": "2026-10-30",
+    "owner": "mira"
+   }
+  ]
+ },
+ "news": {
+  "items": [
+   {
+    "id": "n1",
+    "date": "2027-01-11",
+    "level": "now",
+    "topic": "emergency",
+    "call": "c3",
+    "source": {
+     "en": "District radio",
+     "de": "Bezirksradio",
+     "fr": "Radio du district"
+    },
+    "title": {
+     "en": "Landslide cuts the water line of three villages",
+     "de": "Erdrutsch zerstört Wasserleitung von drei Dörfern",
+     "fr": "Un glissement coupe l’eau de trois villages"
+    },
+    "why": {
+     "en": "You built two of these lines.",
+     "de": "Zwei dieser Leitungen haben Sie gebaut.",
+     "fr": "Vous avez construit deux de ces conduites."
+    },
+    "url": "https://example.org/news/mountain-water/n1",
+    "place": {
+     "name": "Sindhupalchok",
+     "lat": 27.951,
+     "lon": 85.684,
+     "country": "NP"
+    }
+   },
+   {
+    "id": "n2",
+    "date": "2027-01-10",
+    "level": "watch",
+    "topic": "rules",
+    "call": null,
+    "source": {
+     "en": "Ministry notice",
+     "de": "Mitteilung des Ministeriums",
+     "fr": "Avis du ministère"
+    },
+    "title": {
+     "en": "Water must now be tested every three months",
+     "de": "Trinkwasser wird jetzt alle drei Monate geprüft",
+     "fr": "L’eau doit être testée tous les trois mois"
+    },
+    "why": {
+     "en": "The rule applies to your village taps.",
+     "de": "Die Regel gilt für Ihre Zapfstellen.",
+     "fr": "La règle vaut pour vos robinets de village."
+    },
+    "url": "https://example.org/news/mountain-water/n2",
+    "place": {
+     "name": "Kathmandu",
+     "lat": 27.717,
+     "lon": 85.324,
+     "country": "NP"
+    }
+   },
+   {
+    "id": "n3",
+    "date": "2027-01-09",
+    "level": "watch",
+    "topic": "climate",
+    "call": null,
+    "source": {
+     "en": "Weather service",
+     "de": "Wetterdienst",
+     "fr": "Service météo"
+    },
+    "title": {
+     "en": "Snow closes the road to the upper valleys",
+     "de": "Schnee sperrt die Straße in die oberen Täler",
+     "fr": "La neige ferme la route des hautes vallées"
+    },
+    "why": {
+     "en": "Your delivery of pipes will be late.",
+     "de": "Ihre Rohrlieferung kommt später.",
+     "fr": "Votre livraison de tuyaux aura du retard."
+    },
+    "url": "https://example.org/news/mountain-water/n3",
+    "place": {
+     "name": "Pokhara",
+     "lat": 28.21,
+     "lon": 83.985,
+     "country": "NP"
+    }
+   },
+   {
+    "id": "n4",
+    "date": "2027-01-08",
+    "level": "info",
+    "topic": "community",
+    "call": null,
+    "source": {
+     "en": "Local newspaper",
+     "de": "Lokalzeitung",
+     "fr": "Journal local"
+    },
+    "title": {
+     "en": "Women’s group opens the tenth village tap",
+     "de": "Frauengruppe eröffnet die zehnte Zapfstelle",
+     "fr": "Un groupe de femmes ouvre le dixième robinet"
+    },
+    "why": {
+     "en": "A good story for your donors.",
+     "de": "Eine gute Geschichte für Ihre Spender.",
+     "fr": "Une belle histoire pour vos donateurs."
+    },
+    "url": "https://example.org/news/mountain-water/n4",
+    "place": {
+     "name": "Jumla",
+     "lat": 29.275,
+     "lon": 82.183,
+     "country": "NP"
+    }
+   },
+   {
+    "id": "n5",
+    "date": "2027-01-06",
+    "level": "info",
+    "topic": "health",
+    "call": null,
+    "source": {
+     "en": "Health bulletin",
+     "de": "Gesundheitsbulletin",
+     "fr": "Bulletin de santé"
+    },
+    "title": {
+     "en": "Clinics prepare for the rainy season",
+     "de": "Kliniken bereiten sich auf die Regenzeit vor",
+     "fr": "Les cliniques se préparent à la saison des pluies"
+    },
+    "why": {
+     "en": "Clean water prevents the most common illnesses.",
+     "de": "Sauberes Wasser verhindert die häufigsten Krankheiten.",
+     "fr": "L’eau propre évite les maladies les plus courantes."
+    },
+    "url": "https://example.org/news/mountain-water/n5",
+    "place": {
+     "name": "Biratnagar",
+     "lat": 26.455,
+     "lon": 87.27,
+     "country": "NP"
+    }
+   }
+  ]
+ },
+ "sources": {
+  "items": [
+   {
+    "id": "s1",
+    "name": {
+     "en": "District radio",
+     "de": "Bezirksradio",
+     "fr": "Radio du district"
+    },
+    "on": true,
+    "ok": true,
+    "read_at": "2027-01-11T07:00:00"
+   },
+   {
+    "id": "s2",
+    "name": {
+     "en": "Local newspaper",
+     "de": "Lokalzeitung",
+     "fr": "Journal local"
+    },
+    "on": true,
+    "ok": true,
+    "read_at": "2027-01-11T07:00:00"
+   },
+   {
+    "id": "s3",
+    "name": {
+     "en": "Ministry notices",
+     "de": "Mitteilungen der Ministerien",
+     "fr": "Avis des ministères"
+    },
+    "on": true,
+    "ok": true,
+    "read_at": "2027-01-11T07:00:00"
+   },
+   {
+    "id": "s4",
+    "name": {
+     "en": "Weather service",
+     "de": "Wetterdienst",
+     "fr": "Service météo"
+    },
+    "on": true,
+    "ok": true,
+    "read_at": "2027-01-11T07:00:00"
+   },
+   {
+    "id": "s5",
+    "name": {
+     "en": "Health bulletin",
+     "de": "Gesundheitsbulletin",
+     "fr": "Bulletin de santé"
+    },
+    "on": true,
+    "ok": true,
+    "read_at": "2027-01-11T07:00:00"
+   },
+   {
+    "id": "s6",
+    "name": {
+     "en": "EU funding portal",
+     "de": "EU-Förderportal",
+     "fr": "Fonds européens"
+    },
+    "on": true,
+    "ok": false,
+    "read_at": null
+   },
+   {
+    "id": "s7",
+    "name": {
+     "en": "Foundation directory",
+     "de": "Stiftungsverzeichnis",
+     "fr": "Annuaire des fondations"
+    },
+    "on": true,
+    "ok": true,
+    "read_at": "2027-01-11T07:00:00"
+   }
+  ]
+ },
+ "money": {
+  "currency": "EUR",
+  "quarters": [
+   {
+    "quarter": "2025-Q1",
+    "asked": 0,
+    "granted": 0,
+    "waiting": 0
+   },
+   {
+    "quarter": "2025-Q2",
+    "asked": 28000,
+    "granted": 28000,
+    "waiting": 0
+   },
+   {
+    "quarter": "2025-Q3",
+    "asked": 40000,
+    "granted": 0,
+    "waiting": 0
+   },
+   {
+    "quarter": "2025-Q4",
+    "asked": 32000,
+    "granted": 10000,
+    "waiting": 0
+   },
+   {
+    "quarter": "2026-Q1",
+    "asked": 45000,
+    "granted": 45000,
+    "waiting": 0
+   },
+   {
+    "quarter": "2026-Q2",
+    "asked": 20000,
+    "granted": 0,
+    "waiting": 0
+   },
+   {
+    "quarter": "2026-Q3",
+    "asked": 55000,
+    "granted": 17000,
+    "waiting": 0
+   },
+   {
+    "quarter": "2026-Q4",
+    "asked": 63000,
+    "granted": 38000,
+    "waiting": 25000
+   }
+  ]
+ },
+ "rate": {
+  "base": "EUR",
+  "quote": "NPR",
+  "value": 164.3,
+  "amount": 500,
+  "source": {
+   "en": "Central bank of Nepal",
+   "de": "Zentralbank von Nepal",
+   "fr": "Banque centrale du Népal"
+  },
+  "date": "2027-01-11",
+  "history": [
+   162.1,
+   162.4,
+   162.2,
+   162.7,
+   162.9,
+   162.6,
+   162.8,
+   163.1,
+   163.0,
+   163.3,
+   163.2,
+   163.5,
+   163.4,
+   163.2,
+   163.6,
+   163.8,
+   163.7,
+   163.6,
+   163.9,
+   164.0,
+   163.8,
+   163.9,
+   164.1,
+   164.2,
+   164.0,
+   164.1,
+   164.3,
+   164.2,
+   164.4,
+   164.3
+  ]
+ },
+ "node": {
+  "connected": false,
+  "done_this_week": 0,
+  "running": 0,
+  "waiting": 0,
+  "last_seen": null
+ },
+ "letter": {
+  "id": "d2",
+  "for": {
+   "en": "Board, 3 people",
+   "de": "Vorstand, 3 Personen",
+   "fr": "Comité, 3 personnes"
+  },
+  "send_on": "2027-01-15",
+  "state": "draft",
+  "points": [
+   {
+    "en": "Three villages have no water after a landslide. We are asking what they need.",
+    "de": "Drei Dörfer haben nach einem Erdrutsch kein Wasser. Wir fragen, was sie brauchen.",
+    "fr": "Trois villages n’ont plus d’eau après un glissement. Nous demandons ce qu’il leur faut."
+   },
+   {
+    "en": "“Safe springs” fits us well. We decide next week.",
+    "de": "„Sichere Quellen“ passt gut zu uns. Wir entscheiden nächste Woche.",
+    "fr": "« Sources protégées » nous convient. Nous décidons la semaine prochaine."
+   },
+   {
+    "en": "The water school in Pokhara is funded: €38,000.",
+    "de": "Die Wasserschule in Pokhara ist finanziert: 38.000 €.",
+    "fr": "L’école de l’eau de Pokhara est financée : 38 000 €."
+   }
+  ]
+ },
+ "notifications": {
+  "items": [
+   {
+    "who": "lena",
+    "text": {
+     "en": "finished a draft",
+     "de": "hat einen Entwurf fertig",
+     "fr": "a terminé un brouillon"
+    },
+    "object": {
+     "en": "Women run the water",
+     "de": "Frauen leiten das Wasser",
+     "fr": "Les femmes gèrent l’eau"
+    },
+    "days_ago": 0
+   },
+   {
+    "who": "suraj",
+    "text": {
+     "en": "sent a photo of the broken line",
+     "de": "hat ein Foto der kaputten Leitung geschickt",
+     "fr": "a envoyé une photo de la conduite cassée"
+    },
+    "object": {
+     "en": "Sindhupalchok",
+     "de": "Sindhupalchok",
+     "fr": "Sindhupalchok"
+    },
+    "days_ago": 0
+   }
+  ]
+ }
+}

@@ -1,0 +1,337 @@
+"""The contract between the backend and the pages.
+
+Every card of the design is filled by one of these answers. If a field changes here,
+the OpenAPI file and the TypeScript types change with it (see README, "Change something").
+"""
+from __future__ import annotations
+
+from datetime import date, datetime
+from typing import Literal
+
+from pydantic import BaseModel, Field
+
+Rating = Literal["fit", "check", "unknown", "nofit"]
+Criterion = Literal["country", "theme", "amount", "who", "time"]
+Step = Literal["deciding", "writing", "sent", "granted"]
+Card = Literal["brief", "tasks", "numbers", "calls", "places", "rate", "node", "money", "letter"]
+
+
+# ---------- the NGO ----------
+class Country(BaseModel):
+    code: str = Field(description="Two letters, ISO 3166", examples=["KE"])
+    name: str
+
+
+class AmountRange(BaseModel):
+    min: int | None = Field(description="Missing when the text only says 'up to'")
+    max: int
+    currency: str = "EUR"
+
+
+class TimeRule(BaseModel):
+    min_days: int = Field(description="The NGO needs at least this many days to apply")
+
+
+class Criteria(BaseModel):
+    """The five answers an NGO gives once. They decide every rating."""
+
+    country: str
+    theme: str
+    amount: AmountRange
+    who: str
+    time: TimeRule
+
+
+class Org(BaseModel):
+    id: str
+    name: str
+    short: str = Field(description="Two letters for the small square in the top bar")
+    legal_form: str
+    field: str = Field(description="One line: what the NGO works on")
+    countries: list[Country]
+    languages: list[str]
+    ready_at: str = Field(description="When the morning must be ready", examples=["06:00"])
+    picture: str = Field(description="lake, village, savanna, mountains, or the address of the NGO's own photo")
+    map: str = Field(description="Which map the page draws")
+    criteria: Criteria
+
+
+class Person(BaseModel):
+    id: str
+    name: str
+
+
+class Source(BaseModel):
+    id: str
+    name: str
+    on: bool
+    ok: bool = Field(description="False when the source did not answer in the last run")
+    read_at: datetime | None
+
+
+# ---------- home ----------
+class Ref(BaseModel):
+    type: Literal["call", "news"]
+    id: str
+
+
+class BriefLine(BaseModel):
+    kind: Literal["call", "news", "rule"]
+    ref: Ref
+    text: str = Field(description="One sentence or two. Words between ** are shown bold.")
+
+
+class LayoutCard(BaseModel):
+    card: Card
+    w: int = Field(ge=3, le=12, description="Width in columns, the page has 12")
+    h: int = Field(ge=3, le=12, description="Height in rows of 44 px")
+
+
+class Home(BaseModel):
+    date: date
+    ready_at: str
+    person: Person
+    picture: str
+    brief: list[BriefLine] = Field(max_length=3)
+    layout: list[LayoutCard]
+
+
+class Task(BaseModel):
+    id: str
+    text: str
+    note: str
+    due: date
+    ref: Ref
+    done: bool
+
+
+class CallNumbers(BaseModel):
+    open: int
+    fit: int
+    check: int
+    unknown: int
+    nofit: int
+    new: int = Field(description="Published in the last four days")
+
+
+class NextDeadline(BaseModel):
+    call: str
+    title: str
+    date: date
+    days: int
+
+
+class MoneyNumbers(BaseModel):
+    currency: str
+    asked: int
+    granted: int
+    waiting: int
+
+
+class SourceNumbers(BaseModel):
+    total: int
+    answered: int
+    failed: list[str] = Field(description="Names of the sources that did not answer")
+
+
+class Numbers(BaseModel):
+    calls: CallNumbers
+    next_deadline: NextDeadline | None
+    money: MoneyNumbers = Field(description="The last four quarters")
+    sources: SourceNumbers
+
+
+class Notification(BaseModel):
+    who: str = Field(description="A person's id, or 'canopy'")
+    text: str
+    object: str
+    days_ago: int
+
+
+# ---------- funding calls ----------
+class CriteriaResult(BaseModel):
+    """One result per criterion. Missing information is 'unknown', never a guess."""
+
+    country: Rating
+    theme: Rating
+    amount: Rating
+    who: Rating
+    time: Rating
+
+
+class PlanStep(BaseModel):
+    key: Literal["decide", "write", "check"]
+    until: date
+
+
+class Call(BaseModel):
+    id: str
+    title: str
+    short: str = Field(description="Two or three words for small places")
+    funder: str
+    amount: AmountRange | None = Field(description="Null when the call names no amount")
+    deadline: date | None = Field(description="Null when people can apply at any time")
+    published: date
+    new: bool
+    url: str
+    rating: Rating
+    criteria: CriteriaResult
+    plan: list[PlanStep] = Field(description="Empty when the call does not fit or is not clear")
+    step: Step | None = Field(description="Null until somebody saves the call")
+    owner: str | None
+
+
+class Passage(BaseModel):
+    """Where in the text a rating comes from."""
+
+    criterion: Criterion
+    rating: Rating
+    start: int
+    end: int
+    page: int
+
+
+class CallDetail(Call):
+    text: str = Field(description="The text of the call in the asked language")
+    passages: list[Passage]
+
+
+class CallPatch(BaseModel):
+    step: Step | None = None
+    owner: str | None = None
+
+
+class Note(BaseModel):
+    who: str
+    date: date
+    text: str
+
+
+class NoteIn(BaseModel):
+    text: str = Field(min_length=1, max_length=2000)
+
+
+class ShareIn(BaseModel):
+    to: list[str] = Field(min_length=1, description="Ids of the people")
+    note: str = ""
+
+
+class Application(BaseModel):
+    id: str
+    title: str
+    funder: str
+    step: Literal["sent", "granted"]
+    amount: int
+    date: date
+    owner: str
+
+
+# ---------- news ----------
+class Place(BaseModel):
+    name: str
+    lat: float
+    lon: float
+    country: str
+
+
+class News(BaseModel):
+    id: str
+    date: date
+    level: Literal["now", "watch", "info"]
+    topic: str
+    title: str
+    why: str = Field(description="One sentence: why this matters to this NGO")
+    source: str
+    url: str
+    place: Place
+    call: str | None = Field(description="Id of an open call that fits the story")
+
+
+# ---------- the other cards ----------
+class Quarter(BaseModel):
+    quarter: str = Field(examples=["2026-Q4"])
+    asked: int
+    granted: int
+    waiting: int
+
+
+class Money(BaseModel):
+    currency: str
+    quarters: list[Quarter]
+
+
+class Rate(BaseModel):
+    base: str
+    quote: str
+    value: float
+    amount: int = Field(description="The amount the page shows first")
+    source: str
+    date: date
+    history: list[float] = Field(description="One value per day, oldest first")
+
+
+class NodeStatus(BaseModel):
+    """What the NGO's own server tells the cloud. Never a file name, never a text."""
+
+    connected: bool
+    done_this_week: int
+    running: int
+    waiting: int
+    last_seen: datetime | None
+
+
+class Letter(BaseModel):
+    id: str
+    for_: str = Field(alias="for")
+    send_on: date
+    state: Literal["draft", "sent"]
+    points: list[str]
+
+    model_config = {"populate_by_name": True}
+
+
+# ---------- lists ----------
+class People(BaseModel):
+    items: list[Person]
+
+
+class Sources(BaseModel):
+    items: list[Source]
+
+
+class Tasks(BaseModel):
+    items: list[Task]
+
+
+class Calls(BaseModel):
+    items: list[Call]
+    total: int
+
+
+class Notes(BaseModel):
+    items: list[Note]
+
+
+class Applications(BaseModel):
+    items: list[Application]
+
+
+class NewsList(BaseModel):
+    items: list[News]
+
+
+class Notifications(BaseModel):
+    items: list[Notification]
+
+
+class OrgPatch(BaseModel):
+    ready_at: str | None = Field(default=None, pattern=r"^\d{2}:\d{2}$")
+    picture: str | None = None
+
+
+class TaskPatch(BaseModel):
+    done: bool
+
+
+class SourcePatch(BaseModel):
+    on: bool

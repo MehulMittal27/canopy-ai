@@ -1,0 +1,1018 @@
+{
+ "org": {
+  "id": "lake-schools",
+  "name": "Lake Schools",
+  "short": "LS",
+  "legal_form": "german_ev",
+  "field": {
+   "en": "Schools and children",
+   "de": "Schulen und Kinder",
+   "fr": "Écoles et enfants"
+  },
+  "countries": [
+   {
+    "code": "BI",
+    "name": {
+     "en": "Burundi",
+     "de": "Burundi",
+     "fr": "Burundi"
+    }
+   }
+  ],
+  "languages": [
+   "de",
+   "fr",
+   "en"
+  ],
+  "ready_at": "06:00",
+  "picture": "lake",
+  "map": "bi",
+  "criteria": {
+   "country": {
+    "en": "Burundi, Rwanda, Tanzania",
+    "de": "Burundi, Ruanda, Tansania",
+    "fr": "Burundi, Rwanda, Tanzanie"
+   },
+   "theme": {
+    "en": "Primary schools, girls, health",
+    "de": "Grundschulen, Mädchen, Gesundheit",
+    "fr": "Écoles primaires, filles, santé"
+   },
+   "amount": {
+    "min": 10000,
+    "max": 100000,
+    "currency": "EUR"
+   },
+   "who": {
+    "en": "German non-profit (e.V.)",
+    "de": "Gemeinnütziger Verein (e. V.)",
+    "fr": "Association allemande (e.V.)"
+   },
+   "time": {
+    "min_days": 14
+   }
+  }
+ },
+ "team": {
+  "items": [
+   {
+    "id": "clara",
+    "name": "Clara"
+   },
+   {
+    "id": "paul",
+    "name": "Paul"
+   },
+   {
+    "id": "ida",
+    "name": "Ida"
+   }
+  ]
+ },
+ "home": {
+  "date": "2027-01-11",
+  "ready_at": "06:00",
+  "person": {
+   "id": "clara",
+   "name": "Clara"
+  },
+  "picture": "lake",
+  "brief": [
+   {
+    "kind": "call",
+    "ref": {
+     "type": "call",
+     "id": "c1"
+    },
+    "text": {
+     "en": "**“Learning spaces”** fits all five of your criteria. 18 days are left.",
+     "de": "**„Lernräume“** passt zu allen fünf Kriterien. Noch 18 Tage.",
+     "fr": "**« Espaces d’apprentissage »** remplit vos cinq critères. Il reste 18 jours."
+    }
+   },
+   {
+    "kind": "news",
+    "ref": {
+     "type": "news",
+     "id": "n1"
+    },
+    "text": {
+     "en": "Rain closed two schools in **Rumonge**. One open fund helps after floods.",
+     "de": "Regen hat zwei Schulen in **Rumonge** geschlossen. Ein offener Fonds hilft nach Fluten.",
+     "fr": "La pluie a fermé deux écoles à **Rumonge**. Un fonds ouvert aide après les inondations."
+    }
+   },
+   {
+    "kind": "rule",
+    "ref": {
+     "type": "news",
+     "id": "n3"
+    },
+    "text": {
+     "en": "New rule: foreign NGOs renew their registration **by June**.",
+     "de": "Neue Regel: Ausländische NGOs registrieren sich **bis Juni** neu.",
+     "fr": "Nouvelle règle : les ONG étrangères se réenregistrent **avant juin**."
+    }
+   }
+  ],
+  "layout": [
+   {
+    "card": "brief",
+    "w": 8,
+    "h": 8
+   },
+   {
+    "card": "tasks",
+    "w": 4,
+    "h": 8
+   },
+   {
+    "card": "numbers",
+    "w": 12,
+    "h": 3
+   },
+   {
+    "card": "calls",
+    "w": 12,
+    "h": 9
+   },
+   {
+    "card": "places",
+    "w": 8,
+    "h": 9
+   },
+   {
+    "card": "rate",
+    "w": 4,
+    "h": 4
+   },
+   {
+    "card": "node",
+    "w": 4,
+    "h": 5
+   },
+   {
+    "card": "money",
+    "w": 7,
+    "h": 7
+   },
+   {
+    "card": "letter",
+    "w": 5,
+    "h": 7
+   }
+  ]
+ },
+ "tasks": {
+  "items": [
+   {
+    "id": "t1",
+    "text": {
+     "en": "Decide on “School for girls”",
+     "de": "Über „Schule für Mädchen“ entscheiden",
+     "fr": "Décider pour « École pour les filles »"
+    },
+    "note": {
+     "en": "Paul and Ida want to apply",
+     "de": "Paul und Ida möchten sich bewerben",
+     "fr": "Paul et Ida veulent postuler"
+    },
+    "due": "2027-01-15",
+    "ref": {
+     "type": "call",
+     "id": "c2"
+    },
+    "done": false
+   },
+   {
+    "id": "t2",
+    "text": {
+     "en": "Ask the schools in Rumonge what they need",
+     "de": "Die Schulen in Rumonge fragen, was sie brauchen",
+     "fr": "Demander aux écoles de Rumonge ce qu’il leur faut"
+    },
+    "note": {
+     "en": "An emergency fund is open",
+     "de": "Ein Nothilfefonds ist offen",
+     "fr": "Un fonds d’urgence est ouvert"
+    },
+    "due": "2027-01-11",
+    "ref": {
+     "type": "news",
+     "id": "n1"
+    },
+    "done": false
+   },
+   {
+    "id": "t3",
+    "text": {
+     "en": "Check the budget for teacher training",
+     "de": "Budget für die Lehrerausbildung prüfen",
+     "fr": "Vérifier le budget de la formation"
+    },
+    "note": {
+     "en": "Paul asked yesterday",
+     "de": "Paul hat gestern gefragt",
+     "fr": "Paul a demandé hier"
+    },
+    "due": "2027-01-13",
+    "ref": {
+     "type": "call",
+     "id": "c4"
+    },
+    "done": false
+   },
+   {
+    "id": "t4",
+    "text": {
+     "en": "Collect the papers for the registration",
+     "de": "Unterlagen für die Registrierung sammeln",
+     "fr": "Réunir les papiers pour l’enregistrement"
+    },
+    "note": {
+     "en": "The new rule starts in June",
+     "de": "Die neue Regel gilt ab Juni",
+     "fr": "La nouvelle règle commence en juin"
+    },
+    "due": "2027-01-29",
+    "ref": {
+     "type": "news",
+     "id": "n3"
+    },
+    "done": false
+   }
+  ]
+ },
+ "numbers": {
+  "calls": {
+   "open": 7,
+   "fit": 3,
+   "check": 2,
+   "unknown": 1,
+   "nofit": 1,
+   "new": 2
+  },
+  "next_deadline": {
+   "call": "c2",
+   "title": {
+    "en": "School for girls",
+    "de": "Schule für Mädchen",
+    "fr": "École pour les filles"
+   },
+   "date": "2027-01-22",
+   "days": 11
+  },
+  "money": {
+   "currency": "EUR",
+   "asked": 242000,
+   "granted": 104000,
+   "waiting": 30000
+  },
+  "sources": {
+   "total": 8,
+   "answered": 7,
+   "failed": [
+    {
+     "en": "Weather service",
+     "de": "Wetterdienst",
+     "fr": "Service météo"
+    }
+   ]
+  }
+ },
+ "calls": {
+  "items": [
+   {
+    "id": "c2",
+    "funder": "Morgenpfad Stiftung",
+    "amount": {
+     "min": null,
+     "max": 100000,
+     "currency": "EUR"
+    },
+    "deadline": "2027-01-22",
+    "published": "2026-12-14",
+    "rating": "check",
+    "step": "deciding",
+    "owner": "clara",
+    "title": {
+     "en": "Secondary school for girls in East Africa",
+     "de": "Weiterführende Schulen für Mädchen in Ostafrika",
+     "fr": "L’enseignement secondaire des filles en Afrique de l’Est"
+    },
+    "short": {
+     "en": "School for girls",
+     "de": "Schule für Mädchen",
+     "fr": "École pour les filles"
+    },
+    "criteria": {
+     "country": "fit",
+     "theme": "fit",
+     "amount": "fit",
+     "who": "check",
+     "time": "check"
+    },
+    "plan": [
+     {
+      "key": "decide",
+      "until": "2027-01-15"
+     },
+     {
+      "key": "write",
+      "until": "2027-01-20"
+     },
+     {
+      "key": "check",
+      "until": "2027-01-22"
+     }
+    ],
+    "url": "https://example.org/lake-schools/c2",
+    "new": false
+   },
+   {
+    "id": "c1",
+    "funder": "Fondation Rive Claire",
+    "amount": {
+     "min": 20000,
+     "max": 60000,
+     "currency": "EUR"
+    },
+    "deadline": "2027-01-29",
+    "published": "2027-01-08",
+    "rating": "fit",
+    "step": null,
+    "owner": null,
+    "title": {
+     "en": "Learning spaces for rural primary schools",
+     "de": "Lernräume für Grundschulen auf dem Land",
+     "fr": "Des espaces d’apprentissage pour les écoles rurales"
+    },
+    "short": {
+     "en": "Learning spaces",
+     "de": "Lernräume",
+     "fr": "Espaces d’apprentissage"
+    },
+    "criteria": {
+     "country": "fit",
+     "theme": "fit",
+     "amount": "fit",
+     "who": "fit",
+     "time": "fit"
+    },
+    "plan": [
+     {
+      "key": "decide",
+      "until": "2027-01-15"
+     },
+     {
+      "key": "write",
+      "until": "2027-01-27"
+     },
+     {
+      "key": "check",
+      "until": "2027-01-29"
+     }
+    ],
+    "url": "https://example.org/lake-schools/c1",
+    "new": true
+   },
+   {
+    "id": "c3",
+    "funder": "Nordlicht Hilfsfonds",
+    "amount": {
+     "min": 10000,
+     "max": 25000,
+     "currency": "EUR"
+    },
+    "deadline": "2027-02-05",
+    "published": "2027-01-10",
+    "rating": "check",
+    "step": null,
+    "owner": null,
+    "title": {
+     "en": "Emergency support after floods",
+     "de": "Nothilfe nach Überschwemmungen",
+     "fr": "Aide d’urgence après les inondations"
+    },
+    "short": {
+     "en": "Help after floods",
+     "de": "Hilfe nach Fluten",
+     "fr": "Aide après inondation"
+    },
+    "criteria": {
+     "country": "fit",
+     "theme": "fit",
+     "amount": "fit",
+     "who": "check",
+     "time": "fit"
+    },
+    "plan": [
+     {
+      "key": "decide",
+      "until": "2027-01-15"
+     },
+     {
+      "key": "write",
+      "until": "2027-02-03"
+     },
+     {
+      "key": "check",
+      "until": "2027-02-05"
+     }
+    ],
+    "url": "https://example.org/lake-schools/c3",
+    "new": true
+   },
+   {
+    "id": "c7",
+    "funder": "Lumen Learning Trust",
+    "amount": {
+     "min": 150000,
+     "max": 240000,
+     "currency": "EUR"
+    },
+    "deadline": "2027-02-26",
+    "published": "2026-12-21",
+    "rating": "nofit",
+    "step": null,
+    "owner": null,
+    "title": {
+     "en": "Digital skills for young people",
+     "de": "Digitale Fähigkeiten für junge Menschen",
+     "fr": "Compétences numériques pour les jeunes"
+    },
+    "short": {
+     "en": "Digital skills",
+     "de": "Digitale Fähigkeiten",
+     "fr": "Compétences numériques"
+    },
+    "criteria": {
+     "country": "fit",
+     "theme": "fit",
+     "amount": "nofit",
+     "who": "fit",
+     "time": "fit"
+    },
+    "plan": [],
+    "url": "https://example.org/lake-schools/c7",
+    "new": false
+   },
+   {
+    "id": "c5",
+    "funder": "Stiftung Vierfeld",
+    "amount": null,
+    "deadline": "2027-03-12",
+    "published": "2026-12-18",
+    "rating": "unknown",
+    "step": null,
+    "owner": null,
+    "title": {
+     "en": "School meals and gardens",
+     "de": "Schulessen und Schulgärten",
+     "fr": "Cantines et jardins scolaires"
+    },
+    "short": {
+     "en": "School gardens",
+     "de": "Schulgärten",
+     "fr": "Jardins scolaires"
+    },
+    "criteria": {
+     "country": "unknown",
+     "theme": "fit",
+     "amount": "unknown",
+     "who": "fit",
+     "time": "fit"
+    },
+    "plan": [],
+    "url": "https://example.org/lake-schools/c5",
+    "new": false
+   },
+   {
+    "id": "c4",
+    "funder": "Pont des Savoirs",
+    "amount": {
+     "min": 30000,
+     "max": 80000,
+     "currency": "EUR"
+    },
+    "deadline": "2027-03-19",
+    "published": "2026-12-02",
+    "rating": "fit",
+    "step": "writing",
+    "owner": "paul",
+    "title": {
+     "en": "Partnerships for teacher training",
+     "de": "Partnerschaften für die Lehrerausbildung",
+     "fr": "Partenariats pour la formation des enseignants"
+    },
+    "short": {
+     "en": "Teacher training",
+     "de": "Lehrerausbildung",
+     "fr": "Formation des enseignants"
+    },
+    "criteria": {
+     "country": "fit",
+     "theme": "fit",
+     "amount": "fit",
+     "who": "fit",
+     "time": "fit"
+    },
+    "plan": [
+     {
+      "key": "write",
+      "until": "2027-03-12"
+     },
+     {
+      "key": "check",
+      "until": "2027-03-19"
+     }
+    ],
+    "url": "https://example.org/lake-schools/c4",
+    "new": false
+   },
+   {
+    "id": "c6",
+    "funder": "Stiftung Kieselweg",
+    "amount": {
+     "min": 10000,
+     "max": 15000,
+     "currency": "EUR"
+    },
+    "deadline": null,
+    "published": "2026-11-20",
+    "rating": "fit",
+    "step": null,
+    "owner": null,
+    "title": {
+     "en": "Small grants for village schools",
+     "de": "Kleine Förderungen für Dorfschulen",
+     "fr": "Petites subventions pour les écoles de village"
+    },
+    "short": {
+     "en": "Small grants",
+     "de": "Kleine Förderungen",
+     "fr": "Petites subventions"
+    },
+    "criteria": {
+     "country": "fit",
+     "theme": "fit",
+     "amount": "fit",
+     "who": "fit",
+     "time": "fit"
+    },
+    "plan": [],
+    "url": "https://example.org/lake-schools/c6",
+    "new": false
+   }
+  ],
+  "total": 7
+ },
+ "applications": {
+  "items": [
+   {
+    "id": "p1",
+    "title": {
+     "en": "Books in Kirundi for first graders",
+     "de": "Bücher auf Kirundi für die erste Klasse",
+     "fr": "Des livres en kirundi pour la première année"
+    },
+    "funder": "Stiftung Blätterhaus",
+    "step": "sent",
+    "amount": 30000,
+    "date": "2026-12-15",
+    "owner": "paul"
+   },
+   {
+    "id": "p2",
+    "title": {
+     "en": "A new roof for the school in Ngozi",
+     "de": "Ein neues Dach für die Schule in Ngozi",
+     "fr": "Un nouveau toit pour l’école de Ngozi"
+    },
+    "funder": "Fondation Rive Claire",
+    "step": "granted",
+    "amount": 46000,
+    "date": "2026-12-02",
+    "owner": "clara"
+   }
+  ]
+ },
+ "news": {
+  "items": [
+   {
+    "id": "n1",
+    "date": "2027-01-11",
+    "level": "now",
+    "topic": "emergency",
+    "call": "c3",
+    "source": {
+     "en": "Local radio",
+     "de": "Lokalradio",
+     "fr": "Radio locale"
+    },
+    "title": {
+     "en": "Heavy rain floods homes and two schools",
+     "de": "Starkregen überflutet Häuser und zwei Schulen",
+     "fr": "De fortes pluies inondent des maisons et deux écoles"
+    },
+    "why": {
+     "en": "Schools in a province where you work are closed.",
+     "de": "In einer Provinz, in der Sie arbeiten, sind Schulen geschlossen.",
+     "fr": "Des écoles sont fermées dans une province où vous travaillez."
+    },
+    "url": "https://example.org/news/lake-schools/n1",
+    "place": {
+     "name": "Rumonge",
+     "lat": -3.973,
+     "lon": 29.439,
+     "country": "BI"
+    }
+   },
+   {
+    "id": "n2",
+    "date": "2027-01-10",
+    "level": "watch",
+    "topic": "education",
+    "call": null,
+    "source": {
+     "en": "National newspaper",
+     "de": "Überregionale Zeitung",
+     "fr": "Journal national"
+    },
+    "title": {
+     "en": "The second school term starts one week later",
+     "de": "Das zweite Trimester beginnt eine Woche später",
+     "fr": "Le deuxième trimestre commence une semaine plus tard"
+    },
+    "why": {
+     "en": "Your school partners must change their plans.",
+     "de": "Ihre Partnerschulen müssen ihre Pläne ändern.",
+     "fr": "Vos écoles partenaires doivent changer leurs plans."
+    },
+    "url": "https://example.org/news/lake-schools/n2",
+    "place": {
+     "name": "Gitega",
+     "lat": -3.426,
+     "lon": 29.931,
+     "country": "BI"
+    }
+   },
+   {
+    "id": "n3",
+    "date": "2027-01-09",
+    "level": "watch",
+    "topic": "rules",
+    "call": null,
+    "source": {
+     "en": "Ministry notice",
+     "de": "Mitteilung des Ministeriums",
+     "fr": "Avis du ministère"
+    },
+    "title": {
+     "en": "Foreign NGOs must renew their registration by June",
+     "de": "Ausländische NGOs müssen sich bis Juni neu registrieren",
+     "fr": "Les ONG étrangères doivent se réenregistrer avant juin"
+    },
+    "why": {
+     "en": "The rule applies to every foreign NGO in the country.",
+     "de": "Die Regel gilt für jede ausländische NGO im Land.",
+     "fr": "La règle vaut pour toute ONG étrangère dans le pays."
+    },
+    "url": "https://example.org/news/lake-schools/n3",
+    "place": {
+     "name": "Bujumbura",
+     "lat": -3.383,
+     "lon": 29.361,
+     "country": "BI"
+    }
+   },
+   {
+    "id": "n4",
+    "date": "2027-01-08",
+    "level": "info",
+    "topic": "health",
+    "call": null,
+    "source": {
+     "en": "Health bulletin",
+     "de": "Gesundheitsbulletin",
+     "fr": "Bulletin de santé"
+    },
+    "title": {
+     "en": "Measles vaccination reaches four more provinces",
+     "de": "Masernimpfung erreicht vier weitere Provinzen",
+     "fr": "La vaccination contre la rougeole gagne quatre provinces"
+    },
+    "why": {
+     "en": "Children in your partner schools can get the vaccine.",
+     "de": "Kinder an Ihren Partnerschulen können geimpft werden.",
+     "fr": "Les enfants de vos écoles partenaires peuvent être vaccinés."
+    },
+    "url": "https://example.org/news/lake-schools/n4",
+    "place": {
+     "name": "Ngozi",
+     "lat": -2.908,
+     "lon": 29.831,
+     "country": "BI"
+    }
+   },
+   {
+    "id": "n5",
+    "date": "2027-01-07",
+    "level": "info",
+    "topic": "education",
+    "call": null,
+    "source": {
+     "en": "Ministry notice",
+     "de": "Mitteilung des Ministeriums",
+     "fr": "Avis du ministère"
+    },
+    "title": {
+     "en": "Primary schools receive new textbooks",
+     "de": "Grundschulen erhalten neue Schulbücher",
+     "fr": "Les écoles primaires reçoivent de nouveaux manuels"
+    },
+    "why": {
+     "en": "The books are in Kirundi and French.",
+     "de": "Die Bücher sind auf Kirundi und Französisch.",
+     "fr": "Les livres sont en kirundi et en français."
+    },
+    "url": "https://example.org/news/lake-schools/n5",
+    "place": {
+     "name": "Muyinga",
+     "lat": -2.845,
+     "lon": 30.341,
+     "country": "BI"
+    }
+   }
+  ]
+ },
+ "sources": {
+  "items": [
+   {
+    "id": "s1",
+    "name": {
+     "en": "Local radio",
+     "de": "Lokalradio",
+     "fr": "Radio locale"
+    },
+    "on": true,
+    "ok": true,
+    "read_at": "2027-01-11T06:00:00"
+   },
+   {
+    "id": "s2",
+    "name": {
+     "en": "National newspaper",
+     "de": "Überregionale Zeitung",
+     "fr": "Journal national"
+    },
+    "on": true,
+    "ok": true,
+    "read_at": "2027-01-11T06:00:00"
+   },
+   {
+    "id": "s3",
+    "name": {
+     "en": "Ministry notices",
+     "de": "Mitteilungen der Ministerien",
+     "fr": "Avis des ministères"
+    },
+    "on": true,
+    "ok": true,
+    "read_at": "2027-01-11T06:00:00"
+   },
+   {
+    "id": "s4",
+    "name": {
+     "en": "Health bulletin",
+     "de": "Gesundheitsbulletin",
+     "fr": "Bulletin de santé"
+    },
+    "on": true,
+    "ok": true,
+    "read_at": "2027-01-11T06:00:00"
+   },
+   {
+    "id": "s5",
+    "name": {
+     "en": "EU funding portal",
+     "de": "EU-Förderportal",
+     "fr": "Fonds européens"
+    },
+    "on": true,
+    "ok": true,
+    "read_at": "2027-01-11T06:00:00"
+   },
+   {
+    "id": "s6",
+    "name": {
+     "en": "Foundation directory",
+     "de": "Stiftungsverzeichnis",
+     "fr": "Annuaire des fondations"
+    },
+    "on": true,
+    "ok": true,
+    "read_at": "2027-01-11T06:00:00"
+   },
+   {
+    "id": "s7",
+    "name": {
+     "en": "UN news",
+     "de": "UN-Nachrichten",
+     "fr": "Actualités de l’ONU"
+    },
+    "on": true,
+    "ok": true,
+    "read_at": "2027-01-11T06:00:00"
+   },
+   {
+    "id": "s8",
+    "name": {
+     "en": "Weather service",
+     "de": "Wetterdienst",
+     "fr": "Service météo"
+    },
+    "on": true,
+    "ok": false,
+    "read_at": null
+   }
+  ]
+ },
+ "money": {
+  "currency": "EUR",
+  "quarters": [
+   {
+    "quarter": "2025-Q1",
+    "asked": 30000,
+    "granted": 0,
+    "waiting": 0
+   },
+   {
+    "quarter": "2025-Q2",
+    "asked": 45000,
+    "granted": 25000,
+    "waiting": 0
+   },
+   {
+    "quarter": "2025-Q3",
+    "asked": 20000,
+    "granted": 20000,
+    "waiting": 0
+   },
+   {
+    "quarter": "2025-Q4",
+    "asked": 60000,
+    "granted": 0,
+    "waiting": 0
+   },
+   {
+    "quarter": "2026-Q1",
+    "asked": 38000,
+    "granted": 38000,
+    "waiting": 0
+   },
+   {
+    "quarter": "2026-Q2",
+    "asked": 64000,
+    "granted": 20000,
+    "waiting": 0
+   },
+   {
+    "quarter": "2026-Q3",
+    "asked": 52000,
+    "granted": 0,
+    "waiting": 0
+   },
+   {
+    "quarter": "2026-Q4",
+    "asked": 88000,
+    "granted": 46000,
+    "waiting": 30000
+   }
+  ]
+ },
+ "rate": {
+  "base": "EUR",
+  "quote": "BIF",
+  "value": 3447.2,
+  "amount": 500,
+  "source": {
+   "en": "Central bank of Burundi",
+   "de": "Zentralbank von Burundi",
+   "fr": "Banque centrale du Burundi"
+  },
+  "date": "2027-01-11",
+  "history": [
+   3408,
+   3410,
+   3409,
+   3414,
+   3418,
+   3416,
+   3421,
+   3425,
+   3424,
+   3423,
+   3428,
+   3431,
+   3429,
+   3434,
+   3436,
+   3433,
+   3437,
+   3441,
+   3440,
+   3438,
+   3442,
+   3444,
+   3441,
+   3445,
+   3446,
+   3443,
+   3444,
+   3446,
+   3447,
+   3447
+  ]
+ },
+ "node": {
+  "connected": true,
+  "done_this_week": 3,
+  "running": 1,
+  "waiting": 0,
+  "last_seen": "2027-01-11T05:58:00"
+ },
+ "letter": {
+  "id": "d2",
+  "for": {
+   "en": "Board, 5 people",
+   "de": "Vorstand, 5 Personen",
+   "fr": "Comité, 5 personnes"
+  },
+  "send_on": "2027-01-15",
+  "state": "draft",
+  "points": [
+   {
+    "en": "Rain closed two schools in Rumonge. We are asking what they need.",
+    "de": "Regen hat zwei Schulen in Rumonge geschlossen. Wir fragen, was sie brauchen.",
+    "fr": "La pluie a fermé deux écoles à Rumonge. Nous demandons ce qu’il leur faut."
+   },
+   {
+    "en": "One new funding call fits us well. We decide by Friday.",
+    "de": "Eine neue Ausschreibung passt gut zu uns. Wir entscheiden bis Freitag.",
+    "fr": "Un nouvel appel nous convient. Nous décidons d’ici vendredi."
+   },
+   {
+    "en": "The roof for the school in Ngozi is funded: €46,000.",
+    "de": "Das Dach für die Schule in Ngozi ist finanziert: 46.000 €.",
+    "fr": "Le toit de l’école de Ngozi est financé : 46 000 €."
+   }
+  ]
+ },
+ "notifications": {
+  "items": [
+   {
+    "who": "paul",
+    "text": {
+     "en": "asked you to check a budget",
+     "de": "bittet Sie, ein Budget zu prüfen",
+     "fr": "vous demande de vérifier un budget"
+    },
+    "object": {
+     "en": "Teacher training",
+     "de": "Lehrerausbildung",
+     "fr": "Formation des enseignants"
+    },
+    "days_ago": 2
+   },
+   {
+    "who": "canopy",
+    "text": {
+     "en": "found a fund that fits the flood news",
+     "de": "hat einen Fonds zur Flut gefunden",
+     "fr": "a trouvé un fonds lié aux inondations"
+    },
+    "object": {
+     "en": "Help after floods",
+     "de": "Hilfe nach Fluten",
+     "fr": "Aide après inondation"
+    },
+    "days_ago": 0
+   },
+   {
+    "who": "ida",
+    "text": {
+     "en": "wrote a note about",
+     "de": "hat eine Notiz geschrieben zu",
+     "fr": "a écrit une note sur"
+    },
+    "object": {
+     "en": "School for girls",
+     "de": "Schule für Mädchen",
+     "fr": "École pour les filles"
+    },
+    "days_ago": 1
+   }
+  ]
+ }
+}
