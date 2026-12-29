@@ -5,34 +5,62 @@
   </picture>
 </p>
 
-<p align="center">Canopy does the searching for small NGOs, so they can spend their day with people.</p>
+<p align="center">Canopy does the searching for small NGOs, so they can spend their day with people.<br>We build it with Burundi Kids, our first NGO.</p>
 
-![The home page of the new design, shown with a made-up NGO](docs/design/home-top.webp)
+<p align="center">
+  <img src="docs/design/burundi-kids-home.webp" alt="The new home page for Burundi Kids: a greeting next to a big tree with people under it, four tasks for today, and the funding calls with their deadlines">
+  <br><sub>The new home page for Burundi Kids. The people, calls, news and numbers in it are made up.</sub>
+</p>
 
-## What it does
+## It starts with Burundi Kids
 
-Every morning a small NGO opens one page and sees:
+[Burundi Kids](https://www.burundikids.org) is a small German NGO. It helps children and young people in Burundi go to school and learn a job. The team has six people: two in Cologne and four in Bujumbura.
 
-- **Funding calls that fit.** Five criteria decide: country, theme, amount, who can apply, and the deadline. Every rating links to the passage in the call that proves it.
-- **News that matters** where the NGO works, on a map and in its own language.
-- **What needs a decision today**, with a plan until each deadline.
+Their work needs two things from outside: money for the projects, and news from Burundi they can trust. Today both cost a lot of time. Someone opens the pages of foundations and newspapers one by one and copies the links into the team chat. Good calls often turn up when it is almost too late to apply.
 
-Canopy works for any topic and any country. The criteria, the sources, the languages (English, German, French) and the picture belong to the NGO.
+They brought this problem to the AI4Good Hackathon at TUM in June 2026, and our first version won their challenge. Now we are building the real Canopy together with them.
 
-## Two rules we build by
+## What we build for them
 
-1. **Private stays private.** Emails and documents stay on the NGO's own server. They never reach the shared platform.
-2. **Rules decide, not the AI.** The AI finds the passages. Fixed rules turn them into a rating. If a call does not say something, Canopy says "not stated".
+| Burundi Kids needs | Canopy |
+| --- | --- |
+| To hear about funding calls in time | Reads the pages of funders every morning and plans each call until its deadline |
+| To see quickly if a call fits | Checks five things: country, theme, amount, who can apply, and the deadline |
+| News from Burundi it can trust | Reads only the sources the team has chosen and shows the news on a map |
+| Money fast after a flood, or when food gets expensive | Connects the news with a fund that is open |
+| One tool for Cologne and Bujumbura | Speaks German, French and English, and is made for phones and slow connections |
+
+<table>
+  <tr>
+    <td width="33%"><img src="docs/design/burundi-kids-phone-home.webp" alt="The home page on a phone"></td>
+    <td width="33%"><img src="docs/design/burundi-kids-phone-news.webp" alt="News on a map of Burundi, on a phone"></td>
+    <td width="33%"><img src="docs/design/burundi-kids-phone-call.webp" alt="One funding call on a phone, with the important words marked"></td>
+  </tr>
+  <tr>
+    <td valign="top"><sub>The morning in three sentences.</sub></td>
+    <td valign="top"><sub>News on the map. A flood leads straight to a fund that is open.</sub></td>
+    <td valign="top"><sub>One call. The words that decide are marked in the text.</sub></td>
+  </tr>
+</table>
+
+## Two rules from Burundi Kids
+
+1. **Better no information than wrong information.** The AI finds the sentences in a call, and fixed rules turn them into a rating. Every rating links to its sentence. If a call does not say something, Canopy says "not stated".
+2. **Private stays private.** Emails and documents stay on the NGO's own server. They never reach the shared platform.
+
+## Then for every small NGO
+
+Burundi Kids is the first NGO, not the only one. The same pages also fit an NGO that looks after [animals](docs/design/home.webp) or brings [water to mountain villages](docs/design/home-other-ngo.webp). Each NGO chooses its own countries, topics, sources, languages and picture.
 
 ## Where we are
 
-We are building Canopy new. The design is finished, and an API with example data answers for every page. The new web app comes next. The first version from the hackathon is kept in `prototype/`.
+The design is finished, and an API with example data answers for every page. The web app comes next, and Burundi Kids will test it first. The version from the hackathon is kept in `prototype/`.
 
 ## What is in here
 
 | Folder | What it holds |
 | --- | --- |
-| [`api/`](api/README.md) | The API with example data for three made-up NGOs in three languages |
+| [`api/`](api/README.md) | The API with example data for three made-up NGOs. "Lake Schools" has the same needs as Burundi Kids |
 | [`web/`](web/README.md) | The start of the web app: styles, types, the logo, the leaves and one finished card |
 | [`docs/`](docs/architecture.md) | The [architecture](docs/architecture.md), the [plan for the pages](docs/frontend.md) and [pictures of the design](docs/design) |
 | `tests/` | 188 tests for the API, the rules and the example data |
@@ -51,4 +79,4 @@ Run the tests with `pytest`.
 
 ## Who builds it
 
-Canopy started in June 2026 at the AI4Good Hackathon at TUM, with a challenge from two NGOs. Volunteers from the TUM Social AI Club build it now.
+Volunteers from the TUM Social AI Club, together with Burundi Kids. Do you want to help? Open an issue, and we find a small first piece for you.
