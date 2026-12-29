@@ -26,7 +26,7 @@ A person needs at most two clicks from home to any call.
 
 ### Clara finds a call that fits
 
-1. Clara opens Canopy at 08:10. Home greets her with three lines: the best call, the most urgent story and a new rule.
+1. Clara opens Canopy at 08:10. Home greets her with three lines: the best call, the most urgent story and one change she should know.
 2. She presses **Open the best call**. The call opens with its text and the five criteria beside it.
 3. She presses a criterion. Canopy marks the passage in the text that proves it.
 4. She presses **Save this call**. Canopy confirms it and names the reminders: 14, 7 and 2 days before the deadline.
@@ -39,7 +39,7 @@ Done when the call stands under Applications as "Deciding", and Paul has a notif
 1. Paul opens Canopy on his phone. The number on the bell shows three new things.
 2. He opens **News**. The map shows where something happened, the list shows what.
 3. He presses a town on the map. The story about the flood lights up in the list.
-4. The story carries a green button: **A call fits**. He presses it and lands on the call for emergency aid.
+4. The story carries a green button: **One open call fits**. He presses it and lands on the call for emergency aid.
 5. He writes a note for the team: "Let us decide on Friday."
 
 Done when he knows the five stories of the week and the team has his note.
@@ -62,7 +62,7 @@ One part of a page asks one address. If an address fails, only its card shows an
 | Share | `POST /v1/calls/{id}/share` | people, note | new |
 | Applications | `GET /v1/applications` | sent and granted, with amount | new |
 | Asked for and granted | `GET /v1/money?by=quarter` | asked, granted, waiting per quarter | new |
-| News and map | `GET /v1/news?days=7` | title in the person's language, source, date, place with coordinates, call that fits | partly |
+| News and map | `GET /v1/news?days=7` | title in the person's language, source, date, place with coordinates, call that fits. Home shows the first three stories | partly |
 | Exchange rate | `GET /v1/rates?pair=EUR-BIF` | rate of today and the last 30 days | new |
 | Your own server | `GET /v1/node/status` | connected or not, counts, never a file name | new |
 | Friday letter | `GET /v1/letters/next`, `POST /v1/letters/{id}/send` | draft, readers, sending day | partly |
@@ -99,18 +99,19 @@ The layout of the home page belongs to each person. It is a short list of cards 
 [
   { "card": "brief",   "w": 8,  "h": 8 },
   { "card": "tasks",   "w": 4,  "h": 8 },
-  { "card": "numbers", "w": 12, "h": 3 },
+  { "card": "numbers", "w": 12, "h": 2 },
   { "card": "calls",   "w": 12, "h": 9 },
-  { "card": "places",  "w": 8,  "h": 9 },
+  { "card": "places",  "w": 8,  "h": 7 },
   { "card": "rate",    "w": 4,  "h": 4 },
-  { "card": "node",    "w": 4,  "h": 5 },
-  { "card": "money",   "w": 7,  "h": 7 },
-  { "card": "letter",  "w": 5,  "h": 7 }
+  { "card": "node",    "w": 4,  "h": 3 },
+  { "card": "money",   "w": 7,  "h": 6 },
+  { "card": "letter",  "w": 5,  "h": 6 }
 ]
 ```
 
-Three rules keep it easy to extend:
+Four rules keep it calm and easy to extend:
 
+- **A card says one thing, once.** One number with one short line, or one short list. If a chart shows it, no text repeats it.
 - **A new card is one file and one line.** The line names the card, its address and its allowed sizes.
 - **The look is one file.** Colours, corners and type are tokens in `web/canopy.css`.
 - **The words are one file per language.** Nobody edits a page to change a text.

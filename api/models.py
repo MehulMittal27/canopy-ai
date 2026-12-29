@@ -84,7 +84,7 @@ class BriefLine(BaseModel):
 class LayoutCard(BaseModel):
     card: Card
     w: int = Field(ge=3, le=12, description="Width in columns, the page has 12")
-    h: int = Field(ge=3, le=12, description="Height in rows of 44 px")
+    h: int = Field(ge=2, le=12, description="Height in rows of 44 px")
 
 
 class Home(BaseModel):

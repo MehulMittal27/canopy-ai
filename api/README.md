@@ -36,7 +36,7 @@ The page takes the order and the size of the cards from the answer of `/v1/me/ho
 
 | Card | Address | Have | Still needed |
 | --- | --- | --- | --- |
-| Good morning | `/v1/me/home` | `dashboard_layouts.layout_json` for the order of the cards | Three sentences per morning. Rules choose them: the best call, the most urgent story, the newest rule. A model only writes the wording |
+| Good morning | `/v1/me/home` | `dashboard_layouts.layout_json` for the order of the cards | Three sentences per morning. Rules choose them: the best call, the most urgent story, one change to know. A model only writes the wording |
 | Needs you today | `/v1/me/tasks` | – | A table `tasks`. Rows come from two rules (a decision date is near, a story has the level "now") or from a person |
 | Four numbers | `/v1/numbers` | Counts from `funding_opportunities` | A log of every source run |
 | Funding calls | `/v1/calls` | `funding_opportunities`: `title`, `funder`, `amount_min`, `amount_max`, `amount_currency`, `deadline`, `published_date`, `source_url`, `raw_text` | One row per criterion (result, passage, page), `step`, `owner`, titles in English and French |

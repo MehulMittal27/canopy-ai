@@ -84,9 +84,9 @@
      "id": "n1"
     },
     "text": {
-     "en": "A landslide cut the water line of three villages in **Sindhupalchok**.",
-     "de": "Ein Erdrutsch hat die Wasserleitung von drei Dörfern in **Sindhupalchok** zerstört.",
-     "fr": "Un glissement de terrain a coupé l’eau de trois villages à **Sindhupalchok**."
+     "en": "A landslide cut off the water in **Sindhupalchok**.",
+     "de": "Ein Erdrutsch hat in **Sindhupalchok** das Wasser abgeschnitten.",
+     "fr": "Un glissement de terrain a coupé l’eau à **Sindhupalchok**."
     }
    },
    {
@@ -96,9 +96,9 @@
      "id": "c1"
     },
     "text": {
-     "en": "**“Safe springs”** fits all five of your criteria. 21 days are left.",
-     "de": "**„Sichere Quellen“** passt zu allen fünf Kriterien. Noch 21 Tage.",
-     "fr": "**« Sources protégées »** remplit vos cinq critères. Il reste 21 jours."
+     "en": "**“Safe springs”** fits you. 21 days are left.",
+     "de": "**„Sichere Quellen“** passt zu Ihnen. Noch 21 Tage.",
+     "fr": "**« Sources protégées »** vous convient. Il reste 21 jours."
     }
    },
    {
@@ -108,9 +108,9 @@
      "id": "n2"
     },
     "text": {
-     "en": "New rule: drinking water is tested **every three months**.",
-     "de": "Neue Regel: Trinkwasser wird **alle drei Monate** geprüft.",
-     "fr": "Nouvelle règle : l’eau potable est testée **tous les trois mois**."
+     "en": "Drinking water is now tested **every three months**.",
+     "de": "Trinkwasser wird jetzt **alle drei Monate** geprüft.",
+     "fr": "L’eau potable est maintenant testée **tous les trois mois**."
     }
    }
   ],
@@ -128,7 +128,7 @@
    {
     "card": "numbers",
     "w": 12,
-    "h": 3
+    "h": 2
    },
    {
     "card": "calls",
@@ -138,7 +138,7 @@
    {
     "card": "places",
     "w": 8,
-    "h": 9
+    "h": 7
    },
    {
     "card": "rate",
@@ -148,17 +148,17 @@
    {
     "card": "node",
     "w": 4,
-    "h": 5
+    "h": 3
    },
    {
     "card": "money",
     "w": 7,
-    "h": 7
+    "h": 6
    },
    {
     "card": "letter",
     "w": 5,
-    "h": 7
+    "h": 6
    }
   ]
  },
@@ -922,19 +922,19 @@
   "state": "draft",
   "points": [
    {
-    "en": "Three villages have no water after a landslide. We are asking what they need.",
-    "de": "Drei Dörfer haben nach einem Erdrutsch kein Wasser. Wir fragen, was sie brauchen.",
-    "fr": "Trois villages n’ont plus d’eau après un glissement. Nous demandons ce qu’il leur faut."
+    "en": "Three villages have no water after a landslide.",
+    "de": "Drei Dörfer haben nach einem Erdrutsch kein Wasser.",
+    "fr": "Trois villages n’ont plus d’eau après un glissement."
    },
    {
-    "en": "“Safe springs” fits us well. We decide next week.",
-    "de": "„Sichere Quellen“ passt gut zu uns. Wir entscheiden nächste Woche.",
-    "fr": "« Sources protégées » nous convient. Nous décidons la semaine prochaine."
+    "en": "“Safe springs” fits us well.",
+    "de": "„Sichere Quellen“ passt gut zu uns.",
+    "fr": "« Sources protégées » nous convient."
    },
    {
-    "en": "The water school in Pokhara is funded: €38,000.",
-    "de": "Die Wasserschule in Pokhara ist finanziert: 38.000 €.",
-    "fr": "L’école de l’eau de Pokhara est financée : 38 000 €."
+    "en": "The water school in Pokhara is funded.",
+    "de": "Die Wasserschule in Pokhara ist finanziert.",
+    "fr": "L’école de l’eau de Pokhara est financée."
    }
   ]
  },

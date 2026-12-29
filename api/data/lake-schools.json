@@ -85,9 +85,9 @@
      "id": "c1"
     },
     "text": {
-     "en": "**“Learning spaces”** fits all five of your criteria. 18 days are left.",
-     "de": "**„Lernräume“** passt zu allen fünf Kriterien. Noch 18 Tage.",
-     "fr": "**« Espaces d’apprentissage »** remplit vos cinq critères. Il reste 18 jours."
+     "en": "**“Learning spaces”** fits you. 18 days are left.",
+     "de": "**„Lernräume“** passt zu Ihnen. Noch 18 Tage.",
+     "fr": "**« Espaces d’apprentissage »** vous convient. Il reste 18 jours."
     }
    },
    {
@@ -97,21 +97,21 @@
      "id": "n1"
     },
     "text": {
-     "en": "Rain closed two schools in **Rumonge**. One open fund helps after floods.",
-     "de": "Regen hat zwei Schulen in **Rumonge** geschlossen. Ein offener Fonds hilft nach Fluten.",
-     "fr": "La pluie a fermé deux écoles à **Rumonge**. Un fonds ouvert aide après les inondations."
+     "en": "Rain closed two schools in **Rumonge**.",
+     "de": "Regen hat zwei Schulen in **Rumonge** geschlossen.",
+     "fr": "La pluie a fermé deux écoles à **Rumonge**."
     }
    },
    {
-    "kind": "rule",
+    "kind": "news",
     "ref": {
      "type": "news",
-     "id": "n3"
+     "id": "n2"
     },
     "text": {
-     "en": "New rule: foreign NGOs renew their registration **by June**.",
-     "de": "Neue Regel: Ausländische NGOs registrieren sich **bis Juni** neu.",
-     "fr": "Nouvelle règle : les ONG étrangères se réenregistrent **avant juin**."
+     "en": "The second term starts **a week later**.",
+     "de": "Das zweite Trimester beginnt **eine Woche später**.",
+     "fr": "Le deuxième trimestre commence **une semaine plus tard**."
     }
    }
   ],
@@ -129,7 +129,7 @@
    {
     "card": "numbers",
     "w": 12,
-    "h": 3
+    "h": 2
    },
    {
     "card": "calls",
@@ -139,7 +139,7 @@
    {
     "card": "places",
     "w": 8,
-    "h": 9
+    "h": 7
    },
    {
     "card": "rate",
@@ -149,17 +149,17 @@
    {
     "card": "node",
     "w": 4,
-    "h": 5
+    "h": 3
    },
    {
     "card": "money",
     "w": 7,
-    "h": 7
+    "h": 6
    },
    {
     "card": "letter",
     "w": 5,
-    "h": 7
+    "h": 6
    }
   ]
  },
@@ -225,19 +225,19 @@
    {
     "id": "t4",
     "text": {
-     "en": "Collect the papers for the registration",
-     "de": "Unterlagen für die Registrierung sammeln",
-     "fr": "Réunir les papiers pour l’enregistrement"
+     "en": "Tell the partner schools the new date",
+     "de": "Den Partnerschulen das neue Datum sagen",
+     "fr": "Donner la nouvelle date aux écoles partenaires"
     },
     "note": {
-     "en": "The new rule starts in June",
-     "de": "Die neue Regel gilt ab Juni",
-     "fr": "La nouvelle règle commence en juin"
+     "en": "The second term starts later",
+     "de": "Das zweite Trimester beginnt später",
+     "fr": "Le deuxième trimestre commence plus tard"
     },
-    "due": "2027-01-29",
+    "due": "2027-01-15",
     "ref": {
      "type": "news",
-     "id": "n3"
+     "id": "n2"
     },
     "done": false
    }
@@ -661,22 +661,22 @@
     "id": "n3",
     "date": "2027-01-09",
     "level": "watch",
-    "topic": "rules",
+    "topic": "community",
     "call": null,
     "source": {
-     "en": "Ministry notice",
-     "de": "Mitteilung des Ministeriums",
-     "fr": "Avis du ministère"
+     "en": "Market report",
+     "de": "Marktbericht",
+     "fr": "Rapport du marché"
     },
     "title": {
-     "en": "Foreign NGOs must renew their registration by June",
-     "de": "Ausländische NGOs müssen sich bis Juni neu registrieren",
-     "fr": "Les ONG étrangères doivent se réenregistrer avant juin"
+     "en": "Prices for rice and beans go up",
+     "de": "Reis und Bohnen werden teurer",
+     "fr": "Le riz et les haricots coûtent plus cher"
     },
     "why": {
-     "en": "The rule applies to every foreign NGO in the country.",
-     "de": "Die Regel gilt für jede ausländische NGO im Land.",
-     "fr": "La règle vaut pour toute ONG étrangère dans le pays."
+     "en": "School meals cost more this month.",
+     "de": "Das Schulessen kostet diesen Monat mehr.",
+     "fr": "Les repas à l’école coûtent plus cher ce mois-ci."
     },
     "url": "https://example.org/news/lake-schools/n3",
     "place": {
@@ -953,19 +953,19 @@
   "state": "draft",
   "points": [
    {
-    "en": "Rain closed two schools in Rumonge. We are asking what they need.",
-    "de": "Regen hat zwei Schulen in Rumonge geschlossen. Wir fragen, was sie brauchen.",
-    "fr": "La pluie a fermé deux écoles à Rumonge. Nous demandons ce qu’il leur faut."
+    "en": "Rain closed two schools in Rumonge.",
+    "de": "Regen hat zwei Schulen in Rumonge geschlossen.",
+    "fr": "La pluie a fermé deux écoles à Rumonge."
    },
    {
-    "en": "One new funding call fits us well. We decide by Friday.",
-    "de": "Eine neue Ausschreibung passt gut zu uns. Wir entscheiden bis Freitag.",
-    "fr": "Un nouvel appel nous convient. Nous décidons d’ici vendredi."
+    "en": "One new funding call fits us well.",
+    "de": "Eine neue Ausschreibung passt gut zu uns.",
+    "fr": "Un nouvel appel nous convient."
    },
    {
-    "en": "The roof for the school in Ngozi is funded: €46,000.",
-    "de": "Das Dach für die Schule in Ngozi ist finanziert: 46.000 €.",
-    "fr": "Le toit de l’école de Ngozi est financé : 46 000 €."
+    "en": "The school in Ngozi gets a new roof.",
+    "de": "Die Schule in Ngozi bekommt ein neues Dach.",
+    "fr": "L’école de Ngozi reçoit un nouveau toit."
    }
   ]
  },

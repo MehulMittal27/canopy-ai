@@ -100,9 +100,9 @@
      "id": "n1"
     },
     "text": {
-     "en": "Villages near **Kajiado** report rabies. A vaccine fund is open.",
-     "de": "Dörfer bei **Kajiado** melden Tollwut. Ein Impffonds ist offen.",
-     "fr": "Des villages près de **Kajiado** signalent la rage. Un fonds pour les vaccins est ouvert."
+     "en": "Villages near **Kajiado** report rabies.",
+     "de": "Dörfer bei **Kajiado** melden Tollwut.",
+     "fr": "Des villages près de **Kajiado** signalent la rage."
     }
    },
    {
@@ -112,9 +112,9 @@
      "id": "c1"
     },
     "text": {
-     "en": "**“Mobile clinics”** fits all five of your criteria. 14 days are left.",
-     "de": "**„Mobile Kliniken“** passt zu allen fünf Kriterien. Noch 14 Tage.",
-     "fr": "**« Cliniques mobiles »** remplit vos cinq critères. Il reste 14 jours."
+     "en": "**“Mobile clinics”** fits you. 14 days are left.",
+     "de": "**„Mobile Kliniken“** passt zu Ihnen. Noch 14 Tage.",
+     "fr": "**« Cliniques mobiles »** vous convient. Il reste 14 jours."
     }
    },
    {
@@ -124,9 +124,9 @@
      "id": "n2"
     },
     "text": {
-     "en": "**Tanzania** debates new rules for the donkey trade this week.",
-     "de": "**Tansania** berät diese Woche neue Regeln für den Eselhandel.",
-     "fr": "La **Tanzanie** débat cette semaine de nouvelles règles pour le commerce des ânes."
+     "en": "**Tanzania** debates new rules for the donkey trade.",
+     "de": "**Tansania** berät neue Regeln für den Eselhandel.",
+     "fr": "La **Tanzanie** débat de nouvelles règles pour le commerce des ânes."
     }
    }
   ],
@@ -144,7 +144,7 @@
    {
     "card": "numbers",
     "w": 12,
-    "h": 3
+    "h": 2
    },
    {
     "card": "calls",
@@ -154,7 +154,7 @@
    {
     "card": "places",
     "w": 8,
-    "h": 9
+    "h": 7
    },
    {
     "card": "rate",
@@ -164,17 +164,17 @@
    {
     "card": "node",
     "w": 4,
-    "h": 5
+    "h": 3
    },
    {
     "card": "money",
     "w": 7,
-    "h": 7
+    "h": 6
    },
    {
     "card": "letter",
     "w": 5,
-    "h": 7
+    "h": 6
    }
   ]
  },
@@ -932,19 +932,19 @@
   "state": "draft",
   "points": [
    {
-    "en": "Rabies in three villages near Kajiado. Our team calls them today.",
-    "de": "Tollwut in drei Dörfern bei Kajiado. Unser Team ruft heute an.",
-    "fr": "La rage dans trois villages près de Kajiado. Notre équipe les appelle aujourd’hui."
+    "en": "Rabies in three villages near Kajiado.",
+    "de": "Tollwut in drei Dörfern bei Kajiado.",
+    "fr": "La rage dans trois villages près de Kajiado."
    },
    {
-    "en": "“Mobile clinics” fits all our criteria. We decide by Friday.",
-    "de": "„Mobile Kliniken“ passt zu allen Kriterien. Wir entscheiden bis Freitag.",
-    "fr": "« Cliniques mobiles » remplit tous nos critères. Nous décidons d’ici vendredi."
+    "en": "“Mobile clinics” fits all our criteria.",
+    "de": "„Mobile Kliniken“ passt zu allen Kriterien.",
+    "fr": "« Cliniques mobiles » remplit tous nos critères."
    },
    {
-    "en": "Shade and water at the market are funded: €28,000.",
-    "de": "Schatten und Wasser am Viehmarkt sind finanziert: 28.000 €.",
-    "fr": "L’ombre et l’eau au marché sont financées : 28 000 €."
+    "en": "Shade and water at the market are funded.",
+    "de": "Schatten und Wasser am Viehmarkt sind finanziert.",
+    "fr": "L’ombre et l’eau au marché sont financées."
    }
   ]
  },
