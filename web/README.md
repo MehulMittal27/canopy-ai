@@ -1,9 +1,42 @@
 # The web app
 
-This is the start of the new web app. It holds everything that is shared by all pages.
+The new web app, made with React, TypeScript and Vite. So far it has the log in page and the frame around every page: the left bar, and the top bar with the NGO menu, the search, the language switch and the notifications. The pages inside the frame show only their title until they are built.
+
+## Start it
+
+The API must run on port 8000, see [`api/README.md`](../api/README.md). Then:
+
+```bash
+cp .env.example .env
+npm install
+npm run dev
+```
+
+Open http://localhost:5173. The API lets only the ports 5173 and 3000 in.
+
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Starts the app on port 5173 and shows every change at once |
+| `npm run typecheck` | Checks the types |
+| `npm run build` | Builds the app into `dist/` |
+| `npm run preview` | Shows the built app on port 3000 |
+| `npm test` | Opens the app in a browser and compares it with the finished pages. Run `npx playwright install chromium` once before. It starts the API with `uvicorn`, so the Python packages must be there |
+
+## The log in is a stub
+
+**There is no real log in yet.** `logInStub.ts` lets everybody in. It never reads, sends or keeps the email and the password. The NGOs of the person come from `VITE_STUB_ORGS` in `.env`. Keycloak replaces this one file later.
+
+These buttons are in the design, but what they open is not built yet, so they are switched off: "New here? Bring your NGO", "Forgot your password?", "Add an NGO" and "Arrange".
+
+## The files
 
 | File | What it does |
 | --- | --- |
+| `App.tsx`, `main.tsx` | The start: log in or frame, the chosen NGO and language, and the page inside |
+| `route.ts` | Which page an address shows |
+| `Frame.tsx` | The left bar and the top bar, with `NgoMenu.tsx`, `Search.tsx`, `LanguageSwitch.tsx` and `Notifications.tsx` |
+| `LogIn.tsx`, `logInStub.ts` | The log in page, and the stub behind it |
+| `ServerError.tsx` | What a person sees when the server does not answer |
 | `canopy.css` | The styles of the design. All colours, corners and fonts are tokens in the first lines |
 | `words/` | All labels in English, German and French |
 | `language.ts` | Labels, money and dates in the language of the person |
@@ -12,6 +45,8 @@ This is the start of the new web app. It holds everything that is shared by all 
 | `cards.ts` | The nine cards of the home page and their sizes |
 | `map.ts` | Puts the pins and their names on the map |
 | `CallsCard.tsx`, `useAnswer.ts` | One finished card in React with loading and error state, as a pattern for the other eight |
+| `useDismiss.ts`, `useKept.ts` | Closing a menu, and remembering a choice in the browser |
+| `tests/` | What the app must do, tested in a real browser |
 | `public/fonts/` | The font |
 | `public/logo/` | The logo, the app icon and the small icon for the browser tab |
 | `public/leaves/` | The five leaves that rate a call |
