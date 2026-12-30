@@ -78,6 +78,14 @@ def test_layout_is_saved_per_person():
     assert ask("/v1/me/layout", method="PUT", json=[{"card": "calls", "w": 99, "h": 9}]).status_code == 422
 
 
+def test_an_empty_layout_brings_back_the_first_cards():
+    """The button "Reset" of the home page (docs/design/pages/home-move-the-cards.html) sends an empty list."""
+    first = json.loads((Path(__file__).parents[1] / "api" / "data" / "lake-schools.json").read_text("utf-8"))["home"]["layout"]
+    ask("/v1/me/layout", method="PUT", json=[{"card": "calls", "w": 12, "h": 9}])
+    ask("/v1/me/layout", method="PUT", json=[])
+    assert ask("/v1/me/home").json()["layout"] == first
+
+
 def test_tasks_notes_sources_letter():
     assert ask("/v1/me/tasks/t1", method="PATCH", json={"done": True}).json()["done"] is True
     assert ask("/v1/calls/c1/notes", method="POST", json={"text": "Let us decide on Friday."}).status_code == 201

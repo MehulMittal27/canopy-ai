@@ -80,6 +80,7 @@ def get_home(me: Me):
 
 @app.put("/v1/me/layout", response_model=list[m.LayoutCard], tags=["Home"], summary="Save the order and size of the cards")
 def put_layout(cards: list[m.LayoutCard], me: Me):
+    """An empty list brings back the cards every person starts with. The next `/v1/me/home` has them."""
     if len({c.card for c in cards}) != len(cards):
         raise HTTPException(422, "Each card can be on the page only once.")
     return store.save_layout(me.org, me.person, [c.model_dump() for c in cards])

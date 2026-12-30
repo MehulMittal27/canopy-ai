@@ -381,6 +381,7 @@
           "Home"
         ],
         "summary": "Save the order and size of the cards",
+        "description": "An empty list brings back the cards every person starts with. The next `/v1/me/home` has them.",
         "operationId": "put_layout_v1_me_layout_put",
         "parameters": [
           {
