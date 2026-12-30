@@ -35,8 +35,8 @@ export function language(lang: Lang) {
     return text.replace(/{{(\w+)}}/g, (_, name: string) => String(values[name] ?? ""));
   }
   const number = (value: number, look: Intl.NumberFormatOptions = { maximumFractionDigits: 2 }) => new Intl.NumberFormat(LOCALE[lang], look).format(value);
-  const money = (value: number, currency = "EUR") => number(value, { style: "currency", currency, maximumFractionDigits: 0 });
-  /** currency("EUR", "narrowSymbol") is "€", currency("EUR", "name") is "euros", the form for many */
+  const money = (value: number, currency: string) => number(value, { style: "currency", currency, maximumFractionDigits: 0 });
+  /** The short sign of a currency, or its name in the form for many */
   const currency = (code: string, look: "narrowSymbol" | "name") => new Intl.NumberFormat(LOCALE[lang], { style: "currency", currency: code, currencyDisplay: look }).formatToParts(2).find((part) => part.type === "currency")?.value ?? code;
   const date = (day: string, look: Intl.DateTimeFormatOptions = { day: "numeric", month: "short" }) => new Date(time(day)).toLocaleDateString(LOCALE[lang], { timeZone: "UTC", ...look });
   const amount = (a: AmountRange | null) => {
@@ -44,7 +44,7 @@ export function language(lang: Lang) {
     const max = money(a.max, a.currency);
     if (!a.min) return t("amount.upTo", { max });
     const min = money(a.min, a.currency), signFirst = !/^\d/.test(min);
-    return t("amount.range", { min: signFirst ? min : min.replace(/\D+$/, ""), max }); // €10,000 to €30,000, but 10.000 bis 30.000 €
+    return t("amount.range", { min: signFirst ? min : min.replace(/\D+$/, ""), max }); // a sign at the end stands only once, after the higher amount
   };
   const ago = (days: number) => (days === 0 ? t("ago.today") : days === 1 ? t("ago.yesterday") : t("ago.days", { count: days }));
   return { lang, t, ago, number, money, currency, date, amount };

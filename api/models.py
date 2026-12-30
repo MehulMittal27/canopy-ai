@@ -25,7 +25,7 @@ class Country(BaseModel):
 class AmountRange(BaseModel):
     min: int | None = Field(description="Missing when the text only says 'up to'")
     max: int
-    currency: str = "EUR"
+    currency: str
 
 
 class TimeRule(BaseModel):

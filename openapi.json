@@ -1663,14 +1663,14 @@
           },
           "currency": {
             "type": "string",
-            "title": "Currency",
-            "default": "EUR"
+            "title": "Currency"
           }
         },
         "type": "object",
         "required": [
           "min",
-          "max"
+          "max",
+          "currency"
         ],
         "title": "AmountRange"
       },

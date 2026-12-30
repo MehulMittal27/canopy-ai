@@ -4,7 +4,7 @@ export interface AmountRange {
   /** Missing when the text only says 'up to' */
   min: number | null;
   max: number;
-  currency?: string;
+  currency: string;
 }
 
 export interface Application {

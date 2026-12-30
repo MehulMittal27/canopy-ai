@@ -26,7 +26,7 @@ curl -H "X-Org: savanna-vets" -H "Accept-Language: de" "http://localhost:8000/v1
 | `api/store.py` | Where the answers come from. The only file that changes when Postgres arrives |
 | `api/data/` | Example data for three NGOs in three languages |
 | `openapi.json`, `web/types.ts` | Made from the models by `scripts/export.py`. Never edit them by hand |
-| `tests/` | 238 tests. They also check that the example data follows the rules, and that labels, maps and pages fit to it |
+| `tests/` | 239 tests. They also check that the example data follows the rules, and that labels, maps and pages fit to it |
 
 ## Where each card gets its data
 

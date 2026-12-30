@@ -5,9 +5,11 @@ from pathlib import Path
 
 import pytest
 from fastapi.testclient import TestClient
+from pydantic import ValidationError
 
 from api import store
 from api.main import app
+from api.models import AmountRange
 
 client = TestClient(app)
 ORGS, LANGS = ("lake-schools", "savanna-vets", "mountain-water"), ("en", "de", "fr")
@@ -84,6 +86,12 @@ def test_an_empty_layout_brings_back_the_first_cards():
     ask("/v1/me/layout", method="PUT", json=[{"card": "calls", "w": 12, "h": 9}])
     ask("/v1/me/layout", method="PUT", json=[])
     assert ask("/v1/me/home").json()["layout"] == first
+
+
+def test_an_amount_always_names_its_currency():
+    """The rule for the pages: every currency comes from the API, none is written into the code."""
+    with pytest.raises(ValidationError, match="currency"):
+        AmountRange(min=10000, max=50000)
 
 
 def test_tasks_notes_sources_letter():
