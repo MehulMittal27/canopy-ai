@@ -1,6 +1,6 @@
 # The web app
 
-The new web app, made with React, TypeScript and Vite. So far it has the log in page and the frame around every page: the left bar, and the top bar with the NGO menu, the search, the language switch and the notifications. The pages inside the frame show only their title until they are built.
+The new web app, made with React, TypeScript and Vite. So far it has the log in page, the frame around every page, and the home page with its nine cards. The other pages show only their title until they are built.
 
 ## Start it
 
@@ -26,7 +26,7 @@ Open http://localhost:5173. The API lets only the ports 5173 and 3000 in.
 
 **There is no real log in yet.** `logInStub.ts` lets everybody in. It never reads, sends or keeps the email and the password. The NGOs of the person come from `VITE_STUB_ORGS` in `.env`. Keycloak replaces this one file later.
 
-These buttons are in the design, but what they open is not built yet, so they are switched off: "New here? Bring your NGO", "Forgot your password?", "Add an NGO" and "Arrange".
+These buttons are in the design, but what they open is not built yet, so they are switched off: "New here? Bring your NGO", "Forgot your password?", "Add an NGO" and "Read and change" on the Friday letter.
 
 ## The files
 
@@ -42,9 +42,12 @@ These buttons are in the design, but what they open is not built yet, so they ar
 | `language.ts` | Labels, money and dates in the language of the person |
 | `types.ts` | The types of all answers. Made by `scripts/export.py`, never edited by hand |
 | `api.ts` | The only file that talks to the backend |
-| `cards.ts` | The nine cards of the home page and their sizes |
-| `map.ts` | Puts the pins and their names on the map |
-| `CallsCard.tsx`, `useAnswer.ts` | One finished card in React with loading and error state, as a pattern for the other eight |
+| `Home.tsx`, `useLayout.ts` | The home page: moves, resizes, removes and adds the cards, and saves every change at once |
+| `cards.ts` | The nine cards of the home page, their titles and their sizes |
+| `BriefCard.tsx`, `TasksCard.tsx`, `NumbersCard.tsx`, `CallsCard.tsx`, `PlacesCard.tsx`, `RateCard.tsx`, `NodeCard.tsx`, `MoneyCard.tsx`, `LetterCard.tsx` | One file for each card. Take `CallsCard.tsx` as the pattern for a new one |
+| `Tile.tsx`, `useAnswer.ts` | The frame of every card: its size, what it shows while it loads or after an error, and the buttons to arrange it. `useAnswer.ts` asks the backend for one card |
+| `Leaves.tsx` | The five leaves that rate a call |
+| `NewsMap.tsx`, `map.ts` | The map, its pins and their names |
 | `useDismiss.ts`, `useKept.ts` | Closing a menu, and remembering a choice in the browser |
 | `tests/` | What the app must do, tested in a real browser |
 | `public/fonts/` | The font |

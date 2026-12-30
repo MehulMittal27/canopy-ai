@@ -8,20 +8,31 @@ import { NgoMenu } from "./NgoMenu";
 import { Notifications } from "./Notifications";
 import { go, PAGES, type Page } from "./route";
 import { Search } from "./Search";
-import type { Org } from "./types";
+import type { Home, Org } from "./types";
 import { useAnswer } from "./useAnswer";
 
 const ICONS: Record<Page, string> = { home: "i-home", funding: "i-letter", news: "i-news", applications: "i-mark", ngo: "i-gear" };
 
-interface Props { api: Canopy; words: Language; page: Page; orgs: Org[]; org: string; onOrg: (id: string) => void; onLang: (lang: Lang) => void; children: ReactNode }
+interface Props {
+  api: Canopy;
+  words: Language;
+  page: Page;
+  orgs: Org[];
+  org: string;
+  home?: Home;
+  arranging: boolean;
+  onArrange: () => void;
+  onOrg: (id: string) => void;
+  onLang: (lang: Lang) => void;
+  children: ReactNode;
+}
 
-export function Frame({ api, words, page, orgs, org, onOrg, onLang, children }: Props) {
+export function Frame({ api, words, page, orgs, org, home, arranging, onArrange, onOrg, onLang, children }: Props) {
   const { t, lang } = words;
-  const home = useAnswer(() => api.home(), [api]);
   const notifications = useAnswer(() => api.notifications(), [api]);
   const [listOpen, setListOpen] = useState(false);
   const bell = useRef<HTMLButtonElement>(null);
-  const name = home.data?.person.name, count = notifications.data?.items.length;
+  const name = home?.person.name, count = notifications.data?.items.length;
   return (
     <div className="c app" lang={lang}>
       <aside className="rail">
@@ -35,10 +46,10 @@ export function Frame({ api, words, page, orgs, org, onOrg, onLang, children }: 
       <div className="body">
         <header className="top">
           <NgoMenu words={words} orgs={orgs} org={org} onOrg={onOrg} onLang={onLang} />
-          <Search api={api} words={words} today={home.data?.date} />
+          <Search api={api} words={words} today={home?.date} />
           {page !== "home" && <SourcesRead api={api} words={words} />}
           <LanguageSwitch words={words} onLang={onLang} />
-          {page === "home" && <button type="button" className="btn w ar" aria-pressed="false" aria-label={t("home.arrangeLabel")} disabled><i className="i i-grid" aria-hidden="true" /><span className="px">{t("home.arrange")}</span></button>}
+          {page === "home" && <button type="button" className="btn w ar" aria-pressed={arranging} aria-label={t(arranging ? "home.done" : "home.arrangeLabel")} disabled={!home} onClick={onArrange}><i className="i i-grid" aria-hidden="true" /><span className="px">{t(arranging ? "home.done" : "home.arrange")}</span></button>}
           <button ref={bell} type="button" className="ib" aria-label={t("top.notifications")} aria-expanded={listOpen} onClick={() => setListOpen(!listOpen)}><i className="i i-bell" aria-hidden="true" />{!!count && <b>{count}</b>}</button>
           <span className="av me" role="img" aria-label={name}>{name?.[0]}</span>
         </header>

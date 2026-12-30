@@ -1,4 +1,4 @@
-/* Everything that changes with the language: labels, money and dates.
+/* Everything that changes with the language: labels, numbers, money and dates.
    The labels are in words/, one file per language with the same names in each. */
 import de from "./words/de.json";
 import en from "./words/en.json";
@@ -34,14 +34,20 @@ export function language(lang: Lang) {
     const text = find(label) ?? find(`${label}_${form}`) ?? find(`${label}_other`) ?? label;
     return text.replace(/{{(\w+)}}/g, (_, name: string) => String(values[name] ?? ""));
   }
-  const money = (value: number, currency = "EUR") => new Intl.NumberFormat(LOCALE[lang], { style: "currency", currency, maximumFractionDigits: 0 }).format(value);
+  const number = (value: number, look: Intl.NumberFormatOptions = { maximumFractionDigits: 2 }) => new Intl.NumberFormat(LOCALE[lang], look).format(value);
+  const money = (value: number, currency = "EUR") => number(value, { style: "currency", currency, maximumFractionDigits: 0 });
+  /** currency("EUR", "narrowSymbol") is "€", currency("EUR", "name") is "euros", the form for many */
+  const currency = (code: string, look: "narrowSymbol" | "name") => new Intl.NumberFormat(LOCALE[lang], { style: "currency", currency: code, currencyDisplay: look }).formatToParts(2).find((part) => part.type === "currency")?.value ?? code;
   const date = (day: string, look: Intl.DateTimeFormatOptions = { day: "numeric", month: "short" }) => new Date(time(day)).toLocaleDateString(LOCALE[lang], { timeZone: "UTC", ...look });
   const amount = (a: AmountRange | null) => {
     if (!a) return t("amount.notStated");
     const max = money(a.max, a.currency);
-    return a.min ? t("amount.range", { min: money(a.min, a.currency), max }) : t("amount.upTo", { max });
+    if (!a.min) return t("amount.upTo", { max });
+    const min = money(a.min, a.currency), signFirst = !/^\d/.test(min);
+    return t("amount.range", { min: signFirst ? min : min.replace(/\D+$/, ""), max }); // €10,000 to €30,000, but 10.000 bis 30.000 €
   };
-  return { lang, t, money, date, amount };
+  const ago = (days: number) => (days === 0 ? t("ago.today") : days === 1 ? t("ago.yesterday") : t("ago.days", { count: days }));
+  return { lang, t, ago, number, money, currency, date, amount };
 }
 export type Language = ReturnType<typeof language>;
 

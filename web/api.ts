@@ -41,6 +41,7 @@ export function canopy(options: { host: string; org: string; lang: Lang; token?:
     notifications: () => get<List<Notification>>("/v1/me/notifications"),
     // changes
     saveLayout: (cards: LayoutCard[]) => ask<LayoutCard[]>("PUT", "/v1/me/layout", cards),
+    resetLayout: () => ask<LayoutCard[]>("PUT", "/v1/me/layout", []), // the next home() brings the cards every person starts with
     tickTask: (id: string, done: boolean) => ask<Task>("PATCH", `/v1/me/tasks/${id}`, { done }),
     setStep: (id: string, step: Call["step"], owner?: string) => ask<Call>("PATCH", `/v1/calls/${id}`, { step, owner }),
     addNote: (id: string, text: string) => ask<Note>("POST", `/v1/calls/${id}/notes`, { text }),
