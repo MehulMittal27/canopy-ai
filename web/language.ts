@@ -9,6 +9,13 @@ export type Lang = "en" | "de" | "fr";
 
 const WORDS = { en, de, fr };
 const LOCALE: Record<Lang, string> = { en: "en-GB", de: "de-DE", fr: "fr-FR" };
+export const LANGS = Object.keys(WORDS) as Lang[];
+
+/** The name a language has for itself: English, Deutsch, Français. The browser writes some of them small. */
+export function ownName(lang: Lang) {
+  const name = new Intl.DisplayNames(lang, { type: "language" }).of(lang) ?? lang;
+  return name.charAt(0).toLocaleUpperCase(lang) + name.slice(1);
+}
 
 /* "tasks.count" is a label, "tasks.cuont" is an error while typing. Labels with _one and _other are asked without the ending. */
 type Names<T, Path extends string = ""> = { [K in keyof T & string]: T[K] extends string ? `${Path}${K extends `${infer Name}_${"one" | "other"}` ? Name : K}` : T[K] extends string[] ? never : Names<T[K], `${Path}${K}.`> }[keyof T & string];

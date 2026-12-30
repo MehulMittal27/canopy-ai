@@ -8,6 +8,8 @@ node_modules/
 dist/
 .output/
 .tanstack/
+test-results/
+playwright-report/
 
 # Secrets stay out of the project
 .env
