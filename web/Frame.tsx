@@ -55,6 +55,7 @@ function SourcesRead({ api, words: { t } }: { api: Canopy; words: Language }) {
   const on = data?.items.filter((source) => source.on) ?? [];
   const time = on.map((source) => source.read_at ?? "").sort().at(-1)?.slice(11, 16);
   if (!time) return null;
-  const text = t("top.sources", { answered: on.filter((source) => source.ok).length, total: on.length, time });
-  return <button type="button" className="pill" aria-label={text} onClick={() => go("ngo")}><i className="i i-check" aria-hidden="true" /><span className="px">{text}</span></button>;
+  const answered = on.filter((source) => source.ok).length;
+  const text = t("top.sources", { answered, total: on.length, time });
+  return <button type="button" className="pill" aria-label={text} onClick={() => go("ngo")}><i className={`i ${answered < on.length ? "i-alert" : "i-check"}`} aria-hidden="true" /><span className="px">{text}</span></button>;
 }

@@ -71,6 +71,8 @@ test("the bars and their menus have the markup of the finished pages", async ({ 
   await page.getByRole("button", { name: "Close" }).click();
   await page.getByRole("button", { name: "Funding" }).click();
   await sameMarkup(page, "funding", [".rail", ".top"]);
+  await chooseNgo(page, "Lake Schools"); // one of its sources did not answer
+  await sameMarkup(page, "one-call-not-clear", [".rail", ".top"]);
 });
 
 for (const lang of LANGS) {
@@ -113,6 +115,7 @@ for (const { org, home, notifications, sources } of NGOS) {
     await expect(page.locator(".ib > b")).toHaveText(String(notifications.items.length));
     const answered = sources.items.filter((s: { ok: boolean }) => s.ok).length;
     await expect(page.locator(".pill")).toHaveText(`${answered} of ${sources.items.length} sources read at ${org.ready_at}`);
+    await expect(page.locator(".pill > i")).toHaveClass(answered < sources.items.length ? "i i-alert" : "i i-check");
     await page.reload();
     await expect(page.locator(".ngb")).toContainText(org.name);
   });
