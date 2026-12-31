@@ -120,6 +120,7 @@
   "amount": {
     "range": "{{min}} to {{max}}",
     "upTo": "up to {{max}}",
+    "moreThan": "more than {{min}}",
     "notStated": "amount not stated"
   },
   "ago": {
@@ -301,54 +302,50 @@
     "back": "Back",
     "next": "Next",
     "finish": "Open my home page",
+    "ngoName": "What is your NGO called?",
+    "firstName": "What is your first name?",
     "country": {
       "title": "Where do you work?",
-      "help": "Choose one country or many."
+      "help": "Choose one country or many.",
+      "more": "More countries",
+      "find": "Name of the country",
+      "none": "There is no country with this name."
     },
     "theme": {
       "title": "What do you work on?",
       "help": "Choose what matters most to you.",
-      "options": [
-        "Schools",
-        "Health",
-        "Water",
-        "Animals",
-        "Food",
-        "Climate",
-        "Women’s rights",
-        "Refugees"
-      ]
+      "options": {
+        "schools": "Schools",
+        "health": "Health",
+        "water": "Water",
+        "animals": "Animals",
+        "food": "Food",
+        "climate": "Climate",
+        "women": "Women’s rights",
+        "refugees": "Refugees"
+      }
     },
     "amount": {
       "title": "How much do you need for a project?",
       "help": "Canopy hides nothing. Calls outside this range get a brown leaf.",
-      "options": [
-        "up to €10,000",
-        "€10,000 to €50,000",
-        "€50,000 to €100,000",
-        "more than €100,000"
-      ]
+      "otherCurrency": "Your NGO counts in {{currency}}. Please check the amount once more."
     },
     "who": {
       "title": "Who are you?",
       "help": "Many calls are open only to certain organisations.",
-      "options": [
-        "German e.V.",
-        "Austrian association",
-        "Swiss association",
-        "French association",
-        "Local NGO"
-      ]
+      "options": {
+        "german_ev": "German e.V.",
+        "austrian": "Austrian association",
+        "swiss": "Swiss association",
+        "french": "French association",
+        "local": "Local NGO"
+      }
     },
     "time": {
       "title": "How long do you need to apply?",
       "help": "Canopy warns you when a deadline is closer than this.",
-      "options": [
-        "1 week",
-        "2 weeks",
-        "4 weeks",
-        "8 weeks"
-      ]
+      "weeks_one": "{{count}} week",
+      "weeks_other": "{{count}} weeks"
     },
     "ready": {
       "title": "Your place is ready",

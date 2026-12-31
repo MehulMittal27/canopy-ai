@@ -172,13 +172,7 @@ test("other pages lead to the tab they speak of, and another NGO opens on the sa
 test("an NGO that was just created can open every page", async ({ page, ownApi }) => {
   const answers = { name: "River Gardens", person: "Ana", countries: [{ code: "PE", name: "Peru" }], theme: "Water, food", amount: { max: 50000, currency: "CHF" }, who: "Swiss association", time: { min_days: 28 } };
   const created = await (await fetch(`${ownApi}/v1/orgs`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(answers) })).json();
-  // The stub of the log in knows only the NGOs of the example, so the new one stands in the place of the first
-  await page.route("**/v1/**", (route) => {
-    const headers = route.request().headers();
-    if (headers["x-org"] !== NGOS[0].org.id) return route.fallback();
-    if (route.request().url().endsWith("/v1/org")) return route.fulfill({ json: { ...created, id: NGOS[0].org.id }, headers: { "Access-Control-Allow-Origin": "*" } });
-    return route.fallback({ headers: { ...headers, "x-org": created.id } });
-  });
+  await page.addInitScript((id) => { localStorage.setItem("canopy.createdOrgsStub", id); localStorage.setItem("canopy.org", id); }, created.id);
   await logIn(page);
   await expect(page.locator(".ngb")).toContainText("River Gardens");
   await expect(page.locator("main .tile")).toHaveCount(6);

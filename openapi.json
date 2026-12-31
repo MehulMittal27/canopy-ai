@@ -6,6 +6,27 @@
     "version": "0.2.0"
   },
   "paths": {
+    "/v1/first-questions": {
+      "get": {
+        "tags": [
+          "NGO"
+        ],
+        "summary": "What the five first questions offer",
+        "operationId": "get_first_questions_v1_first_questions_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FirstQuestions"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/orgs": {
       "post": {
         "tags": [
@@ -40,6 +61,71 @@
         },
         "responses": {
           "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Org"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/orgs/{org_id}": {
+      "put": {
+        "tags": [
+          "NGO"
+        ],
+        "summary": "Correct the first answers",
+        "description": "For a person who goes back from the last page of the first questions. The NGO keeps its id and starts again with the new answers.",
+        "operationId": "put_org_v1_orgs__org_id__put",
+        "parameters": [
+          {
+            "name": "org_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Org Id"
+            }
+          },
+          {
+            "name": "accept-language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "en, de or fr",
+              "default": "en",
+              "title": "Accept-Language"
+            },
+            "description": "en, de or fr"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OrgIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
             "description": "Successful Response",
             "content": {
               "application/json": {
@@ -2447,7 +2533,7 @@
             "title": "Theme"
           },
           "amount": {
-            "$ref": "#/components/schemas/AmountRange"
+            "$ref": "#/components/schemas/OrgRange"
           },
           "who": {
             "type": "string",
@@ -2598,6 +2684,108 @@
         "title": "CriteriaResult",
         "description": "One result per criterion. Missing information is 'unknown', never a guess."
       },
+      "CurrencyChoice": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code",
+            "description": "Three letters, ISO 4217",
+            "examples": [
+              "KES"
+            ]
+          },
+          "countries": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Countries",
+            "description": "Every country that uses it, two letters, ISO 3166"
+          },
+          "steps": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Steps",
+            "description": "Question 3: up to the first amount, from one to the next, more than the last"
+          }
+        },
+        "type": "object",
+        "required": [
+          "code",
+          "countries",
+          "steps"
+        ],
+        "title": "CurrencyChoice"
+      },
+      "FirstQuestions": {
+        "properties": {
+          "countries": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Countries",
+            "description": "The countries the page shows first. All of them are in `currencies`"
+          },
+          "themes": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "schools",
+                "health",
+                "water",
+                "animals",
+                "food",
+                "climate",
+                "women",
+                "refugees"
+              ]
+            },
+            "type": "array",
+            "title": "Themes"
+          },
+          "currency": {
+            "type": "string",
+            "title": "Currency",
+            "description": "Question 3 is asked in it until question 4 says who the NGO is"
+          },
+          "currencies": {
+            "items": {
+              "$ref": "#/components/schemas/CurrencyChoice"
+            },
+            "type": "array",
+            "title": "Currencies"
+          },
+          "forms": {
+            "items": {
+              "$ref": "#/components/schemas/FormChoice"
+            },
+            "type": "array",
+            "title": "Forms"
+          },
+          "min_days": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Min Days",
+            "description": "Question 5, in days"
+          }
+        },
+        "type": "object",
+        "required": [
+          "countries",
+          "themes",
+          "currency",
+          "currencies",
+          "forms",
+          "min_days"
+        ],
+        "title": "FirstQuestions",
+        "description": "What a person can choose from in the five first questions. The pages have the labels."
+      },
       "FirstRange": {
         "properties": {
           "min": {
@@ -2614,9 +2802,17 @@
             "description": "Missing when every small amount is welcome"
           },
           "max": {
-            "type": "integer",
-            "exclusiveMinimum": 0.0,
-            "title": "Max"
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max",
+            "description": "Missing when no amount is too much"
           },
           "currency": {
             "type": "string",
@@ -2630,11 +2826,43 @@
         },
         "type": "object",
         "required": [
-          "max",
           "currency"
         ],
         "title": "FirstRange",
         "description": "The first amounts of a new NGO. They decide its currency."
+      },
+      "FormChoice": {
+        "properties": {
+          "key": {
+            "type": "string",
+            "enum": [
+              "german_ev",
+              "austrian",
+              "swiss",
+              "french",
+              "local"
+            ],
+            "title": "Key"
+          },
+          "currency": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Currency",
+            "description": "The currency of an NGO of this form. Null for a local NGO: it has the one of the first country it chose"
+          }
+        },
+        "type": "object",
+        "required": [
+          "key",
+          "currency"
+        ],
+        "title": "FormChoice"
       },
       "HTTPValidationError": {
         "properties": {
@@ -3378,6 +3606,46 @@
         "type": "object",
         "title": "OrgPatch"
       },
+      "OrgRange": {
+        "properties": {
+          "min": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Min",
+            "description": "Null when every small amount is welcome"
+          },
+          "max": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max",
+            "description": "Null when no amount is too much"
+          },
+          "currency": {
+            "type": "string",
+            "title": "Currency"
+          }
+        },
+        "type": "object",
+        "required": [
+          "min",
+          "max",
+          "currency"
+        ],
+        "title": "OrgRange",
+        "description": "What an NGO needs for a project. At least one of the two amounts is there."
+      },
       "Passage": {
         "properties": {
           "criterion": {
@@ -3558,15 +3826,20 @@
             "description": "Missing when every small amount is welcome"
           },
           "max": {
-            "type": "integer",
-            "exclusiveMinimum": 0.0,
-            "title": "Max"
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max",
+            "description": "Missing when no amount is too much"
           }
         },
         "type": "object",
-        "required": [
-          "max"
-        ],
         "title": "RangePatch",
         "description": "In the currency the NGO already uses."
       },

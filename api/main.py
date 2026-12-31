@@ -6,8 +6,8 @@ from typing import Annotated, Literal
 from fastapi import Depends, FastAPI, Header, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 
+from . import first_questions, store
 from . import models as m
-from . import store
 
 app = FastAPI(
     title="Canopy API",
@@ -46,13 +46,29 @@ def need(item, what: str):
     return item
 
 
-# ---------- the NGO ----------
+# ---------- a new NGO ----------
+@app.get("/v1/first-questions", response_model=m.FirstQuestions, tags=["NGO"], summary="What the five first questions offer")
+def get_first_questions():
+    return first_questions.offer()
+
+
 @app.post("/v1/orgs", response_model=m.Org, status_code=201, tags=["NGO"], summary="Create an NGO")
 def post_org(answers: m.OrgIn, lang: Lang):
     """Needs no `X-Org`: the answer has the id for it. The NGO starts empty, because no source was read for it yet."""
     return store.get(store.add_org(answers.model_dump(), lang), "org", lang)
 
 
+@app.put("/v1/orgs/{org_id}", response_model=m.Org, tags=["NGO"], summary="Correct the first answers")
+def put_org(org_id: str, answers: m.OrgIn, lang: Lang):
+    """For a person who goes back from the last page of the first questions. The NGO keeps its id and starts again with the new answers."""
+    if org_id not in store.orgs():
+        raise HTTPException(404, "This NGO does not exist.")
+    if not store.is_new(org_id):
+        raise HTTPException(409, "This NGO has started already.")
+    return store.get(store.add_org(answers.model_dump(), lang, org_id), "org", lang)
+
+
+# ---------- the NGO ----------
 @app.get("/v1/org", response_model=m.Org, tags=["NGO"], summary="Name, countries, picture and the five criteria")
 def get_org(me: Me):
     return store.get(me.org, "org", me.lang)

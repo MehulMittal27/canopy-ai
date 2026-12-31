@@ -2,6 +2,7 @@
    Only the look is real. What happens on "Log in" is the stub in logInStub.ts. */
 import { useEffect } from "react";
 import type { Language } from "./language";
+import { goToStep } from "./route";
 
 interface Props { words: Language; onLogIn: () => void }
 
@@ -18,7 +19,7 @@ export function LogIn({ words, onLogIn }: Props) {
           <label className="in"><i className="i i-mail" aria-hidden="true" /><input type="email" autoComplete="username" placeholder={t("login.email")} aria-label={t("login.email")} /></label>
           <label className="in"><i className="i i-lock" aria-hidden="true" /><input type="password" autoComplete="current-password" placeholder={t("login.password")} aria-label={t("login.password")} /></label>
           <button type="submit" className="btn lg">{t("login.button")}</button>
-          <button type="button" className="btn w lg" disabled>{t("login.newHere")}</button>
+          <button type="button" className="btn w lg" onClick={() => goToStep(1)}>{t("login.newHere")}</button>
           <button type="button" className="lk" disabled>{t("login.forgot")}</button>
         </form>
         <div className="sp-r"><img src="/scenes/savanna.webp" alt={t("picture.savanna")} /></div>

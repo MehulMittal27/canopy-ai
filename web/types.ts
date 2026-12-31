@@ -112,7 +112,7 @@ export interface Country {
 export interface Criteria {
   country: string;
   theme: string;
-  amount: AmountRange;
+  amount: OrgRange;
   who: string;
   time: TimeRule;
 }
@@ -135,13 +135,42 @@ export interface CriteriaResult {
   time: "fit" | "check" | "unknown" | "nofit";
 }
 
+export interface CurrencyChoice {
+  /** Three letters, ISO 4217 */
+  code: string;
+  /** Every country that uses it, two letters, ISO 3166 */
+  countries: string[];
+  /** Question 3: up to the first amount, from one to the next, more than the last */
+  steps: number[];
+}
+
+/** What a person can choose from in the five first questions. The pages have the labels. */
+export interface FirstQuestions {
+  /** The countries the page shows first. All of them are in `currencies` */
+  countries: string[];
+  themes: ("schools" | "health" | "water" | "animals" | "food" | "climate" | "women" | "refugees")[];
+  /** Question 3 is asked in it until question 4 says who the NGO is */
+  currency: string;
+  currencies: CurrencyChoice[];
+  forms: FormChoice[];
+  /** Question 5, in days */
+  min_days: number[];
+}
+
 /** The first amounts of a new NGO. They decide its currency. */
 export interface FirstRange {
   /** Missing when every small amount is welcome */
   min?: number | null;
-  max: number;
+  /** Missing when no amount is too much */
+  max?: number | null;
   /** Three letters, ISO 4217 */
   currency: string;
+}
+
+export interface FormChoice {
+  key: "german_ev" | "austrian" | "swiss" | "french" | "local";
+  /** The currency of an NGO of this form. Null for a local NGO: it has the one of the first country it chose */
+  currency: string | null;
 }
 
 export interface Home {
@@ -310,6 +339,15 @@ export interface OrgPatch {
   criteria?: CriteriaPatch | null;
 }
 
+/** What an NGO needs for a project. At least one of the two amounts is there. */
+export interface OrgRange {
+  /** Null when every small amount is welcome */
+  min: number | null;
+  /** Null when no amount is too much */
+  max: number | null;
+  currency: string;
+}
+
 /** Where in the text a rating comes from. */
 export interface Passage {
   criterion: "country" | "theme" | "amount" | "who" | "time";
@@ -351,7 +389,8 @@ export interface Quarter {
 export interface RangePatch {
   /** Missing when every small amount is welcome */
   min?: number | null;
-  max: number;
+  /** Missing when no amount is too much */
+  max?: number | null;
 }
 
 export interface Rate {

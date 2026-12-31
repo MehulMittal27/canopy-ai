@@ -20,13 +20,14 @@ def rate_theme(call: set[str] | None, org: set[str]) -> str:
     return "nofit" if not shared else "fit" if shared == call else "check"
 
 
-def rate_amount(low: int | None, high: int | None, org_min: int, org_max: int) -> str:
+def rate_amount(low: int | None, high: int | None, org_min: int, org_max: int | None) -> str:
+    """Without `org_max` no amount is too much for the NGO."""
     if low is None and high is None:
         return "unknown"
     low, high = low or 0, high if high is not None else low
-    if low > org_max or high < org_min:
+    if high < org_min or (org_max is not None and low > org_max):
         return "nofit"
-    return "check" if high > org_max else "fit"
+    return "check" if org_max is not None and high > org_max else "fit"
 
 
 def rate_who(allowed: set[str] | None, legal_form: str, needs_partner: bool = False) -> str:

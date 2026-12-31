@@ -7,6 +7,7 @@ from typing import get_args
 
 import pytest
 
+from api import first_questions
 from api import models as m
 
 ROOT = Path(__file__).parents[1]
@@ -27,7 +28,7 @@ def labels(lang):
 
 
 def values(text):
-    return set(re.findall(r"{{(\w+)}}", text)) if isinstance(text, str) else len(text)
+    return set(re.findall(r"{{(\w+)}}", text))
 
 
 @pytest.mark.parametrize("lang", ["de", "fr"])
@@ -51,7 +52,8 @@ def test_no_label_is_empty_or_names_an_ngo(lang):
 TOPICS = {story["topic"] for ngo in NGOS for story in ngo["news"]["items"]}
 
 
-@pytest.mark.parametrize("group, wanted", [("rating", get_args(m.Rating)), ("result", get_args(m.Rating)), ("criterion", get_args(m.Criterion)), ("step", get_args(m.Step)), ("news.level", ["now", "watch", "info"]), ("news.topic", TOPICS)])
+@pytest.mark.parametrize("group, wanted", [("rating", get_args(m.Rating)), ("result", get_args(m.Rating)), ("criterion", get_args(m.Criterion)), ("step", get_args(m.Step)), ("news.level", ["now", "watch", "info"]), ("news.topic", TOPICS),
+                                           ("start.theme.options", first_questions.THEMES), ("start.who.options", first_questions.FORMS)])
 def test_every_value_of_the_api_has_a_label(group, wanted):
     known = labels("en")
     assert wanted and [v for v in wanted if f"{group}.{v}" not in known] == []

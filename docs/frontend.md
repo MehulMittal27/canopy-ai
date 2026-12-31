@@ -68,7 +68,7 @@ One part of a page asks one address. If an address fails, only its card shows an
 | Friday letter | `GET /v1/letters/next`, `POST /v1/letters/{id}/send` | draft, readers, sending day | partly |
 | Notifications | `GET /v1/me/notifications` | who, what, when | new |
 | Our NGO | `GET`, `PATCH /v1/org` | the settings in the next section | partly |
-| First questions | `POST /v1/orgs` | the new NGO with its id. It starts empty | new |
+| First questions | `GET /v1/first-questions`, `POST /v1/orgs`, `PUT /v1/orgs/{id}` | the answers to choose from with the currency of every country, then the new NGO with its id. It starts empty | new |
 | Team | `GET /v1/org/team`, `GET`, `POST /v1/org/invitations` | the people of the NGO, and who was invited. An invitation is only stored | partly |
 | Sources | `GET /v1/org/sources`, `PATCH /v1/org/sources/{id}` | on or off, last answer | new |
 | Card layout | `PUT /v1/me/layout` | the saved order and sizes | there |
@@ -148,6 +148,8 @@ The tone is friendly, short and honest. A screen says what happened, what is saf
 
 | Where | English | German | French |
 | --- | --- | --- | --- |
+| Question 1, name of the NGO | What is your NGO called? | Wie heißt Ihre NGO? | Comment s’appelle votre ONG ? |
+| Question 1, first name, not for a person who is logged in | What is your first name? | Wie ist Ihr Vorname? | Quel est votre prénom ? |
 | Question 1 | Where do you work? | Wo arbeiten Sie? | Où travaillez-vous ? |
 | Question 2 | What do you work on? | Woran arbeiten Sie? | Sur quoi travaillez-vous ? |
 | Question 3 | How much do you need for a project? | Wie viel brauchen Sie für ein Projekt? | De combien avez-vous besoin par projet ? |

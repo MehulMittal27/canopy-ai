@@ -13,6 +13,12 @@ def test_amount(low, high, result):
     assert rules.rate_amount(low, high, 10000, 100000) == result
 
 
+@pytest.mark.parametrize("low,high,result", [(None, None, "unknown"), (150000, 240000, "fit"), (40000, 120000, "fit"), (None, 60000, "nofit")])
+def test_amount_for_an_ngo_without_a_largest_one(low, high, result):
+    """The ask: "more than €100,000" is an answer to question 3, docs/design/pages/first-questions-3.html"""
+    assert rules.rate_amount(low, high, 100000, None) == result
+
+
 @pytest.mark.parametrize("deadline,result", [(None, "fit"), (date(2027, 1, 25), "fit"), (date(2027, 1, 24), "check"), (date(2027, 1, 10), "nofit")])
 def test_time(deadline, result):
     assert rules.rate_time(deadline, T, 14) == result
