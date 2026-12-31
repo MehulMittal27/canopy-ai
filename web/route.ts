@@ -17,9 +17,17 @@ const listen = (tell: () => void) => {
 };
 export const usePath = () => useSyncExternalStore(listen, () => window.location.pathname);
 
+const pathOf = (page: Page, id?: string) => (id ? `${PATHS[page]}/${id}` : PATHS[page]);
+
 export function go(page: Page, id?: string) {
-  const path = id ? `${PATHS[page]}/${id}` : PATHS[page];
+  const path = pathOf(page, id);
   if (path !== window.location.pathname) window.history.pushState(null, "", path);
   window.scrollTo(0, 0);
+  window.dispatchEvent(new PopStateEvent("popstate"));
+}
+
+/** Another part of the same page is open now. The address says so for a reload and for the way back, but the page stays where it is. */
+export function stay(page: Page, id?: string) {
+  window.history.replaceState(null, "", pathOf(page, id));
   window.dispatchEvent(new PopStateEvent("popstate"));
 }

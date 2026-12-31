@@ -1,6 +1,6 @@
 # The web app
 
-The new web app, made with React, TypeScript and Vite. So far it has the log in page, the frame around every page, the home page with its nine cards, the funding list and the page of one call. The other pages show only their title until they are built.
+The new web app, made with React, TypeScript and Vite. So far it has the log in page, the frame around every page, the home page with its nine cards, the funding list, the page of one call and the news. The other pages show only their title until they are built.
 
 ## Start it
 
@@ -34,6 +34,10 @@ Open a call from Home, Funding or search. Choose a criterion to mark its passage
 
 The example API keeps saved calls and team notes until it restarts. It accepts a share with a note and confirms the recipients, but does not deliver messages or schedule reminders.
 
+## News
+
+The list and the map always show the same stories with the same numbers. The buttons for countries and topics leave out the rest. An NGO that works in one country gets no buttons for countries. The open story is part of the address (`/news/n2`), so search, the morning brief and the tasks can lead to it.
+
 ## The files
 
 | File | What it does |
@@ -57,7 +61,8 @@ The example API keeps saved calls and team notes until it restarts. It accepts a
 | `OneCall.tsx` | The text, its marked passages, the five criteria and the plan until the deadline |
 | `CallActions.tsx`, `TeamNotes.tsx` | Saving a call, sharing it with colleagues and writing team notes |
 | `Leaves.tsx` | The five leaves that rate a call |
-| `NewsMap.tsx`, `map.ts` | The map, its pins and their names |
+| `News.tsx` | The page of the news: the choice of countries and topics, the list and the map |
+| `NewsList.tsx`, `NewsMap.tsx`, `map.ts` | The stories, and the map with its pins and their names. Home and News share them |
 | `useDismiss.ts`, `useKept.ts` | Closing a menu, and remembering a choice in the browser |
 | `tests/` | What the app must do, tested in a real browser |
 | `public/fonts/` | The font |
