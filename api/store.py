@@ -66,6 +66,33 @@ _WHO = {
     "fr": ("Les organisations à but non lucratif", "Les universités et instituts de recherche"),
 }
 _NONE = {"en": "not stated", "de": "nicht angegeben", "fr": "non précisé"}
+_RANGE = {"en": ("up to ", " to "), "de": ("bis zu ", " bis "), "fr": ("jusqu’à ", " à ")}
+_THOUSANDS = {"en": ",", "de": ".", "fr": "\u202f"}  # \u202f and \u00a0 are spaces that never end a line
+_SIGNS = {"EUR": "€"}  # every other currency is written with its code
+_DATE = {"en": "{day} {month} {year}", "de": "{day}. {month} {year}", "fr": "{day} {month} {year}"}
+_MONTHS = {
+    "en": ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"),
+    "de": ("Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"),
+    "fr": ("janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"),
+}
+
+
+def _amount(amount: dict | None, lang: str) -> str:
+    if amount is None:
+        return _NONE[lang]
+    code, (up_to, to) = amount["currency"], _RANGE[lang]
+    sign = _SIGNS.get(code)
+    # English: €15,000 to €50,000. German and French: 15.000 bis 50.000 €, with the sign only once.
+    before, after = (sign or f"{code}\u00a0", "") if lang == "en" else ("", f"\u00a0{sign or code}")
+    money = lambda value: before + f"{value:,}".replace(",", _THOUSANDS[lang])
+    most = money(amount["max"]) + after
+    return f"{money(amount['min'])}{to}{most}" if amount["min"] else up_to + most
+
+
+def _date(day: str, lang: str) -> str:
+    d = date.fromisoformat(day)
+    day_of_month = "1er" if lang == "fr" and d.day == 1 else d.day  # French counts only the first day: 1er mars, 2 mars
+    return _DATE[lang].format(day=day_of_month, month=_MONTHS[lang][d.month - 1], year=d.year)
 
 
 def call_text(org: str, call: dict, lang: str) -> tuple[str, list[dict]]:
@@ -78,13 +105,11 @@ def call_text(org: str, call: dict, lang: str) -> tuple[str, list[dict]]:
             passages.append({"criterion": criterion, "rating": crit[criterion], "start": len(out), "end": len(out) + len(text), "page": 1})
         out += text
 
-    a = call["amount"]
     where = ", ".join(c["name"] for c in get(org, "org", lang)["countries"])
-    money = _NONE[lang] if a is None else f"{a['min'] or 0}–{a['max']} {a['currency']}"
     add(t[0]); add(call["title"], "theme"); add(t[1]); add(_NONE[lang] if crit["country"] == "unknown" else where, "country")
-    add(t[2]); add(money, "amount"); add(t[3]); add(_WHO[lang][crit["who"] == "nofit"], "who")
+    add(t[2]); add(_amount(call["amount"], lang), "amount"); add(t[3]); add(_WHO[lang][crit["who"] == "nofit"], "who")
     if call["deadline"]:
-        add(t[4]); add(call["deadline"], "time")
+        add(t[4]); add(_date(call["deadline"], lang), "time")
     else:
         add(t[5], "time")
     add(t[6])
