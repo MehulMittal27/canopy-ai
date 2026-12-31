@@ -558,6 +558,7 @@
     "funder": "Stiftung Vierfeld",
     "step": "sent",
     "amount": 42000,
+    "currency": "EUR",
     "date": "2026-12-10",
     "owner": "tobias"
    },
@@ -571,6 +572,7 @@
     "funder": "Stiftung Weidegrund",
     "step": "granted",
     "amount": 28000,
+    "currency": "EUR",
     "date": "2026-11-24",
     "owner": "jonas"
    }

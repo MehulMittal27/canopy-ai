@@ -133,8 +133,7 @@ def get_call(call_id: str, me: Me):
 @app.patch("/v1/calls/{call_id}", response_model=m.Call, tags=["Funding"], summary="Save a call, take the next step, or let it go (step: null)")
 def patch_call(call_id: str, change: m.CallPatch, me: Me):
     call = need(store.find(me.org, "calls", call_id), "call")
-    call["step"] = change.step
-    call["owner"] = (change.owner or call["owner"] or me.person) if change.step else None
+    store.set_step(me.org, call, change.step, (change.owner or call["owner"] or me.person) if change.step else None)
     return store.in_lang(call, me.lang)
 
 
@@ -163,7 +162,7 @@ def post_share(call_id: str, share: m.ShareIn, me: Me):
 
 @app.get("/v1/applications", response_model=m.Applications, tags=["Funding"], summary="Applications that were sent or granted")
 def get_applications(me: Me):
-    return store.get(me.org, "applications", me.lang)
+    return {"items": store.applications(me.org, me.lang)}
 
 
 @app.get("/v1/money", response_model=m.Money, tags=["Funding"], summary="Card “Asked for and granted”")

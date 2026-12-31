@@ -12,7 +12,9 @@ export interface Application {
   title: string;
   funder: string;
   step: "sent" | "granted";
-  amount: number;
+  /** What the NGO asked for. Null while nobody has said how much */
+  amount: number | null;
+  currency: string;
   date: string;
   owner: string;
 }

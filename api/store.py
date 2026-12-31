@@ -10,6 +10,8 @@ import json
 from datetime import date
 from pathlib import Path
 
+from . import rules
+
 LANGS = ("en", "de", "fr")
 DATA = Path(__file__).parent / "data"
 _example = {f.stem: json.loads(f.read_text("utf-8")) for f in sorted(DATA.glob("*.json"))}
@@ -116,7 +118,24 @@ def call_text(org: str, call: dict, lang: str) -> tuple[str, list[dict]]:
     return out, passages
 
 
+# ---------- applications ----------
+def applications(org: str, lang: str) -> list[dict]:
+    """The applications of the example, and before them every call that was sent since. A call names a range and not what the NGO asked for, so its amount stays open."""
+    ngo = _db[org]["org"]["criteria"]["amount"]
+    sent = [
+        {**{k: c[k] for k in ("id", "title", "funder", "step", "owner")}, "amount": None, "currency": (c["amount"] or ngo)["currency"], "date": today(org).isoformat()}
+        for c in _db[org]["calls"]["items"] if c["step"] in ("sent", "granted")
+    ]
+    return in_lang(sent + _db[org]["applications"]["items"], lang)
+
+
 # ---------- changes ----------
+def set_step(org: str, call: dict, step: str | None, owner: str | None) -> None:
+    """The plan until the deadline follows the step: who writes has decided."""
+    end = date.fromisoformat(call["deadline"]) if call["deadline"] else None
+    call.update(step=step, owner=owner, plan=rules.plan(end, today(org), call["rating"], step))
+
+
 def notes(org: str, call_id: str) -> list[dict]:
     return _notes.setdefault((org, call_id), [])
 

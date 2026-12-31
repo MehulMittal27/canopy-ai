@@ -58,6 +58,6 @@ def plan(deadline: date | None, today: date, rating: str, step: str | None) -> l
         return []
     left = (deadline - today).days
     check = 2 if left < 30 else 7
-    steps = [] if step == "writing" else [("decide", today + timedelta(days=4 if left < 30 else 11))]
+    steps = [] if step in ("writing", "sent", "granted") else [("decide", today + timedelta(days=4 if left < 30 else 11))]
     steps += [("write", deadline - timedelta(days=check)), ("check", deadline)]
     return [{"key": k, "until": d.isoformat()} for k, d in steps]
