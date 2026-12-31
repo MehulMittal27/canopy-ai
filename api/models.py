@@ -110,6 +110,7 @@ class LayoutCard(BaseModel):
 
 class Home(BaseModel):
     date: date
+    first_day: bool = Field(description="Before the first morning brief. Tomorrow’s hour is org.ready_at.")
     ready_at: str = Field(description="When this morning was ready. A new hour of the NGO counts from tomorrow")
     person: Person
     picture: str
@@ -123,6 +124,15 @@ class Task(BaseModel):
     note: str
     due: date
     ref: Ref
+    done: bool
+
+
+class FirstTask(BaseModel):
+    """The tab in Our NGO also names the label for this first task."""
+
+    id: str
+    tab: Literal["look", "sources", "team"]
+    due: date
     done: bool
 
 
@@ -330,7 +340,7 @@ class Sources(BaseModel):
 
 
 class Tasks(BaseModel):
-    items: list[Task]
+    items: list[Task | FirstTask]
 
 
 class Calls(BaseModel):

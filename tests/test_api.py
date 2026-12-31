@@ -289,6 +289,19 @@ def test_every_address_answers_for_a_new_ngo(lang):
         assert '"en":' not in answer.text, path
 
 
+def test_first_tasks_belong_to_one_ngo():
+    """The first day: a tick follows the NGO across languages, never to another NGO."""
+    first, other = create().json()["id"], create().json()["id"]
+    home = ask("/v1/me/home", first).json()
+    assert home["first_day"] and not any(ask("/v1/me/home", org).json()["first_day"] for org in ORGS)
+    tasks = ask("/v1/me/tasks", first).json()["items"]
+    assert [(task["tab"], task["due"], task["done"]) for task in tasks] == [(tab, home["date"], False) for tab in ("look", "sources", "team")]
+    path = f"/v1/me/tasks/{tasks[1]['id']}"
+    assert ask(path, first, "de", method="PATCH", json={"done": True}).json() == {**tasks[1], "done": True}
+    assert [task["done"] for task in ask("/v1/me/tasks", first, "fr").json()["items"]] == [False, True, False]
+    assert ask("/v1/me/tasks", other).json()["items"] == tasks
+
+
 def test_a_new_ngo_changes_its_own_things_only():
     create()
     assert ask("/v1/org", "river-gardens", method="PATCH", json={"criteria": {"amount": {"min": None, "max": 80000}, "theme": "Water"}}).json()["criteria"]["amount"] == {"min": None, "max": 80000, "currency": "CHF"}

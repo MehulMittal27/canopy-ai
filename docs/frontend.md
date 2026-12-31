@@ -52,8 +52,8 @@ One part of a page asks one address. If an address fails, only its card shows an
 
 | Part | Address | What comes back | Data today |
 | --- | --- | --- | --- |
-| Good morning | `GET /v1/me/home` | picture, three lines, the person's card layout | partly |
-| Needs you today | `GET /v1/me/tasks`, `PATCH /v1/me/tasks/{id}` | task, due date, link | new |
+| Good morning | `GET /v1/me/home` | picture, first day or morning brief, the person's card layout | partly |
+| Needs you today | `GET /v1/me/tasks`, `PATCH /v1/me/tasks/{id}` | task, due date, link to a call, a story or a tab in Our NGO | new |
 | Four numbers | `GET /v1/numbers` | open calls, next deadline, money, sources | partly |
 | Funding calls, funding list | `GET /v1/calls?sort=deadline` | title, funder, amount, deadline, plan, five criteria as `fit`, `check`, `unknown`, `nofit` | partly |
 | One call | `GET /v1/calls/{id}` | full text, and for each criterion the passage and page | partly |
@@ -68,7 +68,7 @@ One part of a page asks one address. If an address fails, only its card shows an
 | Friday letter | `GET /v1/letters/next`, `POST /v1/letters/{id}/send` | draft, readers, sending day | partly |
 | Notifications | `GET /v1/me/notifications` | who, what, when | new |
 | Our NGO | `GET`, `PATCH /v1/org` | the settings in the next section | partly |
-| First questions | `GET /v1/first-questions`, `POST /v1/orgs`, `PUT /v1/orgs/{id}` | the answers to choose from with the currency of every country, then the new NGO with its id. It starts empty | new |
+| First questions | `GET /v1/first-questions`, `POST /v1/orgs`, `PUT /v1/orgs/{id}` | the answers to choose from with the currency of every country, then the new NGO with its id. It starts with three tasks | new |
 | Team | `GET /v1/org/team`, `GET`, `POST /v1/org/invitations` | the people of the NGO, and who was invited. An invitation is only stored | partly |
 | Sources | `GET /v1/org/sources`, `PATCH /v1/org/sources/{id}` | on or off, last answer | new |
 | Card layout | `PUT /v1/me/layout` | the saved order and sizes | there |

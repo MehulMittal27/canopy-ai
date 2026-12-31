@@ -20,6 +20,7 @@
   "home": {
     "morning": "Bonjour {{name}}.",
     "evening": "Bonsoir {{name}}.",
+    "firstDay": "Canopy lit vos sources cette nuit. Vos premiers appels arrivent demain à {{time}}.",
     "openBest": "Voir le meilleur appel",
     "arrange": "Organiser",
     "arrangeLabel": "Organiser les cartes",
@@ -34,6 +35,11 @@
     "cardFailed": "Cette carte ne s’est pas chargée. Les autres fonctionnent."
   },
   "tasks": {
+    "first": {
+      "look": "Choisir votre image d’accueil",
+      "sources": "Vérifier vos sources",
+      "team": "Inviter un collègue"
+    },
     "title": "À faire aujourd’hui",
     "count": "{{done}} sur {{total}} fait",
     "today": "aujourd’hui",
@@ -52,6 +58,7 @@
     "partOf": "{{part}} sur {{total}}"
   },
   "calls": {
+    "first": "Vos premiers appels apparaîtront ici.",
     "title": "Les appels et leurs échéances",
     "all": "Tous les appels",
     "call": "Appel",

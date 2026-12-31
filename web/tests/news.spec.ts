@@ -108,11 +108,13 @@ for (const { org, news } of NGOS) {
   for (const lang of LANGS) {
     test(`the map of the news shows every place name in full on a tablet, whichever story is open: ${org.id}, ${lang}`, async ({ page }) => {
       const count = news.items.length;
-      await startAt(page, "/news", lang, org.id);
-      await expect(pins(page)).toHaveCount(count);
-      await page.evaluate(() => document.fonts.ready);
-      for (const width of [761, 820, 900, 1024, 1080]) {
+      // Open at the tablet width. After a resize the first pin is already pressed while the map still has its old measurements.
+      for (const [at, width] of [761, 820, 900, 1024, 1080].entries()) {
         await page.setViewportSize({ width, height: 900 });
+        if (at === 0) await startAt(page, "/news", lang, org.id);
+        else await page.goto("/news");
+        await expect(pins(page)).toHaveCount(count);
+        await page.evaluate(() => document.fonts.ready);
         for (let i = 0; i < count; i++) {
           await pins(page).nth(i).press("Enter");
           await expect(pins(page).nth(i)).toHaveAttribute("aria-pressed", "true");

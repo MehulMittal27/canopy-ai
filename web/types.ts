@@ -167,6 +167,14 @@ export interface FirstRange {
   currency: string;
 }
 
+/** The tab in Our NGO also names the label for this first task. */
+export interface FirstTask {
+  id: string;
+  tab: "look" | "sources" | "team";
+  due: string;
+  done: boolean;
+}
+
 export interface FormChoice {
   key: "german_ev" | "austrian" | "swiss" | "french" | "local";
   /** The currency of an NGO of this form. Null for a local NGO: it has the one of the first country it chose */
@@ -175,6 +183,8 @@ export interface FormChoice {
 
 export interface Home {
   date: string;
+  /** Before the first morning brief. Tomorrow’s hour is org.ready_at. */
+  first_day: boolean;
   /** When this morning was ready. A new hour of the NGO counts from tomorrow */
   ready_at: string;
   person: Person;
@@ -455,7 +465,7 @@ export interface TaskPatch {
 }
 
 export interface Tasks {
-  items: Task[];
+  items: (Task | FirstTask)[];
 }
 
 export interface TimeRule {

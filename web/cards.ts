@@ -25,3 +25,8 @@ export const CARDS: Record<CardName, { Card: ComponentType<CardProps>; title: La
   money: { Card: MoneyCard, title: "money.title", sizes: [[7, 6], [6, 6], [12, 6]], smallest: [6, 5] },
   letter: { Card: LetterCard, title: "letter.title", sizes: [[5, 6], [6, 6]], smallest: [4, 6] },
 };
+
+export const FIRST_DAY_CARDS: typeof CARDS = {
+  ...CARDS,
+  calls: { ...CARDS.calls, sizes: [[12, 2], [8, 2]], smallest: [8, 2] },
+};

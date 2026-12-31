@@ -34,6 +34,10 @@ These buttons are in the design, but what they open is not built yet, so they ar
 
 The amounts are in the currency of the NGO. Only question 4 says who the NGO is. If that changes the currency, question 3 comes once more with the new amounts. The NGO is created after question 5. A person who goes back from the last page corrects the same NGO.
 
+## The first day
+
+Home says when the first calls will arrive, at the hour the NGO chose under Look. The three tasks open Look, Sources and Team. Use the circles to tick them off. The stool takes the place of the calls table. The numbers are under Arrange until there is something to count.
+
 ## One call
 
 Open a call from Home, Funding or search. Choose a criterion to mark its passage in the text. A dashed box shows what the call does not say. Saving a call sets its step to Deciding. You can let it go again until work starts. The page of a call that does not exist says so and leads back to all calls.
@@ -121,7 +125,7 @@ date("2027-01-22");                       // 22 Jan
 
 ## The maps
 
-`org.map` in the answer of the API names the file. It is null while nobody has drawn the countries of the NGO: then the news stand alone. `spotOn()` turns the place of a story into a point on the map, and `placePins()` finds the side of the pin with room for its name. On a tablet the map of the news page shows every name in full: there `placeEveryName()` moves the pins until each name has its room. A pin that would lie under the chosen name or under another pin moves to the nearest free spot, so two towns close together can stand a few pixels off. The shapes come from [Natural Earth](https://www.naturalearthdata.com) and are free to use.
+`org.map` in the answer of the API names the file. On Home and News, only the countries in `org.countries` are green. `org.map` is null while nobody has drawn the countries of the NGO: then the news stand alone. `spotOn()` turns the place of a story into a point on the map, and `placePins()` finds the side of the pin with room for its name. On a tablet the map of the news page shows every name in full: there `placeEveryName()` moves the pins until each name has its room. A pin that would lie under the chosen name or under another pin moves to the nearest free spot, so two towns close together can stand a few pixels off. The shapes come from [Natural Earth](https://www.naturalearthdata.com) and are free to use.
 
 ## The leaves
 

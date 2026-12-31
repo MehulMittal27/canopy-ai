@@ -27,7 +27,7 @@ curl -H "X-Org: savanna-vets" -H "Accept-Language: de" "http://localhost:8000/v1
 | `api/store.py` | Where the answers come from. The only file that changes when Postgres arrives |
 | `api/data/` | Example data for three NGOs in three languages |
 | `openapi.json`, `web/types.ts` | Made from the models by `scripts/export.py`. Never edit them by hand |
-| `tests/` | 310 tests. They also check that the example data follows the rules, and that labels, maps and pages fit to it |
+| `tests/` | 311 tests. They also check that the example data follows the rules, and that labels, maps and pages fit to it |
 
 ## Where each card gets its data
 
@@ -61,11 +61,13 @@ curl -X POST http://localhost:8000/v1/orgs -H "Content-Type: application/json" -
   "amount": {"min": 10000, "max": 50000, "currency": "EUR"}, "who": "German e.V.", "time": {"min_days": 14}}'
 ```
 
-The NGO starts empty, because no source was read for it yet: no calls, no news, no tasks, no applications. The example keeps it until the API restarts. This is what the pages must know:
+The NGO starts with three tasks, but no calls, news or applications. Nobody has read a source yet. The example keeps it until the API restarts. This is what the pages must know:
 
 - One of the two amounts can be missing. Without `max` no call is too big for the NGO.
 - `PUT /v1/orgs/{id}` corrects the answers of a person who goes back. It answers 409 for the three NGOs of the example.
-- Its first layout leaves out the exchange rate, "Asked for and granted" and the Friday letter. They have nothing to say yet.
+- `/v1/me/home` says `first_day` until the first morning. The greeting uses `ready_at` from `/v1/org`, because a change of hour applies tomorrow.
+- `/v1/me/tasks` gives each first task a `tab` in Our NGO (`look`, `sources` or `team`) instead of a call or news story. The page uses that tab to find the label. The same `PATCH` saves a tick for either kind of task.
+- The first layout leaves out the numbers, the exchange rate, "Asked for and granted" and the Friday letter. People can add these cards under Arrange.
 - `/v1/rates` answers 404, because nobody has chosen a currency pair.
 - `map` is null when the example has no map of its countries. It has Burundi, Kenya, Malawi, Nepal and Tanzania.
 - It reads the three sources that every NGO of the example has. Their `read_at` is null until the first run.

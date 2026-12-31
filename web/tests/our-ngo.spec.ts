@@ -169,14 +169,14 @@ test("other pages lead to the tab they speak of, and another NGO opens on the sa
   await expect(page).toHaveURL("/our-ngo/criteria");
 });
 
-/* api/README.md, "A new NGO": it starts empty, and every page opens for it. Nobody has drawn a map of Peru. */
+/* api/README.md, "A new NGO": the first layout leaves out numbers. Nobody has drawn a map of Peru. */
 test("an NGO that was just created can open every page", async ({ page, ownApi }) => {
   const answers = { name: "River Gardens", person: "Ana", countries: [{ code: "PE", name: "Peru" }], theme: "Water, food", amount: { max: 50000, currency: "CHF" }, who: "Swiss association", time: { min_days: 28 } };
   const created = await (await fetch(`${ownApi}/v1/orgs`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(answers) })).json();
   await page.addInitScript((id) => { localStorage.setItem("canopy.createdOrgsStub", id); localStorage.setItem("canopy.org", id); }, created.id);
   await logIn(page);
   await expect(page.locator(".ngb")).toContainText("River Gardens");
-  await expect(page.locator("main .tile")).toHaveCount(6);
+  await expect(page.locator("main .tile")).toHaveCount(5);
   await expect(page.locator(".t-places")).toContainText(WORDS.en.news.none);
   for (const [path, text] of [["/funding", WORDS.en.state.empty], ["/news", WORDS.en.news.none], ["/applications", WORDS.en.applications.empty], ["/our-ngo/criteria", "up to CHF"], ["/our-ngo/sources", WORDS.en.ngo.sourceNew], ["/our-ngo/team", "Ana"], ["/our-ngo/server", WORDS.en.server.notConnected]]) {
     await page.goto(path);
