@@ -1,7 +1,7 @@
 /* What the home page promises (docs/frontend.md, build order, step 2): nine cards that every person moves, resizes and removes,
    saved for the next visit, for every NGO, in three languages, with and without a mouse. */
 import type { Page } from "@playwright/test";
-import { askApi, chooseNgo, expect, LANGS, logIn, MORNING, NGOS, plainTest, sameMarkup, test, WORDS } from "./canopy";
+import { askApi, chooseNgo, cutOrCovered, expect, LANGS, logIn, MORNING, NGOS, plainTest, sameMarkup, startAt, test, WORDS } from "./canopy";
 
 const FIRST = ["brief", "tasks", "numbers", "calls", "places", "rate", "node", "money", "letter"]; // docs/frontend.md, the layout
 const order = (page: Page) => page.locator(".grid > .tile").evaluateAll((all) => all.map((card) => card.id.replace("card-", "")));
@@ -217,8 +217,9 @@ for (const lang of LANGS) {
 }
 
 /* The ask: from 761 to 1440 px every name, funder, amount and next step on the calls card can be read in full, in any language.
-   The card grows for this: no row covers another, nothing scrolls inside it, and the other cards keep their size.
-   896 and 897 px are the two sides of the step in canopy.css from two lines for each call to a table. From 1081 px on the cards have the size of the layout. */
+   The card grows for this: no row covers another and nothing scrolls inside it.
+   896 and 897 px are the two sides of the step in canopy.css from two lines for each call to a table.
+   From 1081 px on every card has at least the rows of the layout, and on a wide screen exactly these. */
 for (const lang of LANGS) {
   test(`the calls card cuts nothing off from a tablet to a wide screen: ${lang}`, async ({ page }) => {
     await page.addInitScript((chosen) => localStorage.setItem("canopy.language", chosen), lang);
@@ -243,15 +244,59 @@ for (const lang of LANGS) {
           return { cut, covered, scrolls: [box.scrollWidth > box.clientWidth, box.scrollHeight > box.clientHeight] };
         });
         expect(seen, `${org.id} ${width} px`).toEqual({ cut: [], covered: 0, scrolls: [false, false] });
-        if (width > 1080) expect(await heights(page), `${org.id} ${width} px`).toEqual(rowsOf(home.layout));
+        const seenHeights = await heights(page), wanted = rowsOf(home.layout);
+        if (width > 1080) expect(seenHeights.filter(([, height], i) => height < wanted[i][1]), `${org.id} ${width} px`).toEqual([]);
+        if (width === 1440) expect(seenHeights, org.id).toEqual(wanted);
       }
     }
   });
 }
 
 /* Every card but the calls: its height on the page, and the height of its rows in the layout. A row has 44 px, a gap 14 px (canopy.css). */
-const heights = (page: Page) => page.locator(".tile:not(#card-calls)").evaluateAll((all) => all.map((card) => [card.id.replace("card-", ""), (card as HTMLElement).offsetHeight]));
-const rowsOf = (layout: { card: string; h: number }[]) => layout.filter((c) => c.card !== "calls").map((c) => [c.card, c.h * 44 + (c.h - 1) * 14]);
+type Height = [card: string, px: number];
+const heights = (page: Page) => page.locator(".tile:not(#card-calls)").evaluateAll((all) => all.map((card): Height => [card.id.replace("card-", ""), (card as HTMLElement).offsetHeight]));
+const rowsOf = (layout: { card: string; h: number }[]) => layout.filter((c) => c.card !== "calls").map((c): Height => [c.card, c.h * 44 + (c.h - 1) * 14]);
+
+/* The ask: from 761 to 1200 px nothing on Home and in the top bar is cut or covered, for every NGO and in every language. A card may grow taller for it.
+   The widths are common tablets and laptops, and the two sides of the steps in canopy.css. On News the top bar also has the line about the sources. */
+const TABLETS = [761, 820, 899, 900, 940, 941, 1024, 1080, 1081, 1130, 1180, 1181, 1200, 1340, 1341];
+for (const lang of LANGS) {
+  test(`nothing on the home page and in the top bar is cut or covered from a tablet to a laptop: ${lang}`, async ({ page }) => {
+    await startAt(page, "/", lang, NGOS[0].org.id);
+    for (const { org, home } of NGOS) {
+      await chooseNgo(page, org.name);
+      for (const [entry, parts, there] of [["news", ".top", ".nws .pin"], ["home", ".top, main", "#card-letter .sheet li"]]) {
+        await page.locator(".rail").getByRole("button", { name: WORDS[lang].menu[entry], exact: true }).click();
+        await expect(page.locator(there).first()).toBeVisible();
+        if (entry === "news") await expect(page.locator(".pill")).toBeVisible();
+        else for (const { card } of home.layout) await expect(page.locator(`#card-${card}`)).toHaveAttribute("aria-busy", "false");
+        await page.evaluate(() => document.fonts.ready);
+        for (const width of TABLETS) {
+          await page.setViewportSize({ width, height: 900 });
+          expect(await cutOrCovered(page, parts), `${org.id} ${entry} ${width} px`).toEqual([]);
+        }
+      }
+    }
+  });
+}
+
+/* A card that grew with its text can still be made larger at its corner. */
+test("the corner of a card that grew still changes its rows", async ({ page, ownApi }) => {
+  await page.setViewportSize({ width: 1100, height: 900 });
+  await startAt(page, "/", "de", "mountain-water");
+  const places = page.locator("#card-places"), rows = async () => (await askApi("mountain-water", "/v1/me/home", ownApi)).layout.find((c: { card: string }) => c.card === "places").h;
+  await expect(places.locator(".pin").first()).toBeVisible();
+  expect(await places.evaluate((card) => (card as HTMLElement).offsetHeight)).toBeGreaterThan(7 * 44 + 6 * 14);
+  await page.locator(".top .ar").click();
+  const corner = places.locator(".grip");
+  await corner.scrollIntoViewIfNeeded();
+  const { x, y, width, height } = (await corner.boundingBox())!;
+  await page.mouse.move(x + width / 2, y + height / 2);
+  await page.mouse.down();
+  await page.mouse.move(x + width / 2, y + height / 2 + 2 * 58, { steps: 4 });
+  await page.mouse.up();
+  await expect.poll(rows).toBe(9);
+});
 
 test("a card beside the calls card keeps its size when the calls grow", async ({ page, ownApi }) => {
   const layout = [{ card: "calls", w: 8, h: 7 }, { card: "tasks", w: 4, h: 8 }, { card: "rate", w: 4, h: 4 }, { card: "node", w: 4, h: 3 }];

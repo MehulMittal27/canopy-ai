@@ -106,4 +106,34 @@ export const collisions = (page: Page) => page.evaluate(() => {
   }
   return found;
 });
+/** Every text in these parts of the page that a box cuts off, that runs out of its card or that something else covers, and every name that leaves its map */
+export const cutOrCovered = (page: Page, parts: string) => page.evaluate((parts) => {
+  type Part = { el: Element; box: DOMRect; text: string };
+  const range = document.createRange(), found = new Set<string>(), slack = 1.5; // px, the overhang of a letter
+  const texts: Part[] = [];
+  for (const part of document.querySelectorAll(parts)) {
+    const all = document.createTreeWalker(part, NodeFilter.SHOW_TEXT);
+    for (let node = all.nextNode() as Text | null; node; node = all.nextNode() as Text | null) {
+      const el = node.parentElement!, text = node.data.trim();
+      if (!/[\p{L}\p{N}]/u.test(text) || el.closest(".map, thead, [aria-hidden=true]") || !el.checkVisibility()) continue;
+      range.selectNodeContents(node);
+      for (const box of range.getClientRects()) if (box.width >= 1) texts.push({ el, box, text });
+    }
+  }
+  const leaves = (inside: DOMRect, box: DOMRect) => inside.left < box.left - slack || inside.right > box.right + slack || inside.top < box.top - slack || inside.bottom > box.bottom + slack;
+  for (const { el, box, text } of texts) {
+    for (let up: Element | null = el; up && up !== document.body; up = up.parentElement) {
+      const { overflowX, overflowY, display } = getComputedStyle(up);
+      if (display !== "inline" && (up.matches(".card") || overflowX !== "visible" || overflowY !== "visible") && leaves(box, up.getBoundingClientRect())) found.add(`cut: ${text}`);
+    }
+  }
+  for (const map of document.querySelectorAll(`:is(${parts}) .map`)) for (const pin of map.querySelectorAll(".pin")) if (leaves(pin.getBoundingClientRect(), map.getBoundingClientRect())) found.add(`cut: ${pin.textContent} on the map`);
+  const buttons: Part[] = [...document.querySelectorAll(".top button, .top .find, .top .seg, main .btn, main .go")].filter((el) => el.checkVisibility()).map((el) => ({ el, box: el.getBoundingClientRect(), text: el.textContent || el.getAttribute("aria-label") || el.className }));
+  for (const [i, a] of texts.entries()) for (const b of [...texts.slice(i + 1), ...buttons]) {
+    if (a.el === b.el || b.el.contains(a.el)) continue;
+    if (Math.min(a.box.right, b.box.right) - Math.max(a.box.left, b.box.left) > slack && Math.min(a.box.bottom, b.box.bottom) - Math.max(a.box.top, b.box.top) > 3) found.add(`${b.text} covers ${a.text}`); // 3 px: two lines of one text may touch
+  }
+  return [...found];
+}, parts);
+
 export const WIDTHS = [390, 761, 900, 1081, 1180, 1440]; // px: a phone, and both sides of the steps in canopy.css

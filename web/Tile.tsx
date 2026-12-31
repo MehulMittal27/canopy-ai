@@ -115,7 +115,7 @@ function Grip({ size: [w, h], arrange: { smallest, onPull, onPulled } }: { size:
     const gap = parseFloat(look.columnGap), column = (grid.clientWidth + gap) / MOST, row = parseFloat(look.gridAutoRows.replace("minmax(", "")) + gap;
     // On a narrow screen canopy.css gives some cards another size than the layout. There the corner changes nothing a person could see, so it stays.
     const steps = (shown: number, wanted: number, step: number) => (Math.abs(shown + gap - wanted * step) < 2 ? step : Infinity);
-    pull.current = { x: e.clientX, y: e.clientY, w, h, column: steps(tile.offsetWidth, w, column), row: steps(tile.offsetHeight, h, row) };
+    pull.current = { x: e.clientX, y: e.clientY, w, h, column: steps(tile.offsetWidth, w, column), row: steps(parseFloat(getComputedStyle(tile).minHeight) || tile.offsetHeight, h, row) }; // a card that grew with its text still has its own rows as min-height
     e.currentTarget.setPointerCapture(e.pointerId);
   };
   const sizeAt = (e: PointerEvent, from: NonNullable<typeof pull.current>): Size => {
