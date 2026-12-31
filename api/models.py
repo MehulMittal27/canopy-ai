@@ -6,9 +6,9 @@ the OpenAPI file and the TypeScript types change with it (see README, "Change so
 from __future__ import annotations
 
 from datetime import date, datetime
-from typing import Literal
+from typing import Annotated, Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, StringConstraints, model_validator
 
 Rating = Literal["fit", "check", "unknown", "nofit"]
 Criterion = Literal["country", "theme", "amount", "who", "time"]
@@ -29,7 +29,7 @@ class AmountRange(BaseModel):
 
 
 class TimeRule(BaseModel):
-    min_days: int = Field(description="The NGO needs at least this many days to apply")
+    min_days: int = Field(ge=0, description="The NGO needs at least this many days to apply")
 
 
 class Criteria(BaseModel):
@@ -51,7 +51,7 @@ class Org(BaseModel):
     countries: list[Country]
     languages: list[str]
     ready_at: str = Field(description="When the morning must be ready", examples=["06:00"])
-    picture: str = Field(description="lake, village, savanna, mountains, or the address of the NGO's own photo")
+    picture: str = Field(description="lake (changes with the time of day), lake-morning, lake-evening, village, savanna, mountains, or the address of the NGO's own photo")
     map: str = Field(description="Which map the page draws")
     criteria: Criteria
 
@@ -59,6 +59,18 @@ class Org(BaseModel):
 class Person(BaseModel):
     id: str
     name: str
+
+
+class Member(Person):
+    role: Literal["admin", "editor"]
+
+
+class Invitation(BaseModel):
+    """A colleague who should join. It is only stored, nobody gets a message."""
+
+    email: str
+    by: str = Field(description="Id of the person who invites")
+    date: date
 
 
 class Source(BaseModel):
@@ -89,7 +101,7 @@ class LayoutCard(BaseModel):
 
 class Home(BaseModel):
     date: date
-    ready_at: str
+    ready_at: str = Field(description="When this morning was ready. A new hour of the NGO counts from tomorrow")
     person: Person
     picture: str
     brief: list[BriefLine] = Field(max_length=3)
@@ -293,7 +305,11 @@ class Letter(BaseModel):
 
 # ---------- lists ----------
 class People(BaseModel):
-    items: list[Person]
+    items: list[Member]
+
+
+class Invitations(BaseModel):
+    items: list[Invitation]
 
 
 class Sources(BaseModel):
@@ -325,9 +341,40 @@ class Notifications(BaseModel):
     items: list[Notification]
 
 
+OwnWords = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=200)]
+
+
+class RangePatch(BaseModel):
+    """In the currency the NGO already uses."""
+
+    min: int | None = Field(default=None, ge=0, description="Missing when every small amount is welcome")
+    max: int = Field(gt=0)
+
+    @model_validator(mode="after")
+    def in_order(self):
+        if self.min is not None and self.min > self.max:
+            raise ValueError("The smallest amount is higher than the largest one.")
+        return self
+
+
+class CriteriaPatch(BaseModel):
+    """Only the criteria that change. What a person writes counts in every language."""
+
+    country: OwnWords | None = None
+    theme: OwnWords | None = None
+    amount: RangePatch | None = None
+    who: OwnWords | None = None
+    time: TimeRule | None = None
+
+
 class OrgPatch(BaseModel):
-    ready_at: str | None = Field(default=None, pattern=r"^\d{2}:\d{2}$")
-    picture: str | None = None
+    ready_at: str | None = Field(default=None, pattern=r"^([01]\d|2[0-3]):[0-5]\d$")
+    picture: str | None = Field(default=None, min_length=1)
+    criteria: CriteriaPatch | None = None
+
+
+class InvitationIn(BaseModel):
+    email: Annotated[str, StringConstraints(strip_whitespace=True, max_length=254, pattern=r"^[^@\s]+@[^@\s]+\.[^@\s]+$")]
 
 
 class TaskPatch(BaseModel):

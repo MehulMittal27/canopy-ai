@@ -49,15 +49,27 @@ def get_org(me: Me):
     return store.get(me.org, "org", me.lang)
 
 
-@app.patch("/v1/org", response_model=m.Org, tags=["NGO"], summary="Change the picture or the hour")
+@app.patch("/v1/org", response_model=m.Org, tags=["NGO"], summary="Change the picture, the hour or the criteria")
 def patch_org(change: m.OrgPatch, me: Me):
-    store._db[me.org]["org"].update(change.model_dump(exclude_none=True))
+    """A new amount or a new number of days gives every call a new rating, by the fixed rules."""
+    store.change_org(me.org, change.model_dump())
     return store.get(me.org, "org", me.lang)
 
 
 @app.get("/v1/org/team", response_model=m.People, tags=["NGO"], summary="The people of the NGO")
 def get_team(me: Me):
     return store.get(me.org, "team", me.lang)
+
+
+@app.get("/v1/org/invitations", response_model=m.Invitations, tags=["NGO"], summary="Colleagues who were invited")
+def get_invitations(me: Me):
+    return {"items": store.invitations(me.org)}
+
+
+@app.post("/v1/org/invitations", response_model=m.Invitation, status_code=201, tags=["NGO"], summary="Invite a colleague")
+def post_invitation(invitation: m.InvitationIn, me: Me):
+    """The invitation is only stored. Canopy sends no message."""
+    return store.invite(me.org, me.person, invitation.email)
 
 
 @app.get("/v1/org/sources", response_model=m.Sources, tags=["NGO"], summary="Which sources are read, and which did not answer")
@@ -105,7 +117,7 @@ def get_notifications(me: Me):
 
 @app.get("/v1/numbers", response_model=m.Numbers, tags=["Home"], summary="The four number cards")
 def get_numbers(me: Me):
-    return store.get(me.org, "numbers", me.lang)
+    return store.numbers(me.org, me.lang)
 
 
 # ---------- funding calls ----------

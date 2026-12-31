@@ -56,15 +56,18 @@
   "items": [
    {
     "id": "mira",
-    "name": "Mira"
+    "name": "Mira",
+    "role": "admin"
    },
    {
     "id": "suraj",
-    "name": "Suraj"
+    "name": "Suraj",
+    "role": "editor"
    },
    {
     "id": "lena",
-    "name": "Lena"
+    "name": "Lena",
+    "role": "editor"
    }
   ]
  },
@@ -222,43 +225,6 @@
     "done": false
    }
   ]
- },
- "numbers": {
-  "calls": {
-   "open": 7,
-   "fit": 3,
-   "check": 2,
-   "unknown": 1,
-   "nofit": 1,
-   "new": 2
-  },
-  "next_deadline": {
-   "call": "c2",
-   "title": {
-    "en": "Toilets for schools",
-    "de": "Toiletten für Schulen",
-    "fr": "Toilettes scolaires"
-   },
-   "date": "2027-01-20",
-   "days": 9
-  },
-  "money": {
-   "currency": "EUR",
-   "asked": 183000,
-   "granted": 100000,
-   "waiting": 25000
-  },
-  "sources": {
-   "total": 7,
-   "answered": 6,
-   "failed": [
-    {
-     "en": "EU funding portal",
-     "de": "EU-Förderportal",
-     "fr": "Fonds européens"
-    }
-   ]
-  }
  },
  "calls": {
   "items": [

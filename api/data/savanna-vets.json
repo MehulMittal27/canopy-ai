@@ -72,15 +72,18 @@
   "items": [
    {
     "id": "jonas",
-    "name": "Jonas"
+    "name": "Jonas",
+    "role": "admin"
    },
    {
     "id": "amina",
-    "name": "Amina"
+    "name": "Amina",
+    "role": "editor"
    },
    {
     "id": "tobias",
-    "name": "Tobias"
+    "name": "Tobias",
+    "role": "editor"
    }
   ]
  },
@@ -257,37 +260,6 @@
     "done": false
    }
   ]
- },
- "numbers": {
-  "calls": {
-   "open": 6,
-   "fit": 3,
-   "check": 2,
-   "unknown": 0,
-   "nofit": 1,
-   "new": 2
-  },
-  "next_deadline": {
-   "call": "c1",
-   "title": {
-    "en": "Mobile clinics",
-    "de": "Mobile Kliniken",
-    "fr": "Cliniques mobiles"
-   },
-   "date": "2027-01-25",
-   "days": 14
-  },
-  "money": {
-   "currency": "EUR",
-   "asked": 190000,
-   "granted": 80000,
-   "waiting": 42000
-  },
-  "sources": {
-   "total": 8,
-   "answered": 8,
-   "failed": []
-  }
  },
  "calls": {
   "items": [

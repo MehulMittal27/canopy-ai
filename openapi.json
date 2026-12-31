@@ -66,7 +66,8 @@
         "tags": [
           "NGO"
         ],
-        "summary": "Change the picture or the hour",
+        "summary": "Change the picture, the hour or the criteria",
+        "description": "A new amount or a new number of days gives every call a new rating, by the fixed rules.",
         "operationId": "patch_org_v1_org_patch",
         "parameters": [
           {
@@ -168,6 +169,129 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/People"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/org/invitations": {
+      "get": {
+        "tags": [
+          "NGO"
+        ],
+        "summary": "Colleagues who were invited",
+        "operationId": "get_invitations_v1_org_invitations_get",
+        "parameters": [
+          {
+            "name": "x-org",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Which NGO. A person can belong to several.",
+              "default": "lake-schools",
+              "title": "X-Org"
+            },
+            "description": "Which NGO. A person can belong to several."
+          },
+          {
+            "name": "accept-language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "en, de or fr",
+              "default": "en",
+              "title": "Accept-Language"
+            },
+            "description": "en, de or fr"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Invitations"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "NGO"
+        ],
+        "summary": "Invite a colleague",
+        "description": "The invitation is only stored. Canopy sends no message.",
+        "operationId": "post_invitation_v1_org_invitations_post",
+        "parameters": [
+          {
+            "name": "x-org",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Which NGO. A person can belong to several.",
+              "default": "lake-schools",
+              "title": "X-Org"
+            },
+            "description": "Which NGO. A person can belong to several."
+          },
+          {
+            "name": "accept-language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "en, de or fr",
+              "default": "en",
+              "title": "Accept-Language"
+            },
+            "description": "en, de or fr"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InvitationIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Invitation"
                 }
               }
             }
@@ -2193,6 +2317,72 @@
         "title": "Criteria",
         "description": "The five answers an NGO gives once. They decide every rating."
       },
+      "CriteriaPatch": {
+        "properties": {
+          "country": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Country"
+          },
+          "theme": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Theme"
+          },
+          "amount": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RangePatch"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "who": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Who"
+          },
+          "time": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TimeRule"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "title": "CriteriaPatch",
+        "description": "Only the criteria that change. What a person writes counts in every language."
+      },
       "CriteriaResult": {
         "properties": {
           "country": {
@@ -2279,7 +2469,8 @@
           },
           "ready_at": {
             "type": "string",
-            "title": "Ready At"
+            "title": "Ready At",
+            "description": "When this morning was ready. A new hour of the NGO counts from tomorrow"
           },
           "person": {
             "$ref": "#/components/schemas/Person"
@@ -2314,6 +2505,63 @@
           "layout"
         ],
         "title": "Home"
+      },
+      "Invitation": {
+        "properties": {
+          "email": {
+            "type": "string",
+            "title": "Email"
+          },
+          "by": {
+            "type": "string",
+            "title": "By",
+            "description": "Id of the person who invites"
+          },
+          "date": {
+            "type": "string",
+            "format": "date",
+            "title": "Date"
+          }
+        },
+        "type": "object",
+        "required": [
+          "email",
+          "by",
+          "date"
+        ],
+        "title": "Invitation",
+        "description": "A colleague who should join. It is only stored, nobody gets a message."
+      },
+      "InvitationIn": {
+        "properties": {
+          "email": {
+            "type": "string",
+            "maxLength": 254,
+            "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$",
+            "title": "Email"
+          }
+        },
+        "type": "object",
+        "required": [
+          "email"
+        ],
+        "title": "InvitationIn"
+      },
+      "Invitations": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/Invitation"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items"
+        ],
+        "title": "Invitations"
       },
       "LayoutCard": {
         "properties": {
@@ -2395,6 +2643,33 @@
           "points"
         ],
         "title": "Letter"
+      },
+      "Member": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "admin",
+              "editor"
+            ],
+            "title": "Role"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "role"
+        ],
+        "title": "Member"
       },
       "Money": {
         "properties": {
@@ -2785,7 +3060,7 @@
           "picture": {
             "type": "string",
             "title": "Picture",
-            "description": "lake, village, savanna, mountains, or the address of the NGO's own photo"
+            "description": "lake (changes with the time of day), lake-morning, lake-evening, village, savanna, mountains, or the address of the NGO's own photo"
           },
           "map": {
             "type": "string",
@@ -2818,7 +3093,7 @@
             "anyOf": [
               {
                 "type": "string",
-                "pattern": "^\\d{2}:\\d{2}$"
+                "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
               },
               {
                 "type": "null"
@@ -2829,13 +3104,24 @@
           "picture": {
             "anyOf": [
               {
-                "type": "string"
+                "type": "string",
+                "minLength": 1
               },
               {
                 "type": "null"
               }
             ],
             "title": "Picture"
+          },
+          "criteria": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CriteriaPatch"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "type": "object",
@@ -2892,7 +3178,7 @@
         "properties": {
           "items": {
             "items": {
-              "$ref": "#/components/schemas/Person"
+              "$ref": "#/components/schemas/Member"
             },
             "type": "array",
             "title": "Items"
@@ -3004,6 +3290,34 @@
           "waiting"
         ],
         "title": "Quarter"
+      },
+      "RangePatch": {
+        "properties": {
+          "min": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Min",
+            "description": "Missing when every small amount is welcome"
+          },
+          "max": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Max"
+          }
+        },
+        "type": "object",
+        "required": [
+          "max"
+        ],
+        "title": "RangePatch",
+        "description": "In the currency the NGO already uses."
       },
       "Rate": {
         "properties": {
@@ -3268,6 +3582,7 @@
         "properties": {
           "min_days": {
             "type": "integer",
+            "minimum": 0.0,
             "title": "Min Days",
             "description": "The NGO needs at least this many days to apply"
           }

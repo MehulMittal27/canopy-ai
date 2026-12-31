@@ -18,6 +18,7 @@ _example = {f.stem: json.loads(f.read_text("utf-8")) for f in sorted(DATA.glob("
 _db = copy.deepcopy(_example)
 _notes: dict[tuple[str, str], list[dict]] = {}
 _layouts: dict[tuple[str, str], list[dict]] = {}
+_invitations: dict[str, list[dict]] = {}
 
 
 def reset() -> None:
@@ -26,6 +27,7 @@ def reset() -> None:
     _db = copy.deepcopy(_example)
     _notes.clear()
     _layouts.clear()
+    _invitations.clear()
 
 
 def orgs() -> list[str]:
@@ -129,11 +131,71 @@ def applications(org: str, lang: str) -> list[dict]:
     return in_lang(sent + _db[org]["applications"]["items"], lang)
 
 
+# ---------- numbers ----------
+def numbers(org: str, lang: str) -> dict:
+    """Counted from the lists, so that they follow every change of a criterion, a source or a step."""
+    calls, quarters = _db[org]["calls"]["items"], _db[org]["money"]["quarters"][-4:]
+    read = [s for s in _db[org]["sources"]["items"] if s["on"]]
+    ahead = [c for c in calls if c["deadline"] and c["rating"] in ("fit", "check") and c["step"] not in ("sent", "granted")]
+    first = min(ahead, key=lambda c: c["deadline"], default=None)
+    return in_lang({
+        "calls": {"open": len(calls), **{r: sum(c["rating"] == r for c in calls) for r in ("fit", "check", "unknown", "nofit")}, "new": sum(c["new"] for c in calls)},
+        "next_deadline": first and {"call": first["id"], "title": first["short"], "date": first["deadline"], "days": (date.fromisoformat(first["deadline"]) - today(org)).days},
+        "money": {"currency": _db[org]["money"]["currency"], **{k: sum(q[k] for q in quarters) for k in ("asked", "granted", "waiting")}},
+        "sources": {"total": len(read), "answered": sum(s["ok"] for s in read), "failed": [s["name"] for s in read if not s["ok"]]},
+    }, lang)
+
+
 # ---------- changes ----------
+def _given(change: dict) -> dict:
+    return {k: v for k, v in change.items() if v is not None}
+
+
+def change_org(org: str, change: dict) -> None:
+    ngo, change = _db[org]["org"], _given(change)
+    criteria = _given(change.pop("criteria", {}))
+    ngo.update(change)
+    for key, value in criteria.items():
+        if key == "amount":
+            value = {**value, "currency": ngo["criteria"]["amount"]["currency"]}
+        ngo["criteria"][key] = dict.fromkeys(LANGS, value) if isinstance(value, str) else value
+    if criteria:
+        _rate_calls(org)
+
+
+def _rate_calls(org: str) -> None:
+    """The example calls do not say which countries, themes and organisations they accept, so only the amount and the deadline get a new result."""
+    limit = _db[org]["org"]["criteria"]
+    for call in _db[org]["calls"]["items"]:
+        amount = call["amount"] or {"min": None, "max": None}
+        call["criteria"].update(
+            amount=rules.rate_amount(amount["min"], amount["max"], limit["amount"]["min"] or 0, limit["amount"]["max"]),
+            time=rules.rate_time(_deadline(call), today(org), limit["time"]["min_days"]),
+        )
+        call["rating"] = rules.overall(call["criteria"])
+        set_step(org, call, call["step"], call["owner"])
+
+
+def _deadline(call: dict) -> date | None:
+    return date.fromisoformat(call["deadline"]) if call["deadline"] else None
+
+
 def set_step(org: str, call: dict, step: str | None, owner: str | None) -> None:
     """The plan until the deadline follows the step: who writes has decided."""
-    end = date.fromisoformat(call["deadline"]) if call["deadline"] else None
-    call.update(step=step, owner=owner, plan=rules.plan(end, today(org), call["rating"], step))
+    call.update(step=step, owner=owner, plan=rules.plan(_deadline(call), today(org), call["rating"], step))
+
+
+def invitations(org: str) -> list[dict]:
+    return _invitations.setdefault(org, [])
+
+
+def invite(org: str, by: str, email: str) -> dict:
+    """Only stored, nothing is sent. The same address stands in the list once."""
+    known = next((i for i in invitations(org) if i["email"].lower() == email.lower()), None)
+    if known is None:
+        known = {"email": email, "by": by, "date": today(org).isoformat()}
+        invitations(org).append(known)
+    return known
 
 
 def notes(org: str, call_id: str) -> list[dict]:

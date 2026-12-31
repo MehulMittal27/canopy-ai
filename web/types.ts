@@ -112,6 +112,15 @@ export interface Criteria {
   time: TimeRule;
 }
 
+/** Only the criteria that change. What a person writes counts in every language. */
+export interface CriteriaPatch {
+  country?: string | null;
+  theme?: string | null;
+  amount?: RangePatch | null;
+  who?: string | null;
+  time?: TimeRule | null;
+}
+
 /** One result per criterion. Missing information is 'unknown', never a guess. */
 export interface CriteriaResult {
   country: "fit" | "check" | "unknown" | "nofit";
@@ -123,11 +132,28 @@ export interface CriteriaResult {
 
 export interface Home {
   date: string;
+  /** When this morning was ready. A new hour of the NGO counts from tomorrow */
   ready_at: string;
   person: Person;
   picture: string;
   brief: BriefLine[];
   layout: LayoutCard[];
+}
+
+/** A colleague who should join. It is only stored, nobody gets a message. */
+export interface Invitation {
+  email: string;
+  /** Id of the person who invites */
+  by: string;
+  date: string;
+}
+
+export interface InvitationIn {
+  email: string;
+}
+
+export interface Invitations {
+  items: Invitation[];
 }
 
 export interface LayoutCard {
@@ -144,6 +170,12 @@ export interface Letter {
   send_on: string;
   state: "draft" | "sent";
   points: string[];
+}
+
+export interface Member {
+  id: string;
+  name: string;
+  role: "admin" | "editor";
 }
 
 export interface Money {
@@ -239,7 +271,7 @@ export interface Org {
   languages: string[];
   /** When the morning must be ready */
   ready_at: string;
-  /** lake, village, savanna, mountains, or the address of the NGO's own photo */
+  /** lake (changes with the time of day), lake-morning, lake-evening, village, savanna, mountains, or the address of the NGO's own photo */
   picture: string;
   /** Which map the page draws */
   map: string;
@@ -249,6 +281,7 @@ export interface Org {
 export interface OrgPatch {
   ready_at?: string | null;
   picture?: string | null;
+  criteria?: CriteriaPatch | null;
 }
 
 /** Where in the text a rating comes from. */
@@ -261,7 +294,7 @@ export interface Passage {
 }
 
 export interface People {
-  items: Person[];
+  items: Member[];
 }
 
 export interface Person {
@@ -286,6 +319,13 @@ export interface Quarter {
   asked: number;
   granted: number;
   waiting: number;
+}
+
+/** In the currency the NGO already uses. */
+export interface RangePatch {
+  /** Missing when every small amount is welcome */
+  min?: number | null;
+  max: number;
 }
 
 export interface Rate {

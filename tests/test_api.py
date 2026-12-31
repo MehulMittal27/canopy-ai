@@ -134,6 +134,69 @@ def test_tasks_notes_sources_letter():
     assert ask("/v1/letters/d2/send", method="POST").json()["state"] == "sent"
 
 
+def change(org="lake-schools", **what):
+    return ask("/v1/org", org, method="PATCH", json=what)
+
+
+def test_the_picture_and_the_hour_of_an_ngo_are_saved():
+    """The ask: everything a person changes under "Our NGO" is saved. docs/design/pages/our-ngo-look.html"""
+    assert change(picture="village", ready_at="08:00").status_code == 200
+    ngo, home = ask("/v1/org").json(), ask("/v1/me/home").json()
+    assert (ngo["picture"], ngo["ready_at"]) == ("village", "08:00")
+    assert (home["picture"], home["ready_at"]) == ("village", "06:00")  # this morning was ready at six, the new hour counts from tomorrow
+    assert change(ready_at="25:00").status_code == 422
+
+
+def test_new_criteria_are_saved_and_the_rules_rate_every_call_again():
+    """The ask: a person can change the criteria. "These answers decide what Canopy brings you", docs/design/pages/our-ngo-criteria.html"""
+    assert change(criteria={"theme": " Schools and books ", "amount": {"min": 10000, "max": 50000}, "time": {"min_days": 30}}).status_code == 200
+    for lang in LANGS:  # nobody translates it, so the words of the person stand in every language
+        assert ask("/v1/org", lang=lang).json()["criteria"]["theme"] == "Schools and books"
+    now = ask("/v1/org").json()["criteria"]
+    assert now["country"] == "Burundi, Rwanda, Tanzania"
+    assert now["amount"] == {"min": 10000, "max": 50000, "currency": "EUR"}
+    calls = {c["id"]: c for c in ask("/v1/calls").json()["items"]}
+    assert {i: (c["criteria"]["amount"], c["criteria"]["time"], c["rating"]) for i, c in calls.items()} == {
+        "c1": ("check", "check", "check"),  # 20,000 to 60,000, 18 days left
+        "c2": ("check", "check", "check"),  # up to 100,000, 11 days left
+        "c3": ("fit", "check", "check"),  # 10,000 to 25,000, 25 days left
+        "c4": ("check", "fit", "check"),  # 30,000 to 80,000, 67 days left
+        "c5": ("unknown", "fit", "unknown"),
+        "c6": ("fit", "fit", "fit"),
+        "c7": ("nofit", "fit", "nofit"),
+    }
+    assert change(criteria={"amount": {"max": 5000}}).json()["criteria"]["amount"] == {"min": None, "max": 5000, "currency": "EUR"}
+    c1 = ask("/v1/calls/c1").json()
+    assert (c1["rating"], c1["plan"]) == ("nofit", [])
+    assert ask("/v1/numbers").json()["calls"] == {"open": 7, "fit": 0, "check": 1, "unknown": 1, "nofit": 5, "new": 2}  # only c2 has no lowest grant
+
+
+@pytest.mark.parametrize("criteria", [{"amount": {"min": 50000, "max": 10000}}, {"amount": {"min": -1, "max": 10000}}, {"theme": "  "}, {"time": {"min_days": -1}}])
+def test_criteria_that_make_no_sense_are_not_saved(criteria):
+    before = ask("/v1/org").json()
+    assert change(criteria=criteria).status_code == 422
+    assert ask("/v1/org").json() == before
+
+
+def test_a_source_that_is_switched_off_no_longer_counts():
+    """docs/design/pages/our-ngo-sources.html. The weather service is the one that did not answer."""
+    assert ask("/v1/numbers").json()["sources"] == {"total": 8, "answered": 7, "failed": ["Weather service"]}
+    ask("/v1/org/sources/s8", method="PATCH", json={"on": False})
+    assert ask("/v1/numbers").json()["sources"] == {"total": 7, "answered": 7, "failed": []}
+
+
+def test_an_invitation_is_only_stored():
+    """The ask: a person can invite a colleague, and invitations are only stored, never sent."""
+    invite = lambda email: ask("/v1/org/invitations", method="POST", json={"email": email})
+    assert invite(" nora@example.org ").json() == {"email": "nora@example.org", "by": "clara", "date": "2027-01-11"}
+    assert invite("Nora@example.org").status_code == 201
+    assert [i["email"] for i in ask("/v1/org/invitations").json()["items"]] == ["nora@example.org"]
+    assert ask("/v1/org/invitations", "savanna-vets").json()["items"] == []
+    assert [(p["id"], p["role"]) for p in ask("/v1/org/team").json()["items"]] == [("clara", "admin"), ("paul", "editor"), ("ida", "editor")]
+    for wrong in ("nora", "nora@example", "a b@example.org", ""):
+        assert invite(wrong).status_code == 422
+
+
 def test_one_ngo_never_sees_another():
     ask("/v1/calls/c1", method="PATCH", json={"step": "deciding"})
     assert ask("/v1/calls/c1", "mountain-water").json()["step"] is None
