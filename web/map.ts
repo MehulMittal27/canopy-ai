@@ -26,14 +26,14 @@ export function spotOn(map: MapShapes, place: { lat: number; lon: number }) {
 }
 
 export interface Pin { id: string; name: string; x: number; y: number; chosen: boolean }
-export type Side = "right" | "left" | "none";
+export interface NamePlace { side: "right" | "left"; hidden: boolean }
 
 type Box = [left: number, right: number, top: number, bottom: number];
 const meet = (a: Box, b: Box) => a[0] < b[1] && a[1] > b[0] && a[2] < b[3] && a[3] > b[2];
 
 /** The chosen pin gets its name first, the others only where there is room. Counted for the smallest map, 363 by 330 px. */
-export function nameSides(pins: Pin[]): Record<string, Side> {
-  const wide = 363, high = 330, taken: Box[] = [], sides: Record<string, Side> = {};
+export function nameSides(pins: Pin[]): Record<string, NamePlace> {
+  const wide = 363, high = 330, taken: Box[] = [], sides: Record<string, NamePlace> = {};
   const at = (p: Pin): [number, number] => [(p.x * wide) / 100, (p.y * high) / 100];
   const dot = (p: Pin): Box => { const [x, y] = at(p); return [x - 13, x + 13, y - 13, y + 13]; };
   for (const pin of [...pins].sort((a, b) => Number(b.chosen) - Number(a.chosen))) {
@@ -42,9 +42,9 @@ export function nameSides(pins: Pin[]): Record<string, Side> {
     const left: Box = pin.chosen ? [x - 31 - name, x + 16, y - 12, y + 12] : [x - 18 - name, x - 14, y - 12, y + 12];
     const cost = (box: Box) => (box[0] < 16 || box[1] > wide - 16 ? 5 : 0) + 3 * taken.filter((other) => meet(box, other)).length + pins.filter((other) => other !== pin && meet(box, dot(other))).length;
     const side = cost(left) < cost(right) ? "left" : "right", box = side === "left" ? left : right;
-    if (!pin.chosen && cost(box) > 2) { sides[pin.id] = "none"; continue; }
-    taken.push(box);
-    sides[pin.id] = side;
+    const hidden = !pin.chosen && cost(box) > 2;
+    if (!hidden) taken.push(box);
+    sides[pin.id] = { side, hidden };
   }
   return sides;
 }

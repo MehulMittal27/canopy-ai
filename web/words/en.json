@@ -224,6 +224,7 @@
     "open": "Open",
     "asked": "{{amount}} asked for",
     "granted": "{{amount}} granted",
+    "noAmount": "Amount not entered",
     "empty": "Nothing here yet."
   },
   "ngo": {

@@ -559,6 +559,7 @@
     "funder": "Stiftung Vierfeld",
     "step": "sent",
     "amount": 25000,
+    "currency": "EUR",
     "date": "2026-12-18",
     "owner": "suraj"
    },
@@ -572,6 +573,7 @@
     "funder": "Stiftung Quellgrund",
     "step": "granted",
     "amount": 38000,
+    "currency": "EUR",
     "date": "2026-10-30",
     "owner": "mira"
    }

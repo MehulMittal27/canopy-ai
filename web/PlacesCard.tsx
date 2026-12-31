@@ -1,14 +1,14 @@
 /* "Where you work, this week": three stories, and the same three on the map. The markup comes from docs/design/pages/home.html. */
 import { useState } from "react";
-import { daysBetween } from "./language";
 import { loadMap } from "./map";
+import { NewsList } from "./NewsList";
 import { NewsMap } from "./NewsMap";
 import { go } from "./route";
 import { Tile, type CardProps } from "./Tile";
 import { useAnswer } from "./useAnswer";
 
 export function PlacesCard({ api, words, home, org, place }: CardProps) {
-  const { t, ago } = words;
+  const { t } = words;
   const answer = useAnswer(() => Promise.all([api.news(), loadMap(org.map)]), [api, org.map]);
   const [pressed, setPressed] = useState<string>(); // until a person presses one, the first story is open
   return (
@@ -17,26 +17,7 @@ export function PlacesCard({ api, words, home, org, place }: CardProps) {
         const stories = items.slice(0, 3), chosen = pressed ?? stories[0]?.id;
         return (
           <div className="two1">
-            <ul className="nl">
-              {!stories.length && <li>{t("news.none")}</li>}
-              {stories.map((n, i) => (
-                <li key={n.id} className={n.id === chosen ? "on" : undefined}>
-                  <button type="button" className="nq" aria-expanded={n.id === chosen} onClick={() => setPressed(n.id)}>
-                    <span className="no">{i + 1}</span>
-                    <span><b className="ti">{n.title}</b><small>{n.level === "now" && <span className="lv">{t("news.level.now")}</span>}{n.source}, {n.place.name}, {ago(daysBetween(n.date, home.date))}</small></span>
-                  </button>
-                  {n.id === chosen && (
-                    <div className="why">
-                      <p>{n.why}</p>
-                      <div className="cta">
-                        {n.call && <button type="button" className="btn gr" onClick={() => go("funding", n.call!)}>{t("news.callFits")}<i className="i i-arrow" aria-hidden="true" /></button>}
-                        <button type="button" className="btn w" onClick={() => window.open(n.url, "_blank", "noopener")}>{t("news.source")}</button>
-                      </div>
-                    </div>
-                  )}
-                </li>
-              ))}
-            </ul>
+            <NewsList stories={stories} chosen={chosen} today={home.date} words={words} onChoose={setPressed} />
             <NewsMap shapes={shapes} stories={stories} chosen={chosen} org={org} words={words} onChoose={setPressed} />
           </div>
         );

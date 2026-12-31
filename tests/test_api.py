@@ -89,6 +89,19 @@ def test_save_next_step_and_let_go():
     assert ask("/v1/calls/c1", method="PATCH", json={"step": None}).json()["owner"] is None
 
 
+def test_the_next_step_takes_a_call_to_the_sent_applications():
+    """The button "Next step" of docs/design/pages/applications.html: Deciding, Writing, Sent. The person who has the call keeps it."""
+    step = lambda name: ask("/v1/calls/c1", "savanna-vets", method="PATCH", json={"step": name}).json()
+    before = ask("/v1/applications", "savanna-vets").json()["items"]
+    assert [p["key"] for p in ask("/v1/calls/c1", "savanna-vets").json()["plan"]] == ["decide", "write", "check"]
+    assert [p["key"] for p in step("writing")["plan"]] == ["write", "check"]  # it is decided now
+    assert ask("/v1/applications", "savanna-vets").json()["items"] == before
+    assert step("sent")["owner"] == "jonas"
+    sent, *rest = ask("/v1/applications", "savanna-vets", "de").json()["items"]
+    assert sent == {"id": "c1", "title": "Mobile Kliniken für Arbeitstiere", "funder": "Stiftung Weidegrund", "step": "sent", "amount": None, "currency": "EUR", "date": "2027-01-11", "owner": "jonas"}
+    assert [a["id"] for a in rest] == [a["id"] for a in before]
+
+
 def test_layout_is_saved_per_person():
     cards = [{"card": "calls", "w": 12, "h": 9}, {"card": "brief", "w": 8, "h": 8}]
     assert ask("/v1/me/layout", method="PUT", json=cards).json() == cards

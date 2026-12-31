@@ -1,11 +1,13 @@
 import { useEffect, useMemo, useState } from "react";
 import { canopy } from "./api";
+import { Applications } from "./Applications";
 import { Frame } from "./Frame";
 import { Funding } from "./Funding";
 import { Home, HomeLoading } from "./Home";
 import { LANGS, language, type Lang, type Language } from "./language";
 import { LogIn } from "./LogIn";
 import { currentSessionStub, logInStub, type Session } from "./logInStub";
+import { News } from "./News";
 import { OneCall } from "./OneCall";
 import { go, idOf, LOG_IN, pageOf, usePath } from "./route";
 import { ServerError } from "./ServerError";
@@ -59,6 +61,8 @@ function Inside({ session, words, path, onLang }: Props) {
       if (id) return <OneCall key={`${org}/${id}`} id={id} api={api} words={words} home={home} org={chosen} />;
       return <Funding key={org} api={api} words={words} today={home?.date} org={chosen} />;
     }
+    if (page === "news") return <News key={org} id={idOf(path)} api={api} words={words} today={home?.date} org={chosen} />;
+    if (page === "applications") return <Applications key={org} api={api} words={words} today={home?.date} />;
     return <main className="stack"><h1 className="pt">{t(`menu.${page}`)}</h1></main>;
   };
   return (

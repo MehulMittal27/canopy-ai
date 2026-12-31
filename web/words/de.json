@@ -224,6 +224,7 @@
     "open": "Öffnen",
     "asked": "{{amount}} beantragt",
     "granted": "{{amount}} bewilligt",
+    "noAmount": "Betrag nicht eingetragen",
     "empty": "Hier ist noch nichts."
   },
   "ngo": {

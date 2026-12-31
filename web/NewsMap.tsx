@@ -4,8 +4,6 @@ import type { Language } from "./language";
 import { nameSides, spotOn, type MapShapes } from "./map";
 import type { News, Org } from "./types";
 
-const SIDES = { right: "", left: "lf0", none: "bare" };
-
 interface Props { shapes: MapShapes; stories: News[]; chosen?: string; org: Org; words: Language; onChoose: (id: string) => void }
 
 export function NewsMap({ shapes, stories, chosen, org, words: { t }, onChoose }: Props) {
@@ -27,7 +25,7 @@ export function NewsMap({ shapes, stories, chosen, org, words: { t }, onChoose }
           <path d={lakes} fill="#dbe6e1" stroke="#c3d2cb" strokeWidth=".8" />
         </svg>
         {pins.map((p, i) => (
-          <button key={p.id} type="button" className={["pin", p.now && "now", SIDES[sides[p.id]]].filter(Boolean).join(" ")} aria-pressed={p.chosen} style={{ left: `${p.x.toFixed(2)}%`, top: `${p.y.toFixed(2)}%` }} onClick={() => onChoose(p.id)}><span className="no">{i + 1}</span>{p.name}</button>
+          <button key={p.id} type="button" className={["pin", p.now && "now", sides[p.id].side === "left" && "lf0", sides[p.id].hidden && "bare"].filter(Boolean).join(" ")} aria-pressed={p.chosen} style={{ left: `${p.x.toFixed(2)}%`, top: `${p.y.toFixed(2)}%` }} onClick={() => onChoose(p.id)}><span className="no">{i + 1}</span>{p.name}</button>
         ))}
       </div>
     </div>

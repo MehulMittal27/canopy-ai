@@ -221,7 +221,8 @@ class Application(BaseModel):
     title: str
     funder: str
     step: Literal["sent", "granted"]
-    amount: int
+    amount: int | None = Field(description="What the NGO asked for. Null while nobody has said how much")
+    currency: str
     date: date
     owner: str
 

@@ -1697,8 +1697,20 @@
             "title": "Step"
           },
           "amount": {
-            "type": "integer",
-            "title": "Amount"
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Amount",
+            "description": "What the NGO asked for. Null while nobody has said how much"
+          },
+          "currency": {
+            "type": "string",
+            "title": "Currency"
           },
           "date": {
             "type": "string",
@@ -1717,6 +1729,7 @@
           "funder",
           "step",
           "amount",
+          "currency",
           "date",
           "owner"
         ],
