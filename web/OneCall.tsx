@@ -61,7 +61,7 @@ export function OneCall({ id, api, words, home, org }: Props) {
   );
 }
 
-function Passages({ call, selected }: { call: CallDetail; selected: Criterion }) {
+export function Passages({ call, selected }: { call: CallDetail; selected: Criterion }) {
   // The API counts Unicode characters, not JavaScript's UTF-16 code units. Keep the source wording intact.
   const text = Array.from(call.text);
   const passages = call.passages.toSorted((a, b) => a.start - b.start);
@@ -99,7 +99,7 @@ function Timeline({ call: { deadline, plan }, words: { t, date } }: { call: Call
   );
 }
 
-const ICONS = { fit: "i i-check", check: "i i-alert", unknown: undefined, nofit: "i i-x" };
+export const RATING_ICONS = { fit: "i i-check", check: "i i-alert", unknown: undefined, nofit: "i i-x" };
 interface CriteriaProps { call: CallDetail; words: Language; days: number; selected: Criterion; onSelect: (criterion: Criterion) => void }
 
 function Criteria({ call, words: { t, reason }, days, selected, onSelect }: CriteriaProps) {
@@ -114,7 +114,7 @@ function Criteria({ call, words: { t, reason }, days, selected, onSelect }: Crit
           return (
             <li key={k}>
               <button type="button" aria-pressed={k === selected} aria-describedby={`passage-${k}`} onClick={() => onSelect(k)}>
-                <span className={`o ${result}`}><i className={ICONS[result]} aria-hidden="true" /></span>
+                <span className={`o ${result}`}><i className={RATING_ICONS[result]} aria-hidden="true" /></span>
                 <span><b>{t("criterionResult", { criterion: t(`criterion.${k}`), result: t(`result.${result}`) })}</b>{why && <><br /><span className="mut">{why}</span></>}</span>
               </button>
             </li>

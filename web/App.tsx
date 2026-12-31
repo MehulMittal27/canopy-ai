@@ -6,6 +6,7 @@ import { Frame } from "./Frame";
 import { Funding } from "./Funding";
 import { Home, HomeLoading } from "./Home";
 import { LANGS, language, type Lang, type Language } from "./language";
+import { Landing } from "./Landing";
 import { LogIn } from "./LogIn";
 import { currentSessionStub, joinStub, leaveStub, logInStub, type Session } from "./logInStub";
 import { News } from "./News";
@@ -44,15 +45,18 @@ export function App() {
     setOrg(created);
     go("home");
   };
-  const logIn = () => {
+  const logIn = (example?: string) => {
     setSession(logInStub());
-    if (path === LOG_IN) go("home");
+    if (example) setOrg(example);
+    if (example || path === LOG_IN) go("home");
   };
   const page = step
     ? <FirstQuestions step={step} api={api} words={words} loggedIn={!!session} onCreated={joinStub} onReady={ready} />
     : session && path !== LOG_IN
       ? <Inside key={session.orgs.join(",")} session={session} org={org} words={words} path={path} onLang={setLang} onOrg={setOrg} onGone={forget} />
-      : <LogIn words={words} onLogIn={logIn} />;
+      : path === "/"
+        ? <Landing words={words} host={HOST} onLang={setLang} onLook={DEMO ? logIn : undefined} />
+        : <LogIn words={words} demo={DEMO} onLogIn={logIn} />;
   if (!DEMO) return page;
   return (
     <div className="c demo" lang={lang}>

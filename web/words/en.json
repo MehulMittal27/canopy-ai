@@ -295,6 +295,7 @@
     "tryAgain": "Try again"
   },
   "login": {
+    "demo": "This is a demo. Leave both fields empty and press Log in.",
     "title": "Welcome back",
     "help": "Your NGO’s morning is ready.",
     "email": "Email",
@@ -365,5 +366,142 @@
     "village-animals": "A village under a big tree, with people and their animals",
     "savanna": "A piece of savanna with animals and a small clinic",
     "mountains": "A mountain village with green terraces"
+  },
+  "landing": {
+    "nav": {
+      "label": "Main menu",
+      "how": "How it works",
+      "yours": "For your NGO",
+      "data": "Your data",
+      "questions": "Questions"
+    },
+    "hero": {
+      "title": "Spend your day\nwith people",
+      "text": "Canopy finds the funding calls that fit your NGO and the news that matters, on one page every morning. This is a first version. Look around, all examples are made up.",
+      "join": "Bring your NGO",
+      "look": "Look inside",
+      "seat": "This seat is free",
+      "pictureAlt": "Illustration: neighbours of all ages sit in a circle under a large old tree above a lake at sunrise. A woman with a basket on her head walks towards them. One stool is still free."
+    },
+    "example": {
+      "label": "An example for",
+      "names": {
+        "schools": "Schools",
+        "animals": "Animals",
+        "water": "Water"
+      },
+      "of": {
+        "schools": "a school NGO in Burundi",
+        "animals": "an animal NGO in Kenya, Tanzania and Malawi",
+        "water": "a water NGO in Nepal"
+      },
+      "daysLeft": "{{count}} days left"
+    },
+    "any": {
+      "title": "Any cause. Any country.",
+      "text": "Canopy does not know what an NGO should care about. You tell it.",
+      "causes": {
+        "education": "Education",
+        "health": "Health",
+        "animals": "Animals",
+        "water": "Water",
+        "climate": "Climate",
+        "food": "Food",
+        "women": "Women’s rights",
+        "refugees": "Refugees",
+        "culture": "Culture",
+        "nature": "Nature",
+        "disability": "Disability",
+        "yours": "and yours"
+      }
+    },
+    "morning": {
+      "title": "By the time you sit down, the searching is done",
+      "six": "Canopy reads the sources you trust, in the languages they are written in.",
+      "eight": "You open one page. The calls that fit are on top, with the days you have left.",
+      "quarterPast": "You share a call with a colleague and decide together. Then the day belongs to people.",
+      "ask": "“This one is for us. Can you check the budget?”",
+      "answer": "“Yes, I will do it today.”"
+    },
+    "yours": {
+      "title": "One page for the whole morning",
+      "text": "Every NGO sees its own: its calls, its countries, its picture. Choose an example.",
+      "pictureAlt": "The Canopy home page of {{example}}: a greeting, today’s tasks, four numbers and the funding calls with their deadlines"
+    },
+    "answers": {
+      "title": "Five answers make it yours",
+      "text": "Canopy works for any topic and any country, because it starts with five questions. You can change every answer later.",
+      "questions": {
+        "country": "Where do you work?",
+        "theme": "What do you work on?",
+        "amount": "How much do you need?",
+        "who": "Who are you?",
+        "time": "How long do you need to apply?"
+      }
+    },
+    "leaves": {
+      "title": "Five leaves tell you if a call fits",
+      "text": "You set the five criteria. Canopy finds the passage and shows it to you. When a call leaves something out, only the veins of that leaf remain, because no information is better than false information.",
+      "legend": "What the leaves mean",
+      "names": {
+        "fit": "Fits",
+        "check": "Check this",
+        "unknown": "Not stated",
+        "nofit": "Does not fit"
+      },
+      "twigAlt": "A branch with five green leaves. All five criteria fit."
+    },
+    "news": {
+      "title": "Know by breakfast what happened where you work",
+      "text": "Canopy follows local news, ministries and weather services in your countries. When a story matches an open call, you see both together.",
+      "note": "The stories are examples.",
+      "fits": "One open call fits"
+    },
+    "fence": {
+      "title": "What is private stays behind your fence",
+      "text": "News and funding calls are public. Your reports and emails are not. They are made to stay on your own server and never reach Canopy.",
+      "pictureAlt": "Illustration: letters tied with string lie on a wooden table beside a storm lantern and a cup of coffee. A reed fence stands behind them.",
+      "canopy": "Canopy",
+      "canopyText": "News and funding calls",
+      "own": "Your own server",
+      "ownText": "Reports and emails"
+    },
+    "faq": {
+      "title": "Good to know",
+      "items": {
+        "today": {
+          "question": "Can we use it today?",
+          "answer": "You can look around and try everything, with made-up examples. Real funding calls and news come next."
+        },
+        "topic": {
+          "question": "Does it work for our topic?",
+          "answer": "Yes. The criteria are yours. Canopy has no list of allowed topics."
+        },
+        "country": {
+          "question": "Does it work in our country?",
+          "answer": "Yes. You choose the countries, and which sources Canopy reads."
+        },
+        "languages": {
+          "question": "Which languages does it speak?",
+          "answer": "English, German and French. You can switch at any time."
+        },
+        "start": {
+          "question": "What do we need to start?",
+          "answer": "The name of your NGO and five answers. You can change every answer later."
+        },
+        "trust": {
+          "question": "Can we trust the ratings?",
+          "answer": "You can check them. Every rating links to its passage in the call. If a call does not say something, Canopy says so."
+        }
+      }
+    },
+    "end": {
+      "title": "There is room under the tree",
+      "text": "Volunteers of the TUM Social AI Club are building Canopy. Burundi Kids e.V. is the first NGO with a seat. The next one is yours.",
+      "join": "Bring your NGO",
+      "build": "Build with us",
+      "pictureAlt": "Illustration: the same tree in the evening. The neighbours sit together by lantern light, and an empty stool waits in front."
+    },
+    "pictures": "The pictures are 3D illustrations made with code. The example NGOs, calls and news are made up."
   }
 }

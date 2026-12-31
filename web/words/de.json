@@ -295,6 +295,7 @@
     "tryAgain": "Noch einmal versuchen"
   },
   "login": {
+    "demo": "Das ist eine Demo. Lassen Sie beide Felder leer und drücken Sie auf Anmelden.",
     "title": "Schön, dass Sie da sind",
     "help": "Der Morgen Ihrer NGO ist fertig.",
     "email": "E-Mail",
@@ -365,5 +366,142 @@
     "village-animals": "Ein Dorf unter einem großen Baum mit Menschen und ihren Tieren",
     "savanna": "Ein Stück Savanne mit Tieren und einer kleinen Klinik",
     "mountains": "Ein Bergdorf mit grünen Terrassen"
+  },
+  "landing": {
+    "nav": {
+      "label": "Hauptmenü",
+      "how": "So funktioniert es",
+      "yours": "Für Ihre NGO",
+      "data": "Ihre Daten",
+      "questions": "Fragen"
+    },
+    "hero": {
+      "title": "Mehr Zeit\nfür Menschen",
+      "text": "Canopy findet die Ausschreibungen, die zu Ihrer NGO passen, und die Nachrichten, die zählen, jeden Morgen auf einer Seite. Das ist eine erste Version. Schauen Sie sich um, alle Beispiele sind erfunden.",
+      "join": "NGO anmelden",
+      "look": "Hineinschauen",
+      "seat": "Dieser Platz ist frei",
+      "pictureAlt": "Illustration: Nachbarn jeden Alters sitzen bei Sonnenaufgang im Kreis unter einem großen alten Baum über einem See. Eine Frau mit einem Korb auf dem Kopf kommt dazu. Ein Hocker ist noch frei."
+    },
+    "example": {
+      "label": "Ein Beispiel für",
+      "names": {
+        "schools": "Schulen",
+        "animals": "Tiere",
+        "water": "Wasser"
+      },
+      "of": {
+        "schools": "einer Schul-NGO in Burundi",
+        "animals": "einer Tier-NGO in Kenia, Tansania und Malawi",
+        "water": "einer Wasser-NGO in Nepal"
+      },
+      "daysLeft": "noch {{count}} Tage"
+    },
+    "any": {
+      "title": "Jedes Thema. Jedes Land.",
+      "text": "Canopy weiß nicht, was einer NGO wichtig sein soll. Das sagen Sie.",
+      "causes": {
+        "education": "Bildung",
+        "health": "Gesundheit",
+        "animals": "Tiere",
+        "water": "Wasser",
+        "climate": "Klima",
+        "food": "Ernährung",
+        "women": "Frauenrechte",
+        "refugees": "Geflüchtete",
+        "culture": "Kultur",
+        "nature": "Natur",
+        "disability": "Inklusion",
+        "yours": "und Ihres"
+      }
+    },
+    "morning": {
+      "title": "Wenn Sie sich hinsetzen, ist die Suche schon fertig",
+      "six": "Canopy liest die Quellen, denen Sie vertrauen, in der Sprache, in der sie geschrieben sind.",
+      "eight": "Sie öffnen eine Seite. Oben steht, was passt, und wie viele Tage noch bleiben.",
+      "quarterPast": "Sie teilen eine Ausschreibung und entscheiden gemeinsam. Danach gehört der Tag den Menschen.",
+      "ask": "„Die ist etwas für uns. Kannst du die Kosten prüfen?“",
+      "answer": "„Ja, mache ich heute.“"
+    },
+    "yours": {
+      "title": "Eine Seite für den ganzen Morgen",
+      "text": "Jede NGO sieht ihre eigene: ihre Ausschreibungen, ihre Länder, ihr Bild. Wählen Sie ein Beispiel.",
+      "pictureAlt": "Die Canopy-Startseite {{example}}: Begrüßung, Aufgaben für heute, vier Zahlen und die Ausschreibungen mit ihren Fristen"
+    },
+    "answers": {
+      "title": "Fünf Antworten, und es ist Ihres",
+      "text": "Canopy passt zu jedem Thema und jedem Land, weil es mit fünf Fragen beginnt. Jede Antwort können Sie später ändern.",
+      "questions": {
+        "country": "Wo arbeiten Sie?",
+        "theme": "Woran arbeiten Sie?",
+        "amount": "Wie viel brauchen Sie?",
+        "who": "Wer sind Sie?",
+        "time": "Wie lange brauchen Sie für einen Antrag?"
+      }
+    },
+    "leaves": {
+      "title": "Fünf Blätter zeigen, ob eine Ausschreibung passt",
+      "text": "Sie legen die fünf Kriterien fest. Canopy findet die Stelle im Text und zeigt sie Ihnen. Fehlt eine Angabe, bleiben von dem Blatt nur die Adern, denn keine Information ist besser als eine falsche.",
+      "legend": "Was die Blätter bedeuten",
+      "names": {
+        "fit": "Passt",
+        "check": "Bitte prüfen",
+        "unknown": "Nicht angegeben",
+        "nofit": "Passt nicht"
+      },
+      "twigAlt": "Ein Zweig mit fünf grünen Blättern. Alle fünf Kriterien passen."
+    },
+    "news": {
+      "title": "Schon beim Frühstück wissen, was bei Ihnen vor Ort passiert ist",
+      "text": "Canopy verfolgt Lokalnachrichten, Ministerien und Wetterdienste in Ihren Ländern. Passt eine Meldung zu einer offenen Ausschreibung, sehen Sie beides zusammen.",
+      "note": "Die Meldungen sind Beispiele.",
+      "fits": "Eine Ausschreibung passt"
+    },
+    "fence": {
+      "title": "Was privat ist, bleibt hinter Ihrem Zaun",
+      "text": "Nachrichten und Ausschreibungen sind öffentlich. Ihre Berichte und E-Mails sind es nicht. Sie sollen auf Ihrem eigenen Server bleiben und Canopy nie erreichen.",
+      "pictureAlt": "Illustration: Mit Schnur gebundene Briefe liegen auf einem Holztisch neben einer Sturmlaterne und einer Tasse Kaffee. Dahinter steht ein Schilfzaun.",
+      "canopy": "Canopy",
+      "canopyText": "Nachrichten und Ausschreibungen",
+      "own": "Ihr eigener Server",
+      "ownText": "Berichte und E-Mails"
+    },
+    "faq": {
+      "title": "Gut zu wissen",
+      "items": {
+        "today": {
+          "question": "Können wir es heute schon nutzen?",
+          "answer": "Sie können sich umsehen und alles ausprobieren, mit erfundenen Beispielen. Echte Ausschreibungen und Nachrichten kommen als Nächstes."
+        },
+        "topic": {
+          "question": "Funktioniert es für unser Thema?",
+          "answer": "Ja. Die Kriterien legen Sie fest. Canopy hat keine Liste erlaubter Themen."
+        },
+        "country": {
+          "question": "Funktioniert es in unserem Land?",
+          "answer": "Ja. Sie wählen die Länder und welche Quellen Canopy liest."
+        },
+        "languages": {
+          "question": "Welche Sprachen gibt es?",
+          "answer": "Englisch, Deutsch und Französisch. Sie können jederzeit wechseln."
+        },
+        "start": {
+          "question": "Was brauchen wir zum Start?",
+          "answer": "Den Namen Ihrer NGO und fünf Antworten. Jede Antwort können Sie später ändern."
+        },
+        "trust": {
+          "question": "Können wir den Bewertungen trauen?",
+          "answer": "Sie können sie prüfen. Jede Bewertung führt zur Stelle im Text. Steht etwas nicht darin, sagt Canopy das."
+        }
+      }
+    },
+    "end": {
+      "title": "Unter dem Baum ist Platz",
+      "text": "Freiwillige des TUM Social AI Club bauen Canopy. Burundi Kids e. V. ist die erste NGO mit einem Platz. Der nächste ist Ihrer.",
+      "join": "NGO anmelden",
+      "build": "Mitbauen",
+      "pictureAlt": "Illustration: derselbe Baum am Abend. Die Nachbarn sitzen im Laternenlicht zusammen, vorn wartet ein leerer Hocker."
+    },
+    "pictures": "Die Bilder sind mit Code gebaute 3D-Illustrationen. Beispiel-NGOs, Ausschreibungen und Meldungen sind erfunden."
   }
 }

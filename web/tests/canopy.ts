@@ -47,7 +47,7 @@ export const test = plainTest.extend<{ cleanConsole: void; ownApi: string }>({
 
 export const MORNING = new Date("2027-01-11T08:10:00"); // the finished pages say "Good morning"
 
-export async function logIn(page: Page, path = "/") {
+export async function logIn(page: Page, path = "/log-in") {
   await page.goto(path);
   await page.getByRole("button", { name: "Log in" }).click();
   await expect(page.locator(".ngb")).toBeVisible();
@@ -86,7 +86,7 @@ export async function sameMarkup(app: Page, finished: string, parts: string[]) {
 /** Logs in with a language and an NGO that this person chose before */
 export async function startAt(page: Page, path: string, lang: string, org: string) {
   await page.addInitScript(([chosen, ngo]) => { localStorage.setItem("canopy.language", chosen); localStorage.setItem("canopy.org", ngo); }, [lang, org]);
-  await page.goto(path);
+  await page.goto(path === "/" ? "/log-in" : path);
   await page.locator("form button[type=submit]").click();
 }
 

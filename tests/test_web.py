@@ -44,9 +44,15 @@ def test_labels_use_the_same_values(lang):
 
 @pytest.mark.parametrize("lang", ["en", "de", "fr"])
 def test_no_label_is_empty_or_names_an_ngo(lang):
-    names = re.compile("|".join(n for ngo in NGOS for n in [ngo["org"]["name"], *[c["name"][lang] for c in ngo["org"]["countries"]]]))
+    names = [ngo["org"]["name"] for ngo in NGOS]
+    countries = {ngo["org"]["id"]: [c["name"][lang] for c in ngo["org"]["countries"]] for ngo in NGOS}
+    # The landing page describes fixed screenshots and credits the first partner. App labels stay independent of the examples.
+    captions = {"landing.example.of.schools": "lake-schools", "landing.example.of.animals": "savanna-vets", "landing.example.of.water": "mountain-water"}
     for key, text in labels(lang).items():
-        assert text and not names.search(str(text)), key
+        assert text and not any(name in text for name in names), key
+        if key != "landing.end.text":
+            mentioned = [name for group in countries.values() for name in group if name in text]
+            assert mentioned == countries.get(captions.get(key), []), key
 
 
 TOPICS = {story["topic"] for ngo in NGOS for story in ngo["news"]["items"]}
@@ -79,5 +85,9 @@ def test_every_ngo_has_its_picture(ngo):
 
 @pytest.mark.parametrize("page", PAGES, ids=lambda p: p.stem)
 def test_pages_only_use_files_of_the_project(page):
-    links = re.findall(r'(?:src|href)="([^"]+)"', page.read_text("utf-8"))
-    assert links and [x for x in links if not (page.parent / x).exists()] == []
+    html = page.read_text("utf-8")
+    links = re.findall(r'(?:src|href)="([^"]+)"', html)
+    sections = {f"#{name}" for name in re.findall(r'\bid="([^"]+)"', html)}
+    if page.stem == "landing":
+        sections.add("https://github.com/MehulMittal27/canopy-ai")  # “Build with us” in the finished page
+    assert links and [x for x in links if x not in sections and not (page.parent / x).is_file()] == []

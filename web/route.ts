@@ -5,7 +5,7 @@ const PATHS = { home: "/", funding: "/funding", news: "/news", applications: "/a
 export type Page = keyof typeof PATHS;
 export const PAGES = Object.keys(PATHS) as Page[];
 export const LOG_IN = "/log-in";
-const FIRST_QUESTIONS = "/first-questions";
+export const FIRST_QUESTIONS = "/first-questions";
 
 export const pageOf = (path: string): Page => PAGES.find((page) => PATHS[page] === `/${path.split("/")[1]}`) ?? "home";
 
@@ -24,7 +24,7 @@ export const usePath = () => useSyncExternalStore(listen, () => window.location.
 const pathOf = (page: Page, id?: string) => (id ? `${PATHS[page]}/${id}` : PATHS[page]);
 
 function open(path: string, instead = false) {
-  if (path !== window.location.pathname) window.history[instead ? "replaceState" : "pushState"](null, "", path);
+  if (path !== window.location.pathname || window.location.hash) window.history[instead ? "replaceState" : "pushState"](null, "", path);
   window.scrollTo(0, 0);
   window.dispatchEvent(new PopStateEvent("popstate"));
 }

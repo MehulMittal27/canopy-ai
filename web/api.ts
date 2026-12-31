@@ -19,9 +19,11 @@ function visitorId() {
 }
 
 /** Without `org` for a person who has no NGO yet: then only the two addresses of the first questions answer */
-export function canopy(options: { host: string; org?: string; lang: Lang; token?: () => Promise<string>; onGone?: (id: string) => void }) {
+export function canopy(options: { host: string; org?: string; lang: Lang; token?: () => Promise<string>; onGone?: (id: string) => void; readOnlyExample?: boolean }) {
   async function ask<T>(method: string, path: string, body?: unknown, org = options.org): Promise<T> {
-    const headers: Record<string, string> = { "Accept-Language": options.lang, "X-Visitor-Id": visitorId() };
+    const headers: Record<string, string> = { "Accept-Language": options.lang };
+    // Without a visitor ID the API shows the original examples, not changes someone made in the demo.
+    if (!options.readOnlyExample) headers["X-Visitor-Id"] = visitorId();
     if (org) headers["X-Org"] = org;
     if (options.token) headers.Authorization = `Bearer ${await options.token()}`;
     if (body !== undefined) headers["Content-Type"] = "application/json";

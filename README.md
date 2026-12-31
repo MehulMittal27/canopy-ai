@@ -54,16 +54,16 @@ Burundi Kids is the first NGO, not the only one. The same pages also fit an NGO 
 
 ## Where we are
 
-The design is finished, and an API with example data answers for every page. The web app has the log in page, the five first questions that bring a new NGO in, the home page with nine cards that every person arranges, the funding list, the news on a map, the applications and the settings of the NGO, in three languages. Open a call to see the passages behind its ratings, save it, share it or write a team note. The log in is only a stub that lets everybody in. Burundi Kids will test the home page first. The version from the hackathon is kept in `prototype/`.
+The design is finished, and an API with example data answers for every page. The web app has the public landing page, the log in page, the five first questions that bring a new NGO in, the home page with nine cards that every person arranges, the funding list, the news on a map, the applications and the settings of the NGO, in three languages. Open a call to see the passages behind its ratings, save it, share it or write a team note. The log in is only a stub that lets everybody in. Burundi Kids will test the home page first. The version from the hackathon is kept in `prototype/`.
 
 ## What is in here
 
 | Folder | What it holds |
 | --- | --- |
 | [`api/`](api/README.md) | The API with example data for three made-up NGOs. "Lake Schools" has the same needs as Burundi Kids |
-| [`web/`](web/README.md) | The web app: the log in page, the first questions, the home page, the funding list, one call, the news, the applications and the settings of the NGO, styles, types, labels in three languages, maps and pictures |
+| [`web/`](web/README.md) | The web app: the landing page, the log in page, the first questions, the home page, the funding list, one call, the news, the applications and the settings of the NGO, styles, types, labels in three languages, maps and pictures |
 | [`docs/`](docs/architecture.md) | The [architecture](docs/architecture.md), the [plan for the pages](docs/frontend.md) and [the design](docs/design/README.md), every screen as a picture and as a finished page |
-| `tests/` | 314 tests for the API, the rules, the example data, the labels and the pages |
+| `tests/` | 315 tests for the API, the rules, the example data, the labels and the pages |
 | [`prototype/`](prototype/README.md) | The app from the hackathon, for reference |
 
 ## Start the API
@@ -88,7 +88,7 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:5173 and press **Log in**. The email and the password can stay empty. More is in [`web/README.md`](web/README.md).
+Open http://localhost:5173 to try the three examples on the landing page. Choose **Log in**, leave both fields empty and press **Log in** to open Home. More is in [`web/README.md`](web/README.md).
 
 ## Who builds it
 

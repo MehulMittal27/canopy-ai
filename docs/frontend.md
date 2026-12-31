@@ -6,9 +6,10 @@ Every page loads from its own addresses, and an NGO can change its home page, cr
 
 ```mermaid
 flowchart TD
-  website["Website"] --> login["Log in"]
+  website["Landing page"] --> login["Log in"]
+  website -->|Look inside in the demo| home["Home"]
   website --> start["Bring your NGO:<br/>five questions"]
-  login --> home["Home"]
+  login --> home
   start --> home
   home --> funding["Funding"]
   home --> news["News"]
