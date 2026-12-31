@@ -2,6 +2,7 @@
 import itertools
 import json
 from pathlib import Path
+from uuid import uuid4
 
 import pytest
 from fastapi.testclient import TestClient
@@ -11,7 +12,8 @@ from api import store
 from api.main import app
 from api.models import AmountRange
 
-client = TestClient(app)
+VISITOR = uuid4()
+client = TestClient(app, headers={"X-Visitor-Id": str(VISITOR)})
 ORGS, LANGS = ("lake-schools", "savanna-vets", "mountain-water"), ("en", "de", "fr")
 GETS = [r.path for r in app.routes if getattr(r, "methods", None) and "GET" in r.methods and r.path.startswith("/v1")]
 
@@ -19,6 +21,8 @@ GETS = [r.path for r in app.routes if getattr(r, "methods", None) and "GET" in r
 @pytest.fixture(autouse=True)
 def fresh():
     store.reset()
+    with store.visit(VISITOR):
+        yield
 
 
 def ask(path, org="lake-schools", lang="en", method="GET", **kw):
@@ -363,6 +367,57 @@ def test_one_ngo_never_sees_another():
     ask("/v1/calls/c1", method="PATCH", json={"step": "deciding"})
     assert ask("/v1/calls/c1", "mountain-water").json()["step"] is None
     assert ask("/v1/org", "somebody-else").status_code == 404
+
+
+# Public demo: a visitor sees only their own changes, even with the same X-Org and call ids.
+def test_two_visitors_have_independent_examples():
+    other = TestClient(app, headers={"X-Visitor-Id": str(uuid4())})
+    original = TestClient(app)
+    before = {path: original.get(path).json() for path in (
+        "/v1/org", "/v1/org/invitations", "/v1/calls/c1", "/v1/calls/c1/notes", "/v1/me/home", "/v1/applications",
+    )}
+    client.post("/v1/org/invitations", json={"email": "ana@example.org"}).raise_for_status()
+    client.post("/v1/calls/c1/notes", json={"text": "Check on Friday"}).raise_for_status()
+    client.patch("/v1/org", json={"picture": "village"}).raise_for_status()
+    client.patch("/v1/calls/c1", json={"step": "sent"}).raise_for_status()
+    client.put("/v1/calls/c1/amount", json={"amount": 45000}).raise_for_status()
+    client.put("/v1/me/layout", json=[{"card": "tasks", "w": 4, "h": 7}]).raise_for_status()
+    created = create().json()["id"]
+    for reader in (other, original):
+        assert reader.get("/v1/org", headers={"X-Org": created}).status_code == 404
+        assert {path: reader.get(path).json() for path in before} == before
+    other.patch("/v1/calls/c1", json={"step": "writing"}).raise_for_status()
+    assert other.post("/v1/orgs", json={**GARDENS, "person": "Sam"}).json()["id"] == created
+    assert ask("/v1/me/home", created).json()["person"]["name"] == "Ana"
+    assert ask("/v1/calls/c1").json()["step"] == "sent"
+    assert ask("/v1/applications").json()["items"][0]["amount"] == 45000
+    assert ask("/v1/me/home").json()["picture"] == "village"
+    assert ask("/v1/calls/c1/notes").json()["items"][0]["text"] == "Check on Friday"
+    invitations = ask("/v1/org/invitations")
+    assert invitations.json()["items"][0]["email"] == "ana@example.org"
+    assert "no-store" in invitations.headers["cache-control"]
+
+
+def test_anonymous_demo_is_read_only():
+    reader = TestClient(app)
+    for method, path, body in [("PATCH", "/v1/org", {"picture": "village"}), ("POST", "/v1/orgs", GARDENS), ("PUT", "/v1/me/layout", [])]:
+        answer = reader.request(method, path, json=body)
+        assert answer.status_code == 403 and "X-Visitor-Id" in answer.json()["detail"]
+    assert reader.get("/v1/org").json()["picture"] == "lake"
+    assert reader.get("/v1/org", headers={"X-Visitor-Id": "not-a-uuid"}).status_code == 422
+
+
+def test_the_201st_visitor_replaces_the_least_recently_used_copy():
+    path = "/v1/org/invitations"
+    older = TestClient(app, headers={"X-Visitor-Id": str(uuid4())})
+    client.post(path, json={"email": "ana@example.org"}).raise_for_status()
+    older.post(path, json={"email": "sam@example.org"}).raise_for_status()
+    for _ in range(198):
+        client.get("/v1/org", headers={"X-Visitor-Id": str(uuid4())}).raise_for_status()
+    assert client.get(path).json()["items"][0]["email"] == "ana@example.org"
+    client.get("/v1/org", headers={"X-Visitor-Id": str(uuid4())}).raise_for_status()
+    assert older.get(path).json()["items"] == []
+    assert client.get(path).json()["items"][0]["email"] == "ana@example.org"
 
 
 def test_openapi_file_is_up_to_date():

@@ -19,10 +19,11 @@ export function currentSessionStub(): Session | undefined {
   return orgs.length ? { orgs } : undefined;
 }
 
+const examples = (import.meta.env.VITE_STUB_ORGS ?? "").split(",").filter(Boolean);
+
 export function logInStub() {
-  const orgs = (import.meta.env.VITE_STUB_ORGS ?? "").split(",").filter(Boolean);
-  if (!orgs.length) throw new Error("VITE_STUB_ORGS is empty. Copy web/.env.example to web/.env and start the app again.");
-  write(sessionStorage, KEY, [...orgs, ...read(localStorage, CREATED)]);
+  if (!examples.length) throw new Error("VITE_STUB_ORGS is empty. Copy web/.env.example to web/.env and start the app again.");
+  write(sessionStorage, KEY, [...examples, ...read(localStorage, CREATED)]);
   return currentSessionStub();
 }
 
@@ -34,7 +35,9 @@ export function joinStub(id: string) {
 
 /** The example API forgets the created NGOs when it starts again. Then they leave the session. Says no for any other NGO. */
 export function leaveStub(gone: string) {
-  if (!read(localStorage, CREATED).includes(gone)) return false;
+  // Another tab may already have removed the NGO from local storage.
+  if (examples.includes(gone)) return false;
+  if (!read(localStorage, CREATED).includes(gone) && !read(sessionStorage, KEY).includes(gone)) return false;
   for (const [kept, key] of [[sessionStorage, KEY], [localStorage, CREATED]] as const) write(kept, key, read(kept, key).filter((id) => id !== gone));
   return true;
 }

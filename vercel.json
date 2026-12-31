@@ -4,7 +4,7 @@
     "web": {
       "root": "web",
       "framework": "vite",
-      "buildCommand": "VITE_API= VITE_STUB_ORGS=lake-schools,savanna-vets,mountain-water npm run build",
+      "buildCommand": "VITE_DEMO=true VITE_API= VITE_STUB_ORGS=lake-schools,savanna-vets,mountain-water npm run build",
       "rewrites": [
         { "source": "/(.*)", "destination": "/index.html" }
       ]

@@ -1,7 +1,7 @@
 /* What the page "Our NGO" promises (docs/design/pages/our-ngo-look.html and the four after it): five tabs, and everything a person changes there
    is saved, for every NGO, in three languages, with and without a mouse. */
 import type { Page } from "@playwright/test";
-import { askApi, chooseNgo, collisions, expect, LANGS, logIn, NGOS, plainTest, sameMarkup, startAt, test, WIDTHS, WORDS } from "./canopy";
+import { askApi, chooseNgo, collisions, expect, LANGS, logIn, NGOS, plainTest, sameMarkup, startAt, test, VISITOR, WIDTHS, WORDS } from "./canopy";
 
 const TABS = ["look", "criteria", "sources", "team", "server"] as const;
 const tab = (page: Page, name: string) => page.getByRole("tab", { name, exact: true });
@@ -172,7 +172,7 @@ test("other pages lead to the tab they speak of, and another NGO opens on the sa
 /* api/README.md, "A new NGO": the first layout leaves out numbers. Nobody has drawn a map of Peru. */
 test("an NGO that was just created can open every page", async ({ page, ownApi }) => {
   const answers = { name: "River Gardens", person: "Ana", countries: [{ code: "PE", name: "Peru" }], theme: "Water, food", amount: { max: 50000, currency: "CHF" }, who: "Swiss association", time: { min_days: 28 } };
-  const created = await (await fetch(`${ownApi}/v1/orgs`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(answers) })).json();
+  const created = await (await fetch(`${ownApi}/v1/orgs`, { method: "POST", headers: { ...VISITOR, "Content-Type": "application/json" }, body: JSON.stringify(answers) })).json();
   await page.addInitScript((id) => { localStorage.setItem("canopy.createdOrgsStub", id); localStorage.setItem("canopy.org", id); }, created.id);
   await logIn(page);
   await expect(page.locator(".ngb")).toContainText("River Gardens");

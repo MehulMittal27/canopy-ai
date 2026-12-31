@@ -10,14 +10,23 @@ export class ApiError extends Error {
   }
 }
 
+function visitorId() {
+  const key = "canopy.visitor", kept = localStorage.getItem(key);
+  if (kept) return kept;
+  const id = crypto.randomUUID();
+  localStorage.setItem(key, id);
+  return id;
+}
+
 /** Without `org` for a person who has no NGO yet: then only the two addresses of the first questions answer */
-export function canopy(options: { host: string; org?: string; lang: Lang; token?: () => Promise<string> }) {
-  async function ask<T>(method: string, path: string, body?: unknown): Promise<T> {
-    const headers: Record<string, string> = { "Accept-Language": options.lang };
-    if (options.org) headers["X-Org"] = options.org;
+export function canopy(options: { host: string; org?: string; lang: Lang; token?: () => Promise<string>; onGone?: (id: string) => void }) {
+  async function ask<T>(method: string, path: string, body?: unknown, org = options.org): Promise<T> {
+    const headers: Record<string, string> = { "Accept-Language": options.lang, "X-Visitor-Id": visitorId() };
+    if (org) headers["X-Org"] = org;
     if (options.token) headers.Authorization = `Bearer ${await options.token()}`;
     if (body !== undefined) headers["Content-Type"] = "application/json";
     const answer = await fetch(options.host + path, { method, headers, body: body === undefined ? undefined : JSON.stringify(body) });
+    if (org && answer.headers.has("X-Org-Missing")) options.onGone?.(org);
     if (!answer.ok) throw new ApiError(answer.status, (await answer.json().catch(() => ({ detail: answer.statusText }))).detail);
     return answer.json() as Promise<T>;
   }
@@ -45,7 +54,7 @@ export function canopy(options: { host: string; org?: string; lang: Lang; token?
     // a new NGO
     firstQuestions: () => get<FirstQuestions>("/v1/first-questions"),
     createOrg: (answers: OrgIn) => ask<Org>("POST", "/v1/orgs", answers),
-    correctOrg: (id: string, answers: OrgIn) => ask<Org>("PUT", `/v1/orgs/${id}`, answers),
+    correctOrg: (id: string, answers: OrgIn) => ask<Org>("PUT", `/v1/orgs/${id}`, answers, id),
     // changes
     saveLayout: (cards: LayoutCard[]) => ask<LayoutCard[]>("PUT", "/v1/me/layout", cards),
     resetLayout: () => ask<LayoutCard[]>("PUT", "/v1/me/layout", []), // the next home() brings the cards every person starts with

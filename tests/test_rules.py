@@ -42,8 +42,8 @@ def test_missing_information_is_never_a_fit():
 @pytest.mark.parametrize("org", store.orgs())
 def test_example_data_follows_the_rules(org):
     store.reset()
-    today, limit = store.today(org), store._db[org]["org"]["criteria"]
-    for c in store._db[org]["calls"]["items"]:
+    today, limit = store.today(org), store.records(org)["org"]["criteria"]
+    for c in store.records(org)["calls"]["items"]:
         end = date.fromisoformat(c["deadline"]) if c["deadline"] else None
         a = c["amount"] or {"min": None, "max": None}
         assert c["criteria"]["time"] == rules.rate_time(end, today, limit["time"]["min_days"]), c["id"]

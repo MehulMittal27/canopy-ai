@@ -12,8 +12,10 @@ export const LANGS = ["en", "de", "fr"] as const;
 export const WORDS = Object.fromEntries(LANGS.map((lang) => [lang, json(`web/words/${lang}.json`)]));
 export const NGOS = ["lake-schools", "savanna-vets", "mountain-water"].map((id) => json(`api/data/${id}.json`));
 const SHARED_API = "http://localhost:8000";
+// Direct setup and checks on the private test server must use the same copy as its page.
+export const VISITOR = { "X-Visitor-Id": crypto.randomUUID() };
 
-/* cleanConsole is in every test. ownApi is for a test that changes something: the API that all tests share keeps every change in its memory. */
+/* Tests that prepare data directly need their own server so a previous test cannot change their starting state. */
 export const test = plainTest.extend<{ cleanConsole: void; ownApi: string }>({
   cleanConsole: [async ({ page }, use) => {
     const said: string[] = [];
@@ -34,6 +36,7 @@ export const test = plainTest.extend<{ cleanConsole: void; ownApi: string }>({
           if (url) found(url);
         });
       });
+      await page.addInitScript((id) => localStorage.setItem("canopy.visitor", id), VISITOR["X-Visitor-Id"]);
       await page.route(`${SHARED_API}/**`, (route) => route.continue({ url: route.request().url().replace(SHARED_API, host) }));
       await use(host);
     } finally {
@@ -56,7 +59,7 @@ export const chooseNgo = async (page: Page, name: string) => {
 };
 
 /** What the API that all tests share says about one NGO */
-export const askApi = async (org: string, path: string, host = SHARED_API, lang = "en") => (await fetch(host + path, { headers: { "X-Org": org, "Accept-Language": lang } })).json();
+export const askApi = async (org: string, path: string, host = SHARED_API, lang = "en") => (await fetch(host + path, { headers: { ...VISITOR, "X-Org": org, "Accept-Language": lang } })).json();
 
 /* The tags, classes, names and texts of a part of a page. Left out: what a person typed, and the folder of a picture. */
 const markup = (page: Page, part: string) => page.locator(part).evaluate((top) => {
