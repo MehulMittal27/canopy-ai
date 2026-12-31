@@ -46,9 +46,14 @@ def today(org: str) -> date:
 
 
 # ---------- a new NGO ----------
-def add_org(answers: dict, lang: str) -> str:
-    """Keeps an empty NGO with one person, and gives back its id."""
-    org, now = _new_id(answers["name"]), today(next(iter(_example)))
+def is_new(org: str) -> bool:
+    """Its first answers can still be corrected. In the example that is every NGO a person created, a real backend says no from the first morning on."""
+    return org in _db and org not in _example
+
+
+def add_org(answers: dict, lang: str, org: str | None = None) -> str:
+    """Keeps an empty NGO with one person, and gives back its id. With an id it starts that NGO again."""
+    org, now = org or _new_id(answers["name"]), today(next(iter(_example)))
     person, quarter = {"id": _slug(answers["person"]) or "admin", "name": answers["person"]}, now.year * 4 + (now.month - 1) // 3
     _db[org] = {
         "org": {

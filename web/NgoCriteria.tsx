@@ -43,16 +43,16 @@ function Row({ criterion, ...props }: TabProps & { criterion: Criterion }) {
 }
 
 function Change({ criterion, name, api, words: { t, currency }, org: { criteria }, onChange, onClose }: TabProps & { criterion: Criterion; name: string; onClose: () => void }) {
-  const { amount, time } = criteria;
-  const [typed, setTyped] = useState<string[]>(() => (criterion === "amount" ? [String(amount.min ?? ""), String(amount.max)] : [criterion === "time" ? String(time.min_days) : criteria[criterion]]));
+  const { amount, time } = criteria, digits = Math.max(8, ...[amount.min, amount.max].map((value) => String(value ?? "").length)); // some currencies need more
+  const [typed, setTyped] = useState<string[]>(() => (criterion === "amount" ? [amount.min, amount.max].map((value) => String(value ?? "")) : [criterion === "time" ? String(time.min_days) : criteria[criterion]]));
   const [state, setState] = useState<"saving" | "failed" | "order">();
   const [first, second] = typed.map((text) => text.trim());
-  const ready = state !== "saving" && (criterion === "amount" ? Number(second) > 0 : first !== "");
+  const ready = state !== "saving" && (criterion === "amount" ? Number(first) > 0 || Number(second) > 0 : first !== "");
   const save = async (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (!ready) return;
-    if (criterion === "amount" && Number(first) > Number(second)) return setState("order");
-    const change: CriteriaPatch = criterion === "amount" ? { amount: { min: first ? Number(first) : null, max: Number(second) } }
+    if (criterion === "amount" && second && Number(first) > Number(second)) return setState("order");
+    const change: CriteriaPatch = criterion === "amount" ? { amount: { min: first ? Number(first) : null, max: second ? Number(second) : null } }
       : criterion === "time" ? { time: { min_days: Number(first) } } : { [criterion]: first };
     setState("saving");
     try {
@@ -71,9 +71,9 @@ function Change({ criterion, name, api, words: { t, currency }, org: { criteria 
       <div>
         {criterion === "amount" ? (
           <div className="cv" style={{ marginTop: 0 }}>
-            {number(0, t("ngo.smallestAmount"), currency(amount.currency, "narrowSymbol"), 8)}
+            {number(0, t("ngo.smallestAmount"), currency(amount.currency, "narrowSymbol"), digits)}
             <span>{t("ngo.amountTo")}</span>
-            {number(1, t("ngo.largestAmount"), currency(amount.currency, "narrowSymbol"), 8)}
+            {number(1, t("ngo.largestAmount"), currency(amount.currency, "narrowSymbol"), digits)}
           </div>
         ) : criterion === "time" ? <div className="cv" style={{ marginTop: 0 }}>{number(0, t("start.time.title"), t("ngo.days", { count: Number(first) }), 3)}</div>
           : <div className="addn" style={{ marginTop: 0 }}><input aria-label={name} autoFocus maxLength={200} value={typed[0]} onChange={(e) => type(0, e.target.value)} /></div>}

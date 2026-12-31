@@ -44,11 +44,12 @@ for (const { org, home, tasks, news, rate, letter, node } of NGOS) {
     await page.locator("#card-rate input").fill("1000");
     await expect(page.locator("#card-rate .cv > span")).toHaveText(`= ${(1000 * rate.value).toLocaleString("en")} ${rate.quote}`);
     await expect(page.locator("#card-node .on1")).toHaveText(node.connected ? "Connected" : "Not connected yet");
+    await expect(page.locator("#card-node .go")).toHaveAccessibleName("Your own server"); // the page it leads to
     await expect(page.locator("#card-letter .sheet li")).toHaveText(letter.points.map((p: { en: string }) => p.en));
   });
 }
 
-/* The texts are typed from the picture docs/design/home-other-ngo.webp. */
+/* The texts are typed from the picture docs/design/home-other-ngo.webp. Only the percentage is newer: 100,000 granted of 183,000 asked for, and 25,000 of that still waits. */
 test("the cards speak German, with German numbers, dates and amounts", async ({ page }) => {
   await page.clock.setFixedTime(MORNING);
   await logIn(page);
@@ -63,7 +64,7 @@ test("the cards speak German, with German numbers, dates and amounts", async ({ 
     "Stiftung Gemeinsinn Süd, bis 50.000 €", "Stiftung Vierfeld, Betrag nicht angegeben", "Stiftung Kieselweg, 10.000 bis 15.000 €"]);
   await expect.poll(() => lines("#card-calls .way small")).toEqual(["20. Jan.", "1. Feb.", "12. Feb.", "5. März", "12. März"]);
   await expect.poll(() => lines("#card-rate .cv")).toEqual(["€ = 82.150 NPR"]);
-  await expect.poll(() => lines("#card-money .big")).toEqual(["55 %"]);
+  await expect.poll(() => lines("#card-money .big")).toEqual(["63 %"]);
   await expect.poll(() => lines("#card-letter .hd p")).toEqual(["Entwurf für Freitag, 15. Januar"]);
 });
 

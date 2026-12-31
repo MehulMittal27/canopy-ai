@@ -120,6 +120,7 @@
   "amount": {
     "range": "{{min}} bis {{max}}",
     "upTo": "bis {{max}}",
+    "moreThan": "mehr als {{min}}",
     "notStated": "Betrag nicht angegeben"
   },
   "ago": {
@@ -160,10 +161,8 @@
     "done_one": "{{count}} Bericht diese Woche übersetzt.",
     "done_other": "{{count}} Berichte diese Woche übersetzt.",
     "help": "Berichte und E-Mails verlassen ihn nie.",
-    "open": "Eigenen Server öffnen",
     "notConnected": "Noch nicht verbunden",
-    "notConnectedHelp": "Dort Berichte übersetzen. Nichts verlässt Ihren Server.",
-    "whatIsNeeded": "Was dafür nötig ist"
+    "notConnectedHelp": "Dort Berichte übersetzen. Nichts verlässt Ihren Server."
   },
   "money": {
     "title": "Beantragt und bewilligt",
@@ -301,54 +300,50 @@
     "back": "Zurück",
     "next": "Weiter",
     "finish": "Zu meiner Übersicht",
+    "ngoName": "Wie heißt Ihre NGO?",
+    "firstName": "Wie ist Ihr Vorname?",
     "country": {
       "title": "Wo arbeiten Sie?",
-      "help": "Wählen Sie ein Land oder viele."
+      "help": "Wählen Sie ein Land oder viele.",
+      "more": "Weitere Länder",
+      "find": "Name des Landes",
+      "none": "Es gibt kein Land mit diesem Namen."
     },
     "theme": {
       "title": "Woran arbeiten Sie?",
       "help": "Wählen Sie, was Ihnen am wichtigsten ist.",
-      "options": [
-        "Schulen",
-        "Gesundheit",
-        "Wasser",
-        "Tiere",
-        "Ernährung",
-        "Klima",
-        "Frauenrechte",
-        "Geflüchtete"
-      ]
+      "options": {
+        "schools": "Schulen",
+        "health": "Gesundheit",
+        "water": "Wasser",
+        "animals": "Tiere",
+        "food": "Ernährung",
+        "climate": "Klima",
+        "women": "Frauenrechte",
+        "refugees": "Geflüchtete"
+      }
     },
     "amount": {
       "title": "Wie viel brauchen Sie für ein Projekt?",
       "help": "Canopy verschweigt nichts. Was außerhalb liegt, bekommt ein braunes Blatt.",
-      "options": [
-        "bis 10.000\u00a0€",
-        "10.000 bis 50.000\u00a0€",
-        "50.000 bis 100.000\u00a0€",
-        "mehr als 100.000\u00a0€"
-      ]
+      "otherCurrency": "Ihre NGO rechnet in {{currency}}. Bitte prüfen Sie den Betrag noch einmal."
     },
     "who": {
       "title": "Wer sind Sie?",
       "help": "Viele Ausschreibungen gelten nur für bestimmte Organisationen.",
-      "options": [
-        "Deutscher e. V.",
-        "Verein in Österreich",
-        "Verein in der Schweiz",
-        "Verein in Frankreich",
-        "NGO vor Ort"
-      ]
+      "options": {
+        "german_ev": "Deutscher e. V.",
+        "austrian": "Verein in Österreich",
+        "swiss": "Verein in der Schweiz",
+        "french": "Verein in Frankreich",
+        "local": "NGO vor Ort"
+      }
     },
     "time": {
       "title": "Wie lange brauchen Sie für einen Antrag?",
       "help": "Canopy warnt Sie, wenn eine Frist kürzer ist.",
-      "options": [
-        "1 Woche",
-        "2 Wochen",
-        "4 Wochen",
-        "8 Wochen"
-      ]
+      "weeks_one": "{{count}} Woche",
+      "weeks_other": "{{count}} Wochen"
     },
     "ready": {
       "title": "Ihr Platz ist fertig",

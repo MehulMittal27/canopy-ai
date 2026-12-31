@@ -1,6 +1,6 @@
 /* The only file that talks to the backend. A page never calls fetch() itself. */
 import type { Lang } from "./language";
-import type { Application, Call, CallDetail, Home, Invitation, LayoutCard, Letter, Member, Money, News, NodeStatus, Note, Notification, Numbers, Org, OrgPatch, Rate, Source, Task } from "./types";
+import type { Application, Call, CallDetail, FirstQuestions, Home, Invitation, LayoutCard, Letter, Member, Money, News, NodeStatus, Note, Notification, Numbers, Org, OrgIn, OrgPatch, Rate, Source, Task } from "./types";
 
 type List<T> = { items: T[] };
 
@@ -10,9 +10,11 @@ export class ApiError extends Error {
   }
 }
 
-export function canopy(options: { host: string; org: string; lang: Lang; token?: () => Promise<string> }) {
+/** Without `org` for a person who has no NGO yet: then only the two addresses of the first questions answer */
+export function canopy(options: { host: string; org?: string; lang: Lang; token?: () => Promise<string> }) {
   async function ask<T>(method: string, path: string, body?: unknown): Promise<T> {
-    const headers: Record<string, string> = { "X-Org": options.org, "Accept-Language": options.lang };
+    const headers: Record<string, string> = { "Accept-Language": options.lang };
+    if (options.org) headers["X-Org"] = options.org;
     if (options.token) headers.Authorization = `Bearer ${await options.token()}`;
     if (body !== undefined) headers["Content-Type"] = "application/json";
     const answer = await fetch(options.host + path, { method, headers, body: body === undefined ? undefined : JSON.stringify(body) });
@@ -40,6 +42,10 @@ export function canopy(options: { host: string; org: string; lang: Lang; token?:
     invitations: () => get<List<Invitation>>("/v1/org/invitations"),
     sources: () => get<List<Source>>("/v1/org/sources"),
     notifications: () => get<List<Notification>>("/v1/me/notifications"),
+    // a new NGO
+    firstQuestions: () => get<FirstQuestions>("/v1/first-questions"),
+    createOrg: (answers: OrgIn) => ask<Org>("POST", "/v1/orgs", answers),
+    correctOrg: (id: string, answers: OrgIn) => ask<Org>("PUT", `/v1/orgs/${id}`, answers),
     // changes
     saveLayout: (cards: LayoutCard[]) => ask<LayoutCard[]>("PUT", "/v1/me/layout", cards),
     resetLayout: () => ask<LayoutCard[]>("PUT", "/v1/me/layout", []), // the next home() brings the cards every person starts with

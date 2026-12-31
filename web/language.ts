@@ -3,7 +3,7 @@
 import de from "./words/de.json";
 import en from "./words/en.json";
 import fr from "./words/fr.json";
-import type { AmountRange, Passage } from "./types";
+import type { OrgRange, Passage } from "./types";
 
 export type Lang = "en" | "de" | "fr";
 
@@ -18,7 +18,7 @@ export function ownName(lang: Lang) {
 }
 
 /* "tasks.count" is a label, "tasks.cuont" is an error while typing. Labels with _one and _other are asked without the ending. */
-type Names<T, Path extends string = ""> = { [K in keyof T & string]: T[K] extends string ? `${Path}${K extends `${infer Name}_${"one" | "other"}` ? Name : K}` : T[K] extends string[] ? never : Names<T[K], `${Path}${K}.`> }[keyof T & string];
+type Names<T, Path extends string = ""> = { [K in keyof T & string]: T[K] extends string ? `${Path}${K extends `${infer Name}_${"one" | "other"}` ? Name : K}` : Names<T[K], `${Path}${K}.`> }[keyof T & string];
 export type Label = Names<typeof en>;
 
 const DAY = 864e5;
@@ -39,8 +39,11 @@ export function language(lang: Lang) {
   /** The short sign of a currency, or its name in the form for many */
   const currency = (code: string, look: "narrowSymbol" | "name") => new Intl.NumberFormat(LOCALE[lang], { style: "currency", currency: code, currencyDisplay: look }).formatToParts(2).find((part) => part.type === "currency")?.value ?? code;
   const date = (day: string, look: Intl.DateTimeFormatOptions = { day: "numeric", month: "short" }) => new Date(time(day)).toLocaleDateString(LOCALE[lang], { timeZone: "UTC", ...look });
-  const amount = (a: AmountRange | null) => {
+  /** The name of a country, from its two letters */
+  const country = (code: string) => new Intl.DisplayNames(LOCALE[lang], { type: "region" }).of(code) ?? code;
+  const amount = (a: OrgRange | null) => {
     if (!a) return t("amount.notStated");
+    if (a.max === null) return t("amount.moreThan", { min: money(a.min ?? 0, a.currency) });
     const max = money(a.max, a.currency);
     if (!a.min) return t("amount.upTo", { max });
     const min = money(a.min, a.currency), signFirst = !/^\d/.test(min);
@@ -51,7 +54,7 @@ export function language(lang: Lang) {
     const key = `reason.${criterion}.${rating}` as Label;
     return find(key) ? t(key, { days }) : undefined;
   };
-  return { lang, t, ago, number, money, currency, date, amount, reason };
+  return { lang, t, ago, number, money, currency, country, date, amount, reason };
 }
 export type Language = ReturnType<typeof language>;
 

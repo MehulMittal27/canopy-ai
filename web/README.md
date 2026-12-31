@@ -1,6 +1,6 @@
 # The web app
 
-The new web app, made with React, TypeScript and Vite. So far it has the log in page, the frame around every page, the home page with its nine cards, the funding list, the page of one call, the news, the applications and "Our NGO".
+The new web app, made with React, TypeScript and Vite. So far it has the log in page, the five first questions, the frame around every page, the home page with its nine cards, the funding list, the page of one call, the news, the applications and "Our NGO".
 
 ## Start it
 
@@ -24,9 +24,15 @@ Open http://localhost:5173. The API lets only the ports 5173 and 3000 in.
 
 ## The log in is a stub
 
-**There is no real log in yet.** `logInStub.ts` lets everybody in. It never reads, sends or keeps the email and the password. The NGOs of the person come from `VITE_STUB_ORGS` in `.env`. Keycloak replaces this one file later.
+**There is no real log in yet.** `logInStub.ts` lets everybody in. It never reads, sends or keeps the email and the password. The NGOs of the person come from `VITE_STUB_ORGS` in `.env`, together with the ones that were created in this browser. Keycloak replaces this one file later.
 
-These buttons are in the design, but what they open is not built yet, so they are switched off: "New here? Bring your NGO", "Forgot your password?", "Add an NGO", "Read and change" on the Friday letter, and the button on the tab "Own server".
+These buttons are in the design, but what they open is not built yet, so they are switched off: "Forgot your password?" and "Read and change" on the Friday letter. The tab "Own server" has no button until there is something to open.
+
+## The first questions
+
+"New here? Bring your NGO" and "Add an NGO" open them, and they end on the home page of the new NGO. The first page also asks for the name of the NGO and the first name of the person. Somebody who is logged in gives only the name of the NGO. Every question has its own address (`/first-questions/3`), so the way back of the browser leads to the question before. A reload starts again with question 1.
+
+The amounts are in the currency of the NGO. Only question 4 says who the NGO is. If that changes the currency, question 3 comes once more with the new amounts. The NGO is created after question 5. A person who goes back from the last page corrects the same NGO.
 
 ## One call
 
@@ -40,7 +46,7 @@ The list and the map always show the same stories with the same numbers. The but
 
 ## Applications
 
-The four columns are Deciding, Writing, Sent and Granted. "Next step" takes a call from Deciding to Writing and from there to Sent. After that the funder decides, so there is no button. A message with "Undo" puts the call back where it was. It stays until the person presses something else or goes on with the keyboard. A call that was just sent asks how much the NGO asked for, because a call names only a range. A person can skip that and add it later on the card. The amount is in the currency of the call, and the chart counts it at once. The chart is there from the first application on.
+The four columns are Deciding, Writing, Sent and Granted. "Next step" takes a call from Deciding to Writing and from there to Sent. After that the funder decides, so there is no button. A message with "Undo" puts the call back where it was. It stays until the person presses something else or goes on with the keyboard. A call that was just sent asks how much the NGO asked for, because a call names only a range. A person can skip that and add it later on the card. The amount is in the currency of the call, and the bars of the chart count it at once. The percentage beside them counts only what a funder has decided, so an application that waits does not lower it. The chart is there from the first application on.
 
 ## Our NGO
 
@@ -58,11 +64,12 @@ An invitation is only stored, no message is sent. "Arrange cards" leads to the h
 | `route.ts` | Which page an address shows |
 | `Frame.tsx` | The left bar and the top bar, with `NgoMenu.tsx`, `Search.tsx`, `LanguageSwitch.tsx` and `Notifications.tsx` |
 | `LogIn.tsx`, `logInStub.ts` | The log in page, and the stub behind it |
+| `FirstQuestions.tsx` | The five first questions and the page after them |
 | `ServerError.tsx` | What a person sees when the server does not answer |
 | `State.tsx` | A picture, a sentence and a button in place of a list or a call that is not there |
 | `canopy.css` | The styles of the design. All colours, corners and fonts are tokens in the first lines |
 | `words/` | All labels in English, German and French |
-| `language.ts` | Labels, money and dates in the language of the person |
+| `language.ts` | Labels, money, dates and names of countries in the language of the person |
 | `types.ts` | The types of all answers. Made by `scripts/export.py`, never edited by hand |
 | `api.ts` | The only file that talks to the backend |
 | `Home.tsx`, `useLayout.ts` | The home page: moves, resizes, removes and adds the cards, and saves every change at once |
@@ -114,7 +121,7 @@ date("2027-01-22");                       // 22 Jan
 
 ## The maps
 
-`org.map` in the answer of the API names the file. It is null while nobody has drawn the countries of the NGO: then the news stand alone. `spotOn()` turns the place of a story into a point on the map, and `placePins()` finds the side of the pin with room for its name. A pin that would lie under the chosen name or under another pin moves to the nearest free spot, so two towns close together can stand a few pixels off. The shapes come from [Natural Earth](https://www.naturalearthdata.com) and are free to use.
+`org.map` in the answer of the API names the file. It is null while nobody has drawn the countries of the NGO: then the news stand alone. `spotOn()` turns the place of a story into a point on the map, and `placePins()` finds the side of the pin with room for its name. On a tablet the map of the news page shows every name in full: there `placeEveryName()` moves the pins until each name has its room. A pin that would lie under the chosen name or under another pin moves to the nearest free spot, so two towns close together can stand a few pixels off. The shapes come from [Natural Earth](https://www.naturalearthdata.com) and are free to use.
 
 ## The leaves
 

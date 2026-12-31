@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import type { Lang, Language } from "./language";
 import { LanguageSwitch } from "./LanguageSwitch";
+import { goToStep } from "./route";
 import type { Org } from "./types";
 import { useDismiss } from "./useDismiss";
 
@@ -31,7 +32,7 @@ export function NgoMenu({ words, orgs, org, onOrg, onLang }: Props) {
           {orgs.map((o) => (
             <button key={o.id} type="button" aria-pressed={o.id === org} onClick={() => { onOrg(o.id); close(); }}><b className="sq">{o.short}</b><span className="nm"><b>{o.name}</b><small>{o.field}</small></span></button>
           ))}
-          <button type="button" disabled><b className="sq w"><i className="i i-plus" aria-hidden="true" /></b><span className="nm"><b>{t("top.addNgo")}</b></span></button>
+          <button type="button" onClick={() => goToStep(1)}><b className="sq w"><i className="i i-plus" aria-hidden="true" /></b><span className="nm"><b>{t("top.addNgo")}</b></span></button>
           <LanguageSwitch words={words} onLang={onLang} />
         </div>
       )}

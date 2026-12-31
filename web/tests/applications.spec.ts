@@ -112,6 +112,33 @@ test("the message about a step stays until the person goes on", async ({ page, o
   await expect(message).toHaveCount(0);
 });
 
+/* The ask: "Sending an application lowers the percentage at once, although the funder has not decided yet. Count only applications that were decided. The bars stay as they are."
+   Granted of what was asked for in the last four quarters, without what waits. api/data: 104,000 of 242,000 - 30,000, 80,000 of 190,000 - 42,000, 100,000 of 183,000 - 25,000 */
+for (const [i, { org }] of NGOS.entries()) {
+  for (const lang of LANGS) {
+    test(`an application that was sent leaves the percentage as it is, on both pages: ${org.id}, ${lang}`, async ({ page, ownApi: _ }) => {
+      const percent = `${[49, 54, 63][i]}${{ en: "", de: "\u00a0", fr: "\u202f" }[lang]}%`, w = WORDS[lang].applications;
+      await startAt(page, "/applications", lang, org.id);
+      await expect(page.locator(".mw .big")).toHaveText(percent);
+      await column(page, "writing").getByRole("button", { name: w.next }).first().click();
+      await expect(page.locator(":focus")).toHaveAccessibleName(w.howMuch);
+      await page.keyboard.type("90000");
+      await page.keyboard.press("Enter");
+      await expect(page.locator(".mb .q").last()).toHaveAccessibleName({ en: /2027.*€90,000/, de: /2027.*90\.000\s€/, fr: /2027.*90\s000\s€/ }[lang]); // the bars count it at once
+      await expect(page.locator(".mw .big")).toHaveText(percent);
+      await page.goto("/");
+      await expect(page.locator("#card-money .big")).toHaveText(percent);
+    });
+  }
+}
+
+test("the percentage waits for the first decision", async ({ page }) => {
+  const quarters = ["2025-Q2", "2025-Q3", "2025-Q4", "2026-Q1", "2026-Q2", "2026-Q3", "2026-Q4", "2027-Q1"].map((quarter, i) => ({ quarter, asked: i === 7 ? 20000 : 0, granted: 0, waiting: i === 7 ? 20000 : 0 }));
+  await page.route("**/v1/money?*", (route) => route.fulfill({ json: { currency: "EUR", quarters }, headers: { "Access-Control-Allow-Origin": "*" } }));
+  await logIn(page, "/applications");
+  await expect(page.locator(".mw .big")).toHaveText("–");
+});
+
 /* The ask: when a call goes to Sent, the person says how much the NGO asked for. They can skip it and add it later on the card.
    The card and the chart then show the amount, also after a reload. */
 for (const [i, { org }] of NGOS.entries()) {

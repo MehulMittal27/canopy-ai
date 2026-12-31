@@ -12,19 +12,21 @@ export const MoneyHead = ({ title, words: { t } }: { title: string; words: Langu
 );
 
 export function MoneyChart({ money: { currency, quarters }, words: { t, number, money } }: { money: Money; words: Language }) {
-  const highest = Math.max(...quarters.map((q) => q.asked)), last = quarters.slice(-YEAR);
-  const sum = (what: "asked" | "granted") => last.reduce((all, q) => all + q[what], 0);
+  const highest = Math.max(...quarters.map((q) => q.asked)), decided = (q: Money["quarters"][number]) => q.asked - q.waiting;
+  // Only what a funder has decided counts. The year ends with the last decision: the first application of a new quarter would else push out the oldest quarter and change the percentage.
+  const end = quarters.findLastIndex((q) => decided(q) > 0) + 1, year = quarters.slice(Math.max(end - YEAR, 0), end);
+  const sum = (of: (q: Money["quarters"][number]) => number) => year.reduce((all, q) => all + of(q), 0);
   return (
     <div className="mw">
-      <div className="ml"><span className="big">{number(share(sum("granted"), sum("asked")), { style: "percent" })}</span><p>{t("money.share")}</p></div>
+      <div className="ml"><span className="big">{end ? number(sum((q) => q.granted) / sum(decided), { style: "percent" }) : "–"}</span><p>{t("money.share")}</p></div>
       <div className="mb">
         {quarters.map((q, i) => {
-          const [year, name] = q.quarter.split("-Q");
-          const text = t("money.bar", { quarter: t("money.quarter", { number: name, year }), asked: money(q.asked, currency), granted: money(q.granted, currency) });
+          const [inYear, name] = q.quarter.split("-Q");
+          const text = t("money.bar", { quarter: t("money.quarter", { number: name, year: inYear }), asked: money(q.asked, currency), granted: money(q.granted, currency) });
           return (
             <div key={q.quarter} className={i >= quarters.length - YEAR ? "y" : undefined} title={text}>
               <span className="q" role="img" aria-label={text} style={{ height: `${(share(q.asked, highest) * 86).toFixed(1)}%` }}><i className="w" style={{ height: percent(q.waiting, q.asked) }} /><i className="a" style={{ height: percent(q.granted, q.asked) }} /></span>
-              <span className="x">{i === 0 || name === "1" ? year : ""}</span>
+              <span className="x">{i === 0 || name === "1" ? inYear : ""}</span>
             </div>
           );
         })}

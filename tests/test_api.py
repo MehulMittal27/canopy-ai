@@ -213,7 +213,21 @@ def test_new_criteria_are_saved_and_the_rules_rate_every_call_again():
     assert ask("/v1/numbers").json()["calls"] == {"open": 7, "fit": 0, "check": 1, "unknown": 1, "nofit": 5, "new": 2}  # only c2 has no lowest grant
 
 
-@pytest.mark.parametrize("criteria", [{"amount": {"min": 50000, "max": 10000}}, {"amount": {"min": -1, "max": 10000}}, {"theme": "  "}, {"time": {"min_days": -1}}])
+def test_without_a_largest_amount_no_call_is_too_big():
+    """The ask: the first questions offer "more than €100,000", docs/design/pages/first-questions-3.html"""
+    assert change(criteria={"amount": {"min": 50000}}).json()["criteria"]["amount"] == {"min": 50000, "max": None, "currency": "EUR"}
+    assert {c["id"]: c["criteria"]["amount"] for c in ask("/v1/calls").json()["items"]} == {
+        "c1": "fit",  # 20,000 to 60,000
+        "c2": "fit",  # up to 100,000
+        "c3": "nofit",  # 10,000 to 25,000
+        "c4": "fit",  # 30,000 to 80,000
+        "c5": "unknown",
+        "c6": "nofit",  # up to 15,000
+        "c7": "fit",  # 150,000 to 240,000
+    }
+
+
+@pytest.mark.parametrize("criteria", [{"amount": {}}, {"amount": {"min": 50000, "max": 10000}}, {"amount": {"min": -1, "max": 10000}}, {"theme": "  "}, {"time": {"min_days": -1}}])
 def test_criteria_that_make_no_sense_are_not_saved(criteria):
     before = ask("/v1/org").json()
     assert change(criteria=criteria).status_code == 422
@@ -287,6 +301,31 @@ def test_a_new_ngo_changes_its_own_things_only():
     assert ask("/v1/org/sources", "hill-library").json()["items"][0]["on"] and ask("/v1/org", "hill-library").json()["criteria"]["theme"] == "Water, food"
 
 
+def test_the_first_questions_offer_every_country_its_own_currency():
+    """The ask: amounts use the NGO's currency, not always euros."""
+    offer = client.get("/v1/first-questions").json()  # without X-Org: the person has no NGO yet
+    currency = {country: c for c in offer["currencies"] for country in c["countries"]}
+    assert len(currency) == sum(len(c["countries"]) for c in offer["currencies"]) == 197
+    assert {code: currency[code]["code"] for code in offer["countries"]} == {"BI": "BIF", "KE": "KES", "NP": "NPR", "PE": "PEN", "DE": "EUR"}
+    assert {f["key"]: f["currency"] for f in offer["forms"]} == {"german_ev": "EUR", "austrian": "EUR", "swiss": "CHF", "french": "EUR", "local": None}
+    assert (currency["DE"]["steps"], currency["KE"]["steps"]) == ([10_000, 50_000, 100_000], [1_000_000, 5_000_000, 10_000_000])
+    assert offer["currency"] == "EUR" and offer["min_days"] == [7, 14, 28, 56]
+
+
+def test_a_person_who_goes_back_corrects_the_new_ngo():
+    """The ask: the last page of the first questions has a "Back", docs/design/pages/first-questions-6.html"""
+    create()
+    answers = {**GARDENS, "name": "River Kitchens", "theme": "Food", "amount": {"min": 10_000_000, "currency": "KES"}}
+    corrected = client.put("/v1/orgs/river-gardens", json=answers)
+    assert corrected.status_code == 200 and corrected.json() == ask("/v1/org", "river-gardens").json()
+    assert (corrected.json()["name"], corrected.json()["field"], corrected.json()["criteria"]["amount"]) == ("River Kitchens", "Food", {"min": 10_000_000, "max": None, "currency": "KES"})
+    assert len(store.orgs()) == len(ORGS) + 1
+    before = ask("/v1/org").json()
+    assert client.put("/v1/orgs/lake-schools", json=answers).status_code == 409  # its first morning is long over
+    assert client.put("/v1/orgs/somebody-else", json=answers).status_code == 404
+    assert ask("/v1/org").json() == before and "somebody-else" not in store.orgs()
+
+
 def test_two_ngos_can_have_the_same_name():
     ids = [create(name=name).json()["id"] for name in ("Lake Schools", "Lake Schools", "Écoles du Lac", "水")]
     assert ids == ["lake-schools-2", "lake-schools-3", "ecoles-du-lac", "ngo"]
@@ -300,7 +339,7 @@ def test_the_first_country_with_a_map_decides_the_map(codes, map):
 
 @pytest.mark.parametrize("wrong", [
     {"name": " "}, {"person": ""}, {"countries": []}, {"countries": [{"code": "Peru", "name": "Peru"}]}, {"theme": " "}, {"who": ""}, {"time": {"min_days": -1}},
-    {"amount": {"min": 10000, "max": 50000}}, {"amount": {"min": 10000, "max": 50000, "currency": "euro"}}, {"amount": {"min": 60000, "max": 50000, "currency": "EUR"}},
+    {"amount": {"currency": "EUR"}}, {"amount": {"min": 10000, "max": 50000}}, {"amount": {"min": 10000, "max": 50000, "currency": "euro"}}, {"amount": {"min": 60000, "max": 50000, "currency": "EUR"}},
 ])
 def test_answers_that_make_no_sense_create_no_ngo(wrong):
     assert create(**wrong).status_code == 422

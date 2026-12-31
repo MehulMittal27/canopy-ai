@@ -1,16 +1,17 @@
 import { useEffect, useMemo, useState } from "react";
-import { canopy } from "./api";
+import { ApiError, canopy } from "./api";
 import { Applications } from "./Applications";
+import { FirstQuestions } from "./FirstQuestions";
 import { Frame } from "./Frame";
 import { Funding } from "./Funding";
 import { Home, HomeLoading } from "./Home";
 import { LANGS, language, type Lang, type Language } from "./language";
 import { LogIn } from "./LogIn";
-import { currentSessionStub, logInStub, type Session } from "./logInStub";
+import { currentSessionStub, joinStub, leaveStub, logInStub, type Session } from "./logInStub";
 import { News } from "./News";
 import { OneCall } from "./OneCall";
 import { OurNgo } from "./OurNgo";
-import { go, idOf, LOG_IN, pageOf, usePath } from "./route";
+import { go, idOf, LOG_IN, pageOf, stepOf, usePath } from "./route";
 import { ServerError } from "./ServerError";
 import { useAnswer, useLast } from "./useAnswer";
 import { useKept } from "./useKept";
@@ -23,9 +24,18 @@ const browserLang = () => navigator.languages.map((name) => name.slice(0, 2) as 
 export function App() {
   const [session, setSession] = useState(currentSessionStub);
   const [lang, setLang] = useKept("canopy.language", LANGS, browserLang());
-  const path = usePath(), words = useMemo(() => language(lang), [lang]);
+  const [org, setOrg] = useKept("canopy.org", session?.orgs ?? [], session?.orgs[0] ?? "");
+  const path = usePath(), step = stepOf(path), words = useMemo(() => language(lang), [lang]);
+  const api = useMemo(() => canopy({ host: HOST, org, lang, token: session?.token }), [session, org, lang]);
   useEffect(() => { document.documentElement.lang = lang; }, [lang]);
-  if (session && path !== LOG_IN) return <Inside session={session} words={words} path={path} onLang={setLang} />;
+  const ready = (created: string) => {
+    setSession(currentSessionStub());
+    setOrg(created);
+    go("home");
+  };
+  if (step) return <FirstQuestions step={step} api={api} words={words} loggedIn={!!session} onCreated={joinStub} onReady={ready} />;
+  const forget = (gone: string) => { if (leaveStub(gone)) setSession(currentSessionStub()); };
+  if (session && path !== LOG_IN) return <Inside session={session} org={org} words={words} path={path} onLang={setLang} onOrg={setOrg} onGone={forget} />;
   const logIn = () => {
     setSession(logInStub());
     if (path === LOG_IN) go("home");
@@ -33,17 +43,28 @@ export function App() {
   return <LogIn words={words} onLogIn={logIn} />;
 }
 
-interface Props { session: Session; words: Language; path: string; onLang: (lang: Lang) => void }
+interface Props {
+  session: Session;
+  org: string;
+  words: Language;
+  path: string;
+  onLang: (lang: Lang) => void;
+  onOrg: (id: string) => void;
+  /** The API does not know this NGO of the person */
+  onGone: (id: string) => void;
+}
 
 /** Everything after the log in: the chosen NGO, and the page inside the frame */
-function Inside({ session, words, path, onLang }: Props) {
+function Inside({ session, org, words, path, onLang, onOrg, onGone }: Props) {
   const { t, lang } = words, page = pageOf(path);
-  const [org, setOrg] = useKept("canopy.org", session.orgs, session.orgs[0] ?? "");
   const [round, setRound] = useState(0); // one more after "Try again": then every part of the page asks again
   const [changes, setChanges] = useState(0); // one more after every saved change under "Our NGO": then the frame and the home page ask again, and the open tab stays
   const askAs = (id: string) => canopy({ host: HOST, org: id, lang, token: session.token });
   const api = useMemo(() => askAs(org), [session, org, lang, round]);
-  const { data, error } = useAnswer(() => Promise.all(session.orgs.map((id) => askAs(id).org())), [session, lang, round, changes]);
+  const { data, error } = useAnswer(() => Promise.all(session.orgs.map((id) => askAs(id).org().catch((failed: Error) => {
+    if (failed instanceof ApiError && failed.status === 404) onGone(id);
+    throw failed;
+  }))), [session, lang, round, changes]);
   const orgs = useLast(data) ?? [], chosen = orgs.find((o) => o.id === org);
   const answer = useAnswer(async () => ({ of: org, ...(await api.home()) }), [api, changes]);
   const last = useLast(answer.data), home = last?.of === org ? last : undefined; // never the home page of the NGO before
@@ -51,7 +72,7 @@ function Inside({ session, words, path, onLang }: Props) {
   const [arranging, setArranging] = useState(false);
   useEffect(() => { if (page !== "home") setArranging(false); }, [page]);
   const switchTo = (id: string) => {
-    setOrg(id);
+    onOrg(id);
     setArranging(false);
     go(page, page === "ngo" ? idOf(path) : undefined); // an opened call belongs to the NGO before, but every NGO has the same tabs
   };

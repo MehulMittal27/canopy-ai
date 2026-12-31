@@ -29,6 +29,14 @@ class AmountRange(BaseModel):
     currency: str
 
 
+class OrgRange(BaseModel):
+    """What an NGO needs for a project. At least one of the two amounts is there."""
+
+    min: int | None = Field(description="Null when every small amount is welcome")
+    max: int | None = Field(description="Null when no amount is too much")
+    currency: str
+
+
 class TimeRule(BaseModel):
     min_days: int = Field(ge=0, description="The NGO needs at least this many days to apply")
 
@@ -38,7 +46,7 @@ class Criteria(BaseModel):
 
     country: str
     theme: str
-    amount: AmountRange
+    amount: OrgRange
     who: str
     time: TimeRule
 
@@ -350,11 +358,13 @@ class RangePatch(BaseModel):
     """In the currency the NGO already uses."""
 
     min: int | None = Field(default=None, ge=0, description="Missing when every small amount is welcome")
-    max: int = Field(gt=0)
+    max: int | None = Field(default=None, gt=0, description="Missing when no amount is too much")
 
     @model_validator(mode="after")
     def in_order(self):
-        if self.min is not None and self.min > self.max:
+        if not self.min and self.max is None:
+            raise ValueError("One of the two amounts is needed.")
+        if self.min is not None and self.max is not None and self.min > self.max:
             raise ValueError("The smallest amount is higher than the largest one.")
         return self
 
@@ -379,6 +389,28 @@ class FirstRange(RangePatch):
     """The first amounts of a new NGO. They decide its currency."""
 
     currency: str = Field(pattern=r"^[A-Z]{3}$", description="Three letters, ISO 4217", examples=["EUR"])
+
+
+class CurrencyChoice(BaseModel):
+    code: str = Field(description="Three letters, ISO 4217", examples=["KES"])
+    countries: list[str] = Field(description="Every country that uses it, two letters, ISO 3166")
+    steps: list[int] = Field(description="Question 3: up to the first amount, from one to the next, more than the last")
+
+
+class FormChoice(BaseModel):
+    key: Literal["german_ev", "austrian", "swiss", "french", "local"]
+    currency: str | None = Field(description="The currency of an NGO of this form. Null for a local NGO: it has the one of the first country it chose")
+
+
+class FirstQuestions(BaseModel):
+    """What a person can choose from in the five first questions. The pages have the labels."""
+
+    countries: list[str] = Field(description="The countries the page shows first. All of them are in `currencies`")
+    themes: list[Literal["schools", "health", "water", "animals", "food", "climate", "women", "refugees"]]
+    currency: str = Field(description="Question 3 is asked in it until question 4 says who the NGO is")
+    currencies: list[CurrencyChoice]
+    forms: list[FormChoice]
+    min_days: list[int] = Field(description="Question 5, in days")
 
 
 class OrgIn(BaseModel):

@@ -21,12 +21,13 @@ curl -H "X-Org: savanna-vets" -H "Accept-Language: de" "http://localhost:8000/v1
 | File | What it does |
 | --- | --- |
 | `api/models.py` | The contract: every field of every answer |
-| `api/main.py` | 24 addresses |
+| `api/main.py` | 26 addresses |
+| `api/first_questions.py` | What a person can choose from in the first questions, and the currency of every country |
 | `api/rules.py` | The fixed rules for the five criteria and for the plan until the deadline |
 | `api/store.py` | Where the answers come from. The only file that changes when Postgres arrives |
 | `api/data/` | Example data for three NGOs in three languages |
 | `openapi.json`, `web/types.ts` | Made from the models by `scripts/export.py`. Never edit them by hand |
-| `tests/` | 290 tests. They also check that the example data follows the rules, and that labels, maps and pages fit to it |
+| `tests/` | 310 tests. They also check that the example data follows the rules, and that labels, maps and pages fit to it |
 
 ## Where each card gets its data
 
@@ -50,6 +51,8 @@ The page takes the order and the size of the cards from the answer of `/v1/me/ho
 
 ## A new NGO
 
+`GET /v1/first-questions` says what the five questions offer: the countries, the themes, the amounts, the forms of an NGO and the days. A project needs other amounts in shillings than in euros, so every currency has its own three steps. The currency follows who the NGO is: an association counts in the currency of its country, a local NGO in the one of the first country it chose.
+
 `POST /v1/orgs` takes the name of the NGO, the first name of the person and the answers to the five first questions. It needs no `X-Org`: the answer has the id for it.
 
 ```bash
@@ -58,8 +61,10 @@ curl -X POST http://localhost:8000/v1/orgs -H "Content-Type: application/json" -
   "amount": {"min": 10000, "max": 50000, "currency": "EUR"}, "who": "German e.V.", "time": {"min_days": 14}}'
 ```
 
-The NGO starts empty, because no source was read for it yet: no calls, no news, no tasks, no applications. This is what the pages must know:
+The NGO starts empty, because no source was read for it yet: no calls, no news, no tasks, no applications. The example keeps it until the API restarts. This is what the pages must know:
 
+- One of the two amounts can be missing. Without `max` no call is too big for the NGO.
+- `PUT /v1/orgs/{id}` corrects the answers of a person who goes back. It answers 409 for the three NGOs of the example.
 - Its first layout leaves out the exchange rate, "Asked for and granted" and the Friday letter. They have nothing to say yet.
 - `/v1/rates` answers 404, because nobody has chosen a currency pair.
 - `map` is null when the example has no map of its countries. It has Burundi, Kenya, Malawi, Nepal and Tanzania.

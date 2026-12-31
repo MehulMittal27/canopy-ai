@@ -127,7 +127,6 @@ function Server({ api, words }: TabProps) {
             <h3 style={{ fontSize: 26, margin: "12px 0 8px" }}>{t("server.title")}</h3>
             <p>{connected ? t("server.done", { count }) : t("server.notConnectedHelp")}</p>
             {connected && <p style={{ marginTop: 8 }}>{t("server.help")}</p>}
-            <button type="button" className="btn" style={{ marginTop: 18 }} disabled>{t(connected ? "server.open" : "server.whatIsNeeded")}</button>
           </div>
           <img src="/scenes/own-server.webp" alt="" />
         </div>

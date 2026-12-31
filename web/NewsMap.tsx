@@ -1,23 +1,35 @@
 /* The countries of the NGO, with a pin for every story. The markup comes from docs/design/pages/home.html. */
 import { useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import type { Language } from "./language";
-import { placePins, spotOn, type MapShapes, type Size } from "./map";
+import { placeEveryName, placePins, spotOn, type MapShapes, type Size } from "./map";
 import type { News, Org } from "./types";
 
-interface Props { shapes: MapShapes; stories: News[]; chosen?: string; org: Org; words: Language; onChoose: (id: string) => void }
+const TABLET = "(min-width: 761px) and (max-width: 1080px)"; // canopy.css makes .nmap as high as its shapes there
 
-export function NewsMap({ shapes, stories, chosen, org, words: { t }, onChoose }: Props) {
+interface Props {
+  shapes: MapShapes;
+  stories: News[];
+  chosen?: string;
+  org: Org;
+  words: Language;
+  onChoose: (id: string) => void;
+  /** The map of the news page: on a tablet it is the only one with room for every name */
+  large?: boolean;
+}
+
+export function NewsMap({ shapes, stories, chosen, org, words: { t }, onChoose, large }: Props) {
   const { w, h, land, borders, ours, provinces, countries, lakes } = shapes;
   const pins = stories.map((n) => ({ id: n.id, name: n.place.name, chosen: n.id === chosen, now: n.level === "now", ...spotOn(shapes, n.place) }));
-  const frame = useRef<HTMLDivElement>(null), [size, setSize] = useState<Size>();
+  const frame = useRef<HTMLDivElement>(null), [size, setSize] = useState<{ map: Size; seen: Size }>();
   useLayoutEffect(() => {
-    const measure = () => frame.current && setSize({ wide: frame.current.clientWidth, high: frame.current.clientHeight });
+    const sizeOf = (el: Element): Size => ({ wide: el.clientWidth, high: el.clientHeight });
+    const measure = () => frame.current && setSize({ map: sizeOf(frame.current), seen: sizeOf(frame.current.parentElement!) });
     measure(); // before the first picture, or the pins would jump
     const watch = new ResizeObserver(measure);
     watch.observe(frame.current!);
     return () => watch.disconnect();
   }, []);
-  const places = placePins(pins, size);
+  const places = large && size && window.matchMedia(TABLET).matches ? placeEveryName(pins, size.map, size.seen) : placePins(pins, size?.map);
   return (
     <div className="map" style={{ "--a": (w / h).toFixed(4) } as CSSProperties}>
       <div className="mf" ref={frame}>

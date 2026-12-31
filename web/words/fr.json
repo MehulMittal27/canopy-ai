@@ -120,6 +120,7 @@
   "amount": {
     "range": "{{min}} à {{max}}",
     "upTo": "jusqu’à {{max}}",
+    "moreThan": "plus de {{min}}",
     "notStated": "montant non précisé"
   },
   "ago": {
@@ -160,10 +161,8 @@
     "done_one": "{{count}} rapport traduit cette semaine.",
     "done_other": "{{count}} rapports traduits cette semaine.",
     "help": "Rapports et e-mails n’en sortent jamais.",
-    "open": "Ouvrir votre serveur",
     "notConnected": "Pas encore connecté",
-    "notConnectedHelp": "Traduisez-y vos rapports. Rien ne sort de votre serveur.",
-    "whatIsNeeded": "Voir ce qu’il faut"
+    "notConnectedHelp": "Traduisez-y vos rapports. Rien ne sort de votre serveur."
   },
   "money": {
     "title": "Demandé et accordé",
@@ -301,54 +300,50 @@
     "back": "Retour",
     "next": "Suivant",
     "finish": "Voir mon accueil",
+    "ngoName": "Comment s’appelle votre ONG\u00a0?",
+    "firstName": "Quel est votre prénom\u00a0?",
     "country": {
       "title": "Où travaillez-vous\u00a0?",
-      "help": "Choisissez un pays ou plusieurs."
+      "help": "Choisissez un pays ou plusieurs.",
+      "more": "Autres pays",
+      "find": "Nom du pays",
+      "none": "Aucun pays ne porte ce nom."
     },
     "theme": {
       "title": "Sur quoi travaillez-vous\u00a0?",
       "help": "Choisissez ce qui compte le plus.",
-      "options": [
-        "Écoles",
-        "Santé",
-        "Eau",
-        "Animaux",
-        "Alimentation",
-        "Climat",
-        "Droits des femmes",
-        "Réfugiés"
-      ]
+      "options": {
+        "schools": "Écoles",
+        "health": "Santé",
+        "water": "Eau",
+        "animals": "Animaux",
+        "food": "Alimentation",
+        "climate": "Climat",
+        "women": "Droits des femmes",
+        "refugees": "Réfugiés"
+      }
     },
     "amount": {
       "title": "De combien avez-vous besoin par projet\u00a0?",
       "help": "Canopy ne cache rien. Hors de cette fourchette, la feuille est brune.",
-      "options": [
-        "jusqu’à 10\u202f000\u00a0€",
-        "10\u202f000 à 50\u202f000\u00a0€",
-        "50\u202f000 à 100\u202f000\u00a0€",
-        "plus de 100\u202f000\u00a0€"
-      ]
+      "otherCurrency": "Votre ONG compte en {{currency}}. Merci de vérifier le montant."
     },
     "who": {
       "title": "Qui êtes-vous\u00a0?",
       "help": "Beaucoup d’appels sont réservés à certaines organisations.",
-      "options": [
-        "Association allemande",
-        "Association autrichienne",
-        "Association suisse",
-        "Association française",
-        "ONG locale"
-      ]
+      "options": {
+        "german_ev": "Association allemande",
+        "austrian": "Association autrichienne",
+        "swiss": "Association suisse",
+        "french": "Association française",
+        "local": "ONG locale"
+      }
     },
     "time": {
       "title": "Combien de temps pour postuler\u00a0?",
       "help": "Canopy vous prévient si une échéance est plus proche.",
-      "options": [
-        "1 semaine",
-        "2 semaines",
-        "4 semaines",
-        "8 semaines"
-      ]
+      "weeks_one": "{{count}} semaine",
+      "weeks_other": "{{count}} semaines"
     },
     "ready": {
       "title": "Votre place est prête",

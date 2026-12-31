@@ -84,6 +84,31 @@ export function placePins(pins: Pin[], size?: Size): Record<string, PinPlace> {
   return places;
 }
 
+const WIDEST = 8.5; // px for one letter of a name, see stepAside()
+const EDGE = 4; // px between a name and the edge of the map
+
+/** Every name in full, for a tablet: `seen` is the middle part of `map` that is on the screen. The chosen pin comes first, and each of the others takes
+    the nearest spot where its number and its name are clear of the edges and of the pins before it. A name is hidden only when there is no such spot. */
+export function placeEveryName(pins: Pin[], map: Size, seen: Size): Record<string, PinPlace> {
+  const left = (map.wide - seen.wide) / 2 + EDGE, right = map.wide - left, top = (map.high - seen.high) / 2 + EDGE, bottom = map.high - top;
+  const home = (pin: Pin) => [(pin.x * map.wide) / 100, (pin.y * map.high) / 100] as const;
+  const cover = ({ chosen, name }: Pin, x: number, y: number, side: PinPlace["side"]): Box => {
+    const half = chosen ? 16 : 13, end = (chosen ? 31 : 18) + name.length * WIDEST;
+    return [x - (side === "left" ? end : half), x + (side === "left" ? half : end), y - half, y + half];
+  };
+  const taken: Box[] = [], places: Record<string, PinPlace> = {}, order = pins.toSorted((a, b) => Number(b.chosen) - Number(a.chosen));
+  order.forEach((pin, at) => {
+    const [homeX, homeY] = home(pin), waiting = order.slice(at + 1).map((other) => dot(...home(other)));
+    const free = [[0, 0], ...STEPS].flatMap(([dx, dy]) => (["right", "left"] as const).map((side) => ({ x: homeX + dx, y: homeY + dy, side, box: cover(pin, homeX + dx, homeY + dy, side) })))
+      .filter(({ box }) => box[0] >= left && box[1] <= right && box[2] >= top && box[3] <= bottom && !taken.some((other) => meet(box, other)));
+    const best = free.find(({ box }) => !waiting.some((other) => meet(box, other))) ?? free[0];
+    const { x, y, side } = best ?? { x: homeX, y: homeY, side: "right" };
+    taken.push(best ? best.box : dot(x, y));
+    places[pin.id] = { x: (x / map.wide) * 100, y: (y / map.high) * 100, side, hidden: !best };
+  });
+  return places;
+}
+
 /** Loads the shapes. `name` is org.map, and null means that nobody has drawn these countries yet. */
 export async function loadMap(name: string | null): Promise<MapShapes | null> {
   if (!name) return null;
