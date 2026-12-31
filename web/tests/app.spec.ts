@@ -1,57 +1,6 @@
 /* What the first step of the web app promises (docs/frontend.md, build order, step 1): the frame and the log in page have the markup
    of the finished pages, work in three languages, for every NGO of the example data and without a mouse, and the console stays clean. */
-import { expect, test as base, type Page } from "@playwright/test";
-import { readFileSync } from "node:fs";
-import { fileURLToPath, pathToFileURL } from "node:url";
-
-const file = (path: string) => fileURLToPath(new URL(`../../${path}`, import.meta.url));
-const json = (path: string) => JSON.parse(readFileSync(file(path), "utf-8"));
-const LANGS = ["en", "de", "fr"] as const;
-const WORDS = Object.fromEntries(LANGS.map((lang) => [lang, json(`web/words/${lang}.json`)]));
-const NGOS = ["lake-schools", "savanna-vets", "mountain-water"].map((id) => json(`api/data/${id}.json`));
-
-const test = base.extend<{ cleanConsole: void }>({
-  cleanConsole: [async ({ page }, use) => {
-    const said: string[] = [];
-    page.on("console", (m) => { if (["error", "warning"].includes(m.type())) said.push(m.text()); });
-    page.on("pageerror", (e) => said.push(String(e)));
-    await use();
-    expect(said).toEqual([]);
-  }, { auto: true }],
-});
-
-async function logIn(page: Page, path = "/") {
-  await page.goto(path);
-  await page.getByRole("button", { name: "Log in" }).click();
-  await expect(page.locator(".ngb")).toBeVisible();
-}
-const chooseNgo = async (page: Page, name: string) => {
-  await page.locator(".ngb").click();
-  await page.locator(".menu").getByRole("button", { name }).click();
-  await expect(page.locator(".ngb")).toContainText(name);
-};
-
-/* The tags, classes, names and texts of a part of a page. Left out: what a person typed, and the folder of a picture. */
-const markup = (page: Page, part: string) => page.locator(part).evaluate((top) => {
-  type Tag = { tag: string; text: string; is: Record<string, string>; inside: Tag[] };
-  const read = (el: Element): Tag => ({
-    tag: el.tagName,
-    text: [...el.childNodes].map((n) => (n.nodeType === Node.TEXT_NODE ? n.textContent : "")).join(" ").replace(/\s+/g, " ").trim(),
-    is: Object.fromEntries([...el.attributes].filter((a) => !["value", "style"].includes(a.name)).map((a) => [a.name, a.name === "src" ? a.value.replace(/^.*web\/public/, "") : a.value])),
-    inside: [...el.children].map(read),
-  });
-  return read(top);
-});
-
-/* The app may say more than the finished page, such as a name for an icon, but never less and nothing else. */
-async function sameMarkup(app: Page, finished: string, parts: string[]) {
-  const page = await app.context().newPage();
-  await page.goto(pathToFileURL(file(`docs/design/pages/${finished}.html`)).href);
-  for (const part of parts) {
-    const wanted = await markup(page, part);
-    await expect.poll(() => markup(app, part), { message: `${part} of ${finished}.html` }).toMatchObject(wanted);
-  }
-}
+import { chooseNgo, expect, LANGS, logIn, NGOS, plainTest, sameMarkup, test, WORDS } from "./canopy";
 
 test("the log in page has the markup of the finished page", async ({ page }) => {
   await page.goto("/log-in");
@@ -179,7 +128,7 @@ test("the stub of the log in sends and keeps nothing a person types", async ({ p
   for (const text of [kept, ...sent]) expect(text).not.toMatch(/jonas|not-a-real-password/);
 });
 
-base("the page says when the server is away, and comes back with one press", async ({ page }) => {
+plainTest("the page says when the server is away, and comes back with one press", async ({ page }) => {
   await page.route("**/v1/**", (route) => route.abort());
   await page.goto("/");
   await page.getByRole("button", { name: "Log in" }).click();
@@ -188,5 +137,5 @@ base("the page says when the server is away, and comes back with one press", asy
   await page.getByRole("button", { name: "Try again" }).click();
   await expect(page.locator(".ngb")).toContainText("Lake Schools");
   await expect(page.locator(".top .me")).toHaveAccessibleName("Clara");
-  await expect(page.getByRole("status")).toHaveCount(0);
+  await expect(page.getByText("The light went out")).toHaveCount(0);
 });

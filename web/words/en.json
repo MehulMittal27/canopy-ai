@@ -30,6 +30,7 @@
     "moveLater": "Move later: {{card}}",
     "changeSize": "Change size: {{card}}",
     "removeCard": "Remove: {{card}}",
+    "addCard": "Add: {{card}}",
     "cardFailed": "This card did not load. The others still work."
   },
   "tasks": {
@@ -170,6 +171,7 @@
     "granted": "Granted",
     "waiting": "Waiting",
     "share": "of what you asked for was granted",
+    "quarter": "Q{{number}} {{year}}",
     "bar": "{{quarter}}: {{asked}} asked for, {{granted}} granted"
   },
   "letter": {

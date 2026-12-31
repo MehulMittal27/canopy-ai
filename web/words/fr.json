@@ -30,6 +30,7 @@
     "moveLater": "Reculer\u00a0: {{card}}",
     "changeSize": "Changer la taille\u00a0: {{card}}",
     "removeCard": "Retirer\u00a0: {{card}}",
+    "addCard": "Ajouter\u00a0: {{card}}",
     "cardFailed": "Cette carte ne s’est pas chargée. Les autres fonctionnent."
   },
   "tasks": {
@@ -170,6 +171,7 @@
     "granted": "Accordé",
     "waiting": "En attente",
     "share": "du montant demandé a été accordé",
+    "quarter": "T{{number}} {{year}}",
     "bar": "{{quarter}}\u00a0: {{asked}} demandés, {{granted}} accordés"
   },
   "letter": {

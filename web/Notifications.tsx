@@ -15,7 +15,7 @@ interface Props {
   onClose: () => void;
 }
 
-export function Notifications({ api, words: { t }, answer, bell, onClose }: Props) {
+export function Notifications({ api, words: { t, ago }, answer, bell, onClose }: Props) {
   const team = useAnswer(() => api.team(), [api]);
   const box = useRef<HTMLElement>(null), x = useRef<HTMLButtonElement>(null);
   const close = () => {
@@ -25,7 +25,6 @@ export function Notifications({ api, words: { t }, answer, bell, onClose }: Prop
   useDismiss(true, [box, bell], (key) => (key ? close() : onClose()));
   useEffect(() => x.current?.focus(), []);
   const nameOf = (id: string) => (id === "canopy" ? "Canopy" : team.data?.items.find((p) => p.id === id)?.name ?? "");
-  const ago = (days: number) => (days === 0 ? t("ago.today") : days === 1 ? t("ago.yesterday") : t("ago.days", { count: days }));
   const failed = answer.error ? answer : team.error ? team : null;
   return (
     <section className="drawer" aria-label={t("top.notifications")} ref={box}>

@@ -1,12 +1,12 @@
 /* Example of one finished card: the funding calls and the days until each deadline.
    The markup comes from docs/design/pages/home.html, the styles from canopy.css, the labels from words/. */
-import type { CSSProperties } from "react";
-import type { Canopy } from "./api";
+import type { CSSProperties, MouseEvent } from "react";
 import { daysBetween, plusDays, type Language } from "./language";
-import type { Call, Person } from "./types";
+import { Leaves } from "./Leaves";
+import { go } from "./route";
+import { Tile, type CardProps } from "./Tile";
+import type { Call } from "./types";
 import { useAnswer } from "./useAnswer";
-
-const CRITERIA = ["country", "theme", "amount", "who", "time"] as const;
 
 /* Where a day sits in the chart. The last 92 px stay free for the number and the date of the longest trail. */
 const place = (days: number, longest: number) => `calc((100% - 92px) * ${Math.min(1, days / longest).toFixed(4)})`;
@@ -19,16 +19,6 @@ function monthStarts(today: string, longest: number, { date }: Language) {
     if (day.endsWith("-01")) starts.push({ name: date(day, { month: "long" }), at: place(i, longest) });
   }
   return starts;
-}
-
-/* Five leaves on one branch, in the order of the criteria. Each leaf is its own picture with the same frame, so they are simply stacked. */
-function Leaves({ call }: { call: Call }) {
-  return (
-    <span className="twigs sm" aria-hidden="true">
-      <img src="/leaves/twig-s.webp" alt="" />
-      {CRITERIA.map((k, i) => <img key={k} src={`/leaves/leaf-${i}-${call.criteria[k]}-s.webp`} alt="" />)}
-    </span>
-  );
 }
 
 /* A trail that gets darker until the deadline, with the days left at its end.
@@ -45,29 +35,21 @@ function Trail({ call, today, longest, words }: { call: Call; today: string; lon
   );
 }
 
-interface Props { api: Canopy; words: Language; today: string; people: Person[]; onOpen: (id: string) => void; onAll: () => void }
-
-export function CallsCard({ api, words, today, people, onOpen, onAll }: Props) {
-  const { t, amount } = words, title = t("calls.title");
-  const { data, error, loading, again } = useAnswer(() => api.calls(), [api]);
-  const save = (id: string) => api.setStep(id, "deciding").then(again);
-  const calls = data ? data.items.filter((c) => c.rating !== "nofit") : [];
+export function CallsCard({ api, words, home, place }: CardProps) {
+  const { t, amount } = words, today = home.date;
+  const answer = useAnswer(() => api.calls(), [api]), team = useAnswer(() => api.team(), [api]);
+  const calls = answer.data?.items.filter((c) => c.rating !== "nofit") ?? [];
   const longest = Math.max(42, ...calls.map((c) => (c.deadline ? daysBetween(today, c.deadline) : 0)));
   const months = monthStarts(today, longest, words);
   const lines = { "--m1": months[0]?.at ?? "-9px", "--m2": months[1]?.at ?? "-9px", "--m3": months[2]?.at ?? "-9px" } as CSSProperties;
-  const nameOf = (id: string | null) => people.find((p) => p.id === id)?.name ?? "";
-  if (error) {
-    return (
-      <section className="card tile t-calls w12 h9" aria-label={title}>
-        <div className="oops"><h2 style={{ color: "#1a2019" }}>{title}</h2><p>{t("home.cardFailed")}</p><button type="button" className="btn w" onClick={again}>{t("state.tryAgain")}</button></div>
-      </section>
-    );
-  }
+  const nameOf = (id: string | null) => team.data?.items.find((p) => p.id === id)?.name ?? "";
+  const save = (e: MouseEvent<HTMLElement>, id: string) => {
+    e.currentTarget.closest("tr")?.querySelector<HTMLElement>(".cn")?.focus(); // the next step takes the place of this button
+    answer.change(api.setStep(id, "deciding"));
+  };
   return (
-    <section className="card tile t-calls w12 h9" aria-label={title} aria-busy={loading}>
-      <div className="hd"><div><h2>{title}</h2></div><button type="button" className="btn w" onClick={onAll}>{t("calls.all")}</button></div>
-      {loading && <div className="gh" style={{ flex: 1 }} />}
-      {data && (
+    <Tile place={place} words={words} answer={answer} head={<div className="hd"><div><h2>{place.title}</h2></div><button type="button" className="btn w" onClick={() => go("funding")}>{t("calls.all")}</button></div>}>
+      {() => (
         <div className="ctw">
           <table className="ct" style={lines}>
             <thead>
@@ -81,12 +63,12 @@ export function CallsCard({ api, words, today, people, onOpen, onAll }: Props) {
             <tbody>
               {calls.map((c) => (
                 <tr key={c.id}>
-                  <td className="c0"><button type="button" className="cn" onClick={() => onOpen(c.id)}><b>{c.title}</b><small>{c.funder}, {amount(c.amount)}</small></button></td>
-                  <td className="c1"><div className="fc"><Leaves call={c} /><span>{t(`rating.${c.rating}`)}</span></div></td>
+                  <td className="c0"><button type="button" className="cn" onClick={() => go("funding", c.id)}><b>{c.title}</b><small>{c.funder}, {amount(c.amount)}</small></button></td>
+                  <td className="c1"><div className="fc"><Leaves call={c} look="twigs sm" /><span>{t(`rating.${c.rating}`)}</span></div></td>
                   <td className="c2"><Trail call={c} today={today} longest={longest} words={words} /></td>
                   <td className="c3">
                     {c.step ? <span className="ns"><span className="av s" role="img" aria-label={nameOf(c.owner)}>{nameOf(c.owner)[0]}</span>{t(`step.${c.step}`)}</span>
-                      : <button type="button" className="sv0" onClick={() => save(c.id)} aria-label={`${t("call.save")}: ${c.short}`} title={t("calls.save")}><i className="i i-mark" aria-hidden="true" /></button>}
+                      : <button type="button" className="sv0" onClick={(e) => save(e, c.id)} aria-label={`${t("call.save")}: ${c.short}`} title={t("calls.save")}><i className="i i-mark" aria-hidden="true" /></button>}
                   </td>
                 </tr>
               ))}
@@ -94,6 +76,6 @@ export function CallsCard({ api, words, today, people, onOpen, onAll }: Props) {
           </table>
         </div>
       )}
-    </section>
+    </Tile>
   );
 }

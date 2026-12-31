@@ -48,3 +48,10 @@ export function nameSides(pins: Pin[]): Record<string, Side> {
   }
   return sides;
 }
+
+/** Loads the shapes. `name` is org.map. */
+export async function loadMap(name: string): Promise<MapShapes> {
+  const answer = await fetch(`/maps/${name}.json`);
+  if (!answer.ok) throw new Error(`There is no map with the name ${name}.`);
+  return answer.json();
+}

@@ -26,11 +26,11 @@ curl -H "X-Org: savanna-vets" -H "Accept-Language: de" "http://localhost:8000/v1
 | `api/store.py` | Where the answers come from. The only file that changes when Postgres arrives |
 | `api/data/` | Example data for three NGOs in three languages |
 | `openapi.json`, `web/types.ts` | Made from the models by `scripts/export.py`. Never edit them by hand |
-| `tests/` | 237 tests. They also check that the example data follows the rules, and that labels, maps and pages fit to it |
+| `tests/` | 239 tests. They also check that the example data follows the rules, and that labels, maps and pages fit to it |
 
 ## Where each card gets its data
 
-The page takes the order and the size of the cards from the answer of `/v1/me/home`. A person who moves a card saves the new order with `PUT /v1/me/layout`.
+The page takes the order and the size of the cards from the answer of `/v1/me/home`. A person who moves a card saves the new order with `PUT /v1/me/layout`. An empty list brings back the cards every person starts with.
 
 "Have" means the column exists in the tables of the prototype (`prototype/supabase/migrations`).
 

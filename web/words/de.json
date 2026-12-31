@@ -30,6 +30,7 @@
     "moveLater": "Nach hinten: {{card}}",
     "changeSize": "Größe ändern: {{card}}",
     "removeCard": "Entfernen: {{card}}",
+    "addCard": "Hinzufügen: {{card}}",
     "cardFailed": "Diese Karte wurde nicht geladen. Die anderen funktionieren weiter."
   },
   "tasks": {
@@ -170,6 +171,7 @@
     "granted": "Bewilligt",
     "waiting": "Offen",
     "share": "der beantragten Summe wurden bewilligt",
+    "quarter": "Q{{number}} {{year}}",
     "bar": "{{quarter}}: {{asked}} beantragt, {{granted}} bewilligt"
   },
   "letter": {

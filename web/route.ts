@@ -8,6 +8,9 @@ export const LOG_IN = "/log-in";
 
 export const pageOf = (path: string): Page => PAGES.find((page) => PATHS[page] === `/${path.split("/")[1]}`) ?? "home";
 
+/** What is open on a page: "c1" in /funding/c1 */
+export const idOf = (path: string) => path.split("/")[2] || undefined;
+
 const listen = (tell: () => void) => {
   window.addEventListener("popstate", tell);
   return () => window.removeEventListener("popstate", tell);
