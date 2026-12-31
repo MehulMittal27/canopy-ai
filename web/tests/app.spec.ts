@@ -1,10 +1,16 @@
 /* What the first step of the web app promises (docs/frontend.md, build order, step 1): the frame and the log in page have the markup
    of the finished pages, work in three languages, for every NGO of the example data and without a mouse, and the console stays clean. */
-import { chooseNgo, expect, LANGS, logIn, NGOS, plainTest, sameMarkup, test, WORDS } from "./canopy";
+import { chooseNgo, expect, LANGS, logIn, MORNING, NGOS, plainTest, sameMarkup, test, WORDS } from "./canopy";
 
-test("the log in page has the markup of the finished page", async ({ page }) => {
-  await page.goto("/log-in");
-  await sameMarkup(page, "log-in", [".app"]);
+test("the log in page matches the finished page and shows the same village morning and evening", async ({ page }) => {
+  for (const time of [MORNING, new Date("2027-01-11T20:10:00")]) {
+    await page.clock.setFixedTime(time);
+    await page.goto("/log-in");
+    const scene = page.locator(".sp-r img");
+    await expect(scene).toHaveAttribute("src", "/scenes/village-animals.webp");
+    await scene.evaluate((img: HTMLImageElement) => img.decode());
+    await sameMarkup(page, "log-in", [".app"]);
+  }
 });
 
 test("the bars and their menus have the markup of the finished pages", async ({ page }) => {
@@ -40,6 +46,7 @@ for (const lang of LANGS) {
     }
     await page.goto("/log-in");
     await expect(page.locator("h1, form button")).toHaveText([login.title, login.button, login.newHere, login.forgot]);
+    await expect(page.locator(".sp-r img")).toHaveAccessibleName(WORDS[lang].picture["village-animals"]);
   });
 
   test(`the five entries of the menu fit on a phone: ${lang}`, async ({ page }) => {

@@ -16,6 +16,14 @@ curl -H "X-Org: savanna-vets" -H "Accept-Language: de" "http://localhost:8000/v1
 
 `X-Org` chooses the NGO: `lake-schools`, `savanna-vets` or `mountain-water`. `Accept-Language` chooses the language: `en`, `de` or `fr`.
 
+## Visitor copies
+
+Without `X-Visitor-Id`, reads show the unchanged examples. Changes return `403` with an explanation. The browser sends the same random UUID (version 4) on every request. An invalid ID returns `422`.
+
+Each ID has its own NGOs, invitations, notes, pictures, application steps and other changes. The example API keeps at most 200 visitor copies in memory per instance. A read or a write counts as a visit. When a new visitor needs room, the least recently used copy goes first. A restart or a different instance can also lose changes. A missing NGO returns `404` with `X-Org-Missing: 1`, so the demo can return to the examples without confusing it with a missing call.
+
+**Use made-up data only.** The ID separates visitors but does not prove who they are. Anyone with the ID can read or change that copy.
+
 ## The files
 
 | File | What it does |
@@ -27,7 +35,7 @@ curl -H "X-Org: savanna-vets" -H "Accept-Language: de" "http://localhost:8000/v1
 | `api/store.py` | Where the answers come from. The only file that changes when Postgres arrives |
 | `api/data/` | Example data for three NGOs in three languages |
 | `openapi.json`, `web/types.ts` | Made from the models by `scripts/export.py`. Never edit them by hand |
-| `tests/` | 311 tests. They also check that the example data follows the rules, and that labels, maps and pages fit to it |
+| `tests/` | 314 tests. They also check that the example data follows the rules, and that labels, maps and pages fit to it |
 
 ## Where each card gets its data
 
@@ -56,12 +64,13 @@ The page takes the order and the size of the cards from the answer of `/v1/me/ho
 `POST /v1/orgs` takes the name of the NGO, the first name of the person and the answers to the five first questions. It needs no `X-Org`: the answer has the id for it.
 
 ```bash
-curl -X POST http://localhost:8000/v1/orgs -H "Content-Type: application/json" -d '{
+visitor=$(python -c 'import uuid; print(uuid.uuid4())')
+curl -X POST http://localhost:8000/v1/orgs -H "X-Visitor-Id: $visitor" -H "Content-Type: application/json" -d '{
   "name": "River Gardens", "person": "Ana", "countries": [{"code": "KE", "name": "Kenya"}], "theme": "Water",
   "amount": {"min": 10000, "max": 50000, "currency": "EUR"}, "who": "German e.V.", "time": {"min_days": 14}}'
 ```
 
-The NGO starts with three tasks, but no calls, news or applications. Nobody has read a source yet. The example keeps it until the API restarts. This is what the pages must know:
+The NGO starts with three tasks, but no calls, news or applications. Nobody has read a source yet. It belongs to this visitor’s copy. This is what the pages must know:
 
 - One of the two amounts can be missing. Without `max` no call is too big for the NGO.
 - `PUT /v1/orgs/{id}` corrects the answers of a person who goes back. It answers 409 for the three NGOs of the example.
@@ -80,9 +89,7 @@ The NGO starts with three tasks, but no calls, news or applications. Nobody has 
 | Sources | `PATCH /v1/org/sources/{id}` | Switches one source on or off |
 | Colleagues | `GET`, `POST /v1/org/invitations` | An invitation is only stored. Canopy sends no message |
 
-Everything is kept until the API restarts.
-
-**Do not type a real email address.** There is no real log in yet, so everybody who reaches the API can read the invitations.
+**Do not type a real email address.** Anyone using the same visitor ID can read the stored invitations.
 
 ## Replace the example data
 

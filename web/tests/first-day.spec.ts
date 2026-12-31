@@ -3,13 +3,13 @@ import type { Page } from "@playwright/test";
 import { spotOn } from "../map";
 import shapes from "../public/maps/ea.json" with { type: "json" };
 import type { News } from "../types";
-import { askApi, cutOrCovered, expect, LANGS, NGOS, startAt, test, WORDS } from "./canopy";
+import { askApi, cutOrCovered, expect, LANGS, NGOS, startAt, test, VISITOR, WORDS } from "./canopy";
 
 const widths = [1440, 900, 390];
 
 async function firstDay(page: Page, host: string, lang: string, codes = ["KE"]) {
   const country = new Intl.DisplayNames(lang, { type: "region" }), { theme, who } = WORDS[lang].start;
-  const made = await page.request.post(`${host}/v1/orgs`, { headers: { "Accept-Language": lang }, data: {
+  const made = await page.request.post(`${host}/v1/orgs`, { headers: { ...VISITOR, "Accept-Language": lang }, data: {
     name: "River Gardens", person: "Ana", countries: codes.map((code) => ({ code, name: country.of(code) })), theme: theme.options.water,
     amount: { min: 10000, max: 50000, currency: "EUR" }, who: who.options.german_ev, time: { min_days: 14 },
   } });

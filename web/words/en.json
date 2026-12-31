@@ -1,4 +1,5 @@
 {
+  "demo": "Demo. All names, calls and numbers are made up. Please type no real data.",
   "menu": {
     "label": "Main menu",
     "home": "Home",
@@ -361,6 +362,7 @@
     "lake-morning": "Neighbours sit together under a large old tree by a lake",
     "lake-evening": "Neighbours sit together by lantern light under a large old tree",
     "village": "A village place with a house, a large tree and people in a circle",
+    "village-animals": "A village under a big tree, with people and their animals",
     "savanna": "A piece of savanna with animals and a small clinic",
     "mountains": "A mountain village with green terraces"
   }

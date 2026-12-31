@@ -2,7 +2,7 @@
    "They open from 'New here? Bring your NGO' and 'Add an NGO', and end on the new home page. Amounts use the NGO's currency, not always euros."
    "Put both fields on the first question page, above the first question. If the person is already logged in, ask only for the NGO's name. 'Next' works once the fields are filled in." */
 import type { Page } from "@playwright/test";
-import { askApi, chooseNgo, collisions, expect, LANGS, logIn, MORNING, NGOS, plainTest, sameMarkup, startAt, test, WIDTHS, WORDS } from "./canopy";
+import { askApi, chooseNgo, collisions, expect, LANGS, logIn, MORNING, NGOS, plainTest, sameMarkup, startAt, test, VISITOR, WIDTHS, WORDS } from "./canopy";
 
 const { start, login, top, menu, ngo } = WORDS.en;
 const option = (page: Page, name: string) => page.locator(".opts").getByRole("button", { name, exact: true });
@@ -155,7 +155,7 @@ for (const [i, lang] of LANGS.entries()) {
 
 test("a person whose NGO counts in Swiss francs is asked in Swiss francs", async ({ page, ownApi }) => {
   const swiss = { name: "River Gardens", person: "Ana", countries: [{ code: "PE", name: "Peru" }], theme: "Water", amount: { max: 50000, currency: "CHF" }, who: "Swiss association", time: { min_days: 28 } };
-  await fetch(`${ownApi}/v1/orgs`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(swiss) });
+  await fetch(`${ownApi}/v1/orgs`, { method: "POST", headers: { ...VISITOR, "Content-Type": "application/json" }, body: JSON.stringify(swiss) });
   await page.addInitScript(() => localStorage.setItem("canopy.createdOrgsStub", "river-gardens"));
   await logIn(page);
   await chooseNgo(page, "River Gardens");
@@ -199,7 +199,7 @@ test("going back keeps every answer, and a new answer corrects the same NGO", as
   await expect(page.locator(".ngb")).toContainText("River Library");
   const org = await askApi("river-kitchens", "/v1/org", ownApi); // the id it got the first time
   expect([org.name, org.criteria.country, org.criteria.time.min_days]).toEqual(["River Library", "Nepal", 56]);
-  expect((await fetch(`${ownApi}/v1/org`, { headers: { "X-Org": "river-library" } })).status).toBe(404);
+  expect((await fetch(`${ownApi}/v1/org`, { headers: { ...VISITOR, "X-Org": "river-library" } })).status).toBe(404);
 });
 
 test("\"Next\" waits for the name of the NGO, the first name and a country", async ({ page }) => {

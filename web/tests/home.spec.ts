@@ -1,7 +1,7 @@
 /* What the home page promises (docs/frontend.md, build order, step 2): nine cards that every person moves, resizes and removes,
    saved for the next visit, for every NGO, in three languages, with and without a mouse. */
 import type { Page } from "@playwright/test";
-import { askApi, chooseNgo, cutOrCovered, expect, LANGS, logIn, MORNING, NGOS, plainTest, sameMarkup, startAt, test, WORDS } from "./canopy";
+import { askApi, chooseNgo, cutOrCovered, expect, LANGS, logIn, MORNING, NGOS, plainTest, sameMarkup, startAt, test, VISITOR, WORDS } from "./canopy";
 
 const FIRST = ["brief", "tasks", "numbers", "calls", "places", "rate", "node", "money", "letter"]; // docs/frontend.md, the layout
 const order = (page: Page) => page.locator(".grid > .tile").evaluateAll((all) => all.map((card) => card.id.replace("card-", "")));
@@ -319,7 +319,7 @@ test("the corner of a card that grew still changes its rows", async ({ page, own
 
 test("a card beside the calls card keeps its size when the calls grow", async ({ page, ownApi }) => {
   const layout = [{ card: "calls", w: 8, h: 7 }, { card: "tasks", w: 4, h: 8 }, { card: "rate", w: 4, h: 4 }, { card: "node", w: 4, h: 3 }];
-  await fetch(`${ownApi}/v1/me/layout`, { method: "PUT", headers: { "X-Org": "lake-schools", "Content-Type": "application/json" }, body: JSON.stringify(layout) });
+  await fetch(`${ownApi}/v1/me/layout`, { method: "PUT", headers: { ...VISITOR, "X-Org": "lake-schools", "Content-Type": "application/json" }, body: JSON.stringify(layout) });
   await page.setViewportSize({ width: 1280, height: 900 });
   await logIn(page);
   await expect(page.locator("#card-calls .cn").first()).toBeVisible();

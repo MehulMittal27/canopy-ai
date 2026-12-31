@@ -1,6 +1,26 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "git": {
-    "deploymentEnabled": false
-  }
+  "services": {
+    "web": {
+      "root": "web",
+      "framework": "vite",
+      "buildCommand": "VITE_DEMO=true VITE_API= VITE_STUB_ORGS=lake-schools,savanna-vets,mountain-water npm run build",
+      "rewrites": [
+        { "source": "/(.*)", "destination": "/index.html" }
+      ]
+    },
+    "api": {
+      "root": ".",
+      "framework": "fastapi",
+      "entrypoint": "api.main:app",
+      "functions": {
+        "**/*.py": { "excludeFiles": "{docs,prototype,scripts,tests,web}/**" }
+      }
+    }
+  },
+  "rewrites": [
+    { "source": "/v1", "destination": { "service": "api" } },
+    { "source": "/v1/(.*)", "destination": { "service": "api" } },
+    { "source": "/(.*)", "destination": { "service": "web" } }
+  ]
 }

@@ -3,18 +3,30 @@ from __future__ import annotations
 
 from typing import Annotated, Literal
 
-from fastapi import Depends, FastAPI, Header, HTTPException, Query
+from fastapi import Depends, FastAPI, Header, HTTPException, Query, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
+from pydantic import UUID4
 
 from . import first_questions, store
 from . import models as m
 
+
+# The async dependency sets the request context before FastAPI copies it into worker threads.
+async def visitor(request: Request, response: Response, x_visitor_id: Annotated[UUID4 | None, Header(description="Random browser id. Without it the examples are read-only.")] = None):
+    if x_visitor_id is None and request.method not in ("GET", "HEAD"):
+        raise HTTPException(403, "The examples are read-only without an X-Visitor-Id header.")
+    response.headers["Cache-Control"] = "private, no-store"
+    with store.visit(x_visitor_id):
+        yield
+
+
 app = FastAPI(
+    dependencies=[Depends(visitor)],
     title="Canopy API",
     version="0.2.0",
     description="Everything the Canopy pages ask for. The answers are example data. All NGOs, people, calls, funders and news stories are made up.",
 )
-app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173", "http://localhost:3000"], allow_methods=["*"], allow_headers=["*"])
+app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173", "http://localhost:3000"], allow_methods=["*"], allow_headers=["*"], expose_headers=["X-Org-Missing"])
 
 
 # ---------- who asks, for which NGO, in which language ----------
@@ -30,10 +42,14 @@ def language(accept_language: Annotated[str, Header(description="en, de or fr")]
 Lang = Annotated[str, Depends(language)]
 
 
+def need_org(org: str) -> None:
+    if org not in store.orgs():
+        raise HTTPException(404, "This NGO does not exist, or you do not belong to it.", headers={"X-Org-Missing": "1"})
+
+
 def who(lang: Lang, x_org: Annotated[str, Header(description="Which NGO. A person can belong to several.")] = "lake-schools") -> Who:
     """In the real backend this checks the Keycloak token and sets the NGO for row-level security."""
-    if x_org not in store.orgs():
-        raise HTTPException(404, "This NGO does not exist, or you do not belong to it.")
+    need_org(x_org)
     return Who(x_org, lang, store.get(x_org, "home", lang)["person"]["id"])
 
 
@@ -61,8 +77,7 @@ def post_org(answers: m.OrgIn, lang: Lang):
 @app.put("/v1/orgs/{org_id}", response_model=m.Org, tags=["NGO"], summary="Correct the first answers")
 def put_org(org_id: str, answers: m.OrgIn, lang: Lang):
     """For a person who goes back from the last page of the first questions. The NGO keeps its id and starts again with the new answers."""
-    if org_id not in store.orgs():
-        raise HTTPException(404, "This NGO does not exist.")
+    need_org(org_id)
     if not store.is_new(org_id):
         raise HTTPException(409, "This NGO has started already.")
     return store.get(store.add_org(answers.model_dump(), lang, org_id), "org", lang)
@@ -114,7 +129,7 @@ def patch_source(source_id: str, change: m.SourcePatch, me: Me):
 def get_home(me: Me):
     return {
         **store.get(me.org, "home", me.lang), "first_day": store.is_new(me.org),
-        "picture": store._db[me.org]["org"]["picture"], "layout": store.layout(me.org, me.person),
+        "picture": store.records(me.org)["org"]["picture"], "layout": store.layout(me.org, me.person),
     }
 
 
@@ -197,7 +212,7 @@ def get_notes(call_id: str, me: Me):
 def post_note(call_id: str, note: m.NoteIn, me: Me):
     need(store.find(me.org, "calls", call_id), "call")
     entry = {"who": me.person, "date": store.today(me.org).isoformat(), "text": note.text}
-    store.notes(me.org, call_id).append(entry)
+    store.add_note(me.org, call_id, entry)
     return entry
 
 
@@ -249,7 +264,7 @@ def get_letter(me: Me):
 
 @app.post("/v1/letters/{letter_id}/send", response_model=m.Letter, tags=["Other cards"], summary="Send the letter now")
 def send_letter(letter_id: str, me: Me):
-    letter = store._db[me.org]["letter"]
+    letter = store.records(me.org)["letter"]
     if letter["id"] != letter_id:
         raise HTTPException(404, "This letter does not exist.")
     letter["state"] = "sent"

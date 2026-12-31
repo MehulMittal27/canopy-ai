@@ -13,6 +13,27 @@
         ],
         "summary": "What the five first questions offer",
         "operationId": "get_first_questions_v1_first_questions_get",
+        "parameters": [
+          {
+            "name": "x-visitor-id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid4"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Random browser id. Without it the examples are read-only.",
+              "title": "X-Visitor-Id"
+            },
+            "description": "Random browser id. Without it the examples are read-only."
+          }
+        ],
         "responses": {
           "200": {
             "description": "Successful Response",
@@ -20,6 +41,16 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/FirstQuestions"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
                 }
               }
             }
@@ -36,6 +67,25 @@
         "description": "Needs no `X-Org`: the answer has the id for it. The NGO starts with three tasks and no calls or news.",
         "operationId": "post_org_v1_orgs_post",
         "parameters": [
+          {
+            "name": "x-visitor-id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid4"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Random browser id. Without it the examples are read-only.",
+              "title": "X-Visitor-Id"
+            },
+            "description": "Random browser id. Without it the examples are read-only."
+          },
           {
             "name": "accept-language",
             "in": "header",
@@ -102,6 +152,25 @@
             }
           },
           {
+            "name": "x-visitor-id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid4"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Random browser id. Without it the examples are read-only.",
+              "title": "X-Visitor-Id"
+            },
+            "description": "Random browser id. Without it the examples are read-only."
+          },
+          {
             "name": "accept-language",
             "in": "header",
             "required": false,
@@ -156,6 +225,25 @@
         "summary": "Name, countries, picture and the five criteria",
         "operationId": "get_org_v1_org_get",
         "parameters": [
+          {
+            "name": "x-visitor-id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid4"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Random browser id. Without it the examples are read-only.",
+              "title": "X-Visitor-Id"
+            },
+            "description": "Random browser id. Without it the examples are read-only."
+          },
           {
             "name": "x-org",
             "in": "header",
@@ -212,6 +300,25 @@
         "description": "A new amount or a new number of days gives every call a new rating, by the fixed rules.",
         "operationId": "patch_org_v1_org_patch",
         "parameters": [
+          {
+            "name": "x-visitor-id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid4"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Random browser id. Without it the examples are read-only.",
+              "title": "X-Visitor-Id"
+            },
+            "description": "Random browser id. Without it the examples are read-only."
+          },
           {
             "name": "x-org",
             "in": "header",
@@ -280,6 +387,25 @@
         "operationId": "get_team_v1_org_team_get",
         "parameters": [
           {
+            "name": "x-visitor-id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid4"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Random browser id. Without it the examples are read-only.",
+              "title": "X-Visitor-Id"
+            },
+            "description": "Random browser id. Without it the examples are read-only."
+          },
+          {
             "name": "x-org",
             "in": "header",
             "required": false,
@@ -337,6 +463,25 @@
         "operationId": "get_invitations_v1_org_invitations_get",
         "parameters": [
           {
+            "name": "x-visitor-id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid4"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Random browser id. Without it the examples are read-only.",
+              "title": "X-Visitor-Id"
+            },
+            "description": "Random browser id. Without it the examples are read-only."
+          },
+          {
             "name": "x-org",
             "in": "header",
             "required": false,
@@ -392,6 +537,25 @@
         "description": "The invitation is only stored. Canopy sends no message.",
         "operationId": "post_invitation_v1_org_invitations_post",
         "parameters": [
+          {
+            "name": "x-visitor-id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid4"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Random browser id. Without it the examples are read-only.",
+              "title": "X-Visitor-Id"
+            },
+            "description": "Random browser id. Without it the examples are read-only."
+          },
           {
             "name": "x-org",
             "in": "header",
@@ -460,6 +624,25 @@
         "operationId": "get_sources_v1_org_sources_get",
         "parameters": [
           {
+            "name": "x-visitor-id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid4"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Random browser id. Without it the examples are read-only.",
+              "title": "X-Visitor-Id"
+            },
+            "description": "Random browser id. Without it the examples are read-only."
+          },
+          {
             "name": "x-org",
             "in": "header",
             "required": false,
@@ -524,6 +707,25 @@
               "type": "string",
               "title": "Source Id"
             }
+          },
+          {
+            "name": "x-visitor-id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid4"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Random browser id. Without it the examples are read-only.",
+              "title": "X-Visitor-Id"
+            },
+            "description": "Random browser id. Without it the examples are read-only."
           },
           {
             "name": "x-org",
@@ -593,6 +795,25 @@
         "operationId": "get_home_v1_me_home_get",
         "parameters": [
           {
+            "name": "x-visitor-id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid4"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Random browser id. Without it the examples are read-only.",
+              "title": "X-Visitor-Id"
+            },
+            "description": "Random browser id. Without it the examples are read-only."
+          },
+          {
             "name": "x-org",
             "in": "header",
             "required": false,
@@ -650,6 +871,25 @@
         "description": "An empty list brings back the cards every person starts with. The next `/v1/me/home` has them.",
         "operationId": "put_layout_v1_me_layout_put",
         "parameters": [
+          {
+            "name": "x-visitor-id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid4"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Random browser id. Without it the examples are read-only.",
+              "title": "X-Visitor-Id"
+            },
+            "description": "Random browser id. Without it the examples are read-only."
+          },
           {
             "name": "x-org",
             "in": "header",
@@ -726,6 +966,25 @@
         "operationId": "get_tasks_v1_me_tasks_get",
         "parameters": [
           {
+            "name": "x-visitor-id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid4"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Random browser id. Without it the examples are read-only.",
+              "title": "X-Visitor-Id"
+            },
+            "description": "Random browser id. Without it the examples are read-only."
+          },
+          {
             "name": "x-org",
             "in": "header",
             "required": false,
@@ -790,6 +1049,25 @@
               "type": "string",
               "title": "Task Id"
             }
+          },
+          {
+            "name": "x-visitor-id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid4"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Random browser id. Without it the examples are read-only.",
+              "title": "X-Visitor-Id"
+            },
+            "description": "Random browser id. Without it the examples are read-only."
           },
           {
             "name": "x-org",
@@ -867,6 +1145,25 @@
         "operationId": "get_notifications_v1_me_notifications_get",
         "parameters": [
           {
+            "name": "x-visitor-id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid4"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Random browser id. Without it the examples are read-only.",
+              "title": "X-Visitor-Id"
+            },
+            "description": "Random browser id. Without it the examples are read-only."
+          },
+          {
             "name": "x-org",
             "in": "header",
             "required": false,
@@ -923,6 +1220,25 @@
         "summary": "The four number cards",
         "operationId": "get_numbers_v1_numbers_get",
         "parameters": [
+          {
+            "name": "x-visitor-id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid4"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Random browser id. Without it the examples are read-only.",
+              "title": "X-Visitor-Id"
+            },
+            "description": "Random browser id. Without it the examples are read-only."
+          },
           {
             "name": "x-org",
             "in": "header",
@@ -1030,6 +1346,25 @@
             }
           },
           {
+            "name": "x-visitor-id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid4"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Random browser id. Without it the examples are read-only.",
+              "title": "X-Visitor-Id"
+            },
+            "description": "Random browser id. Without it the examples are read-only."
+          },
+          {
             "name": "x-org",
             "in": "header",
             "required": false,
@@ -1096,6 +1431,25 @@
             }
           },
           {
+            "name": "x-visitor-id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid4"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Random browser id. Without it the examples are read-only.",
+              "title": "X-Visitor-Id"
+            },
+            "description": "Random browser id. Without it the examples are read-only."
+          },
+          {
             "name": "x-org",
             "in": "header",
             "required": false,
@@ -1158,6 +1512,25 @@
               "type": "string",
               "title": "Call Id"
             }
+          },
+          {
+            "name": "x-visitor-id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid4"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Random browser id. Without it the examples are read-only.",
+              "title": "X-Visitor-Id"
+            },
+            "description": "Random browser id. Without it the examples are read-only."
           },
           {
             "name": "x-org",
@@ -1237,6 +1610,25 @@
             }
           },
           {
+            "name": "x-visitor-id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid4"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Random browser id. Without it the examples are read-only.",
+              "title": "X-Visitor-Id"
+            },
+            "description": "Random browser id. Without it the examples are read-only."
+          },
+          {
             "name": "x-org",
             "in": "header",
             "required": false,
@@ -1313,6 +1705,25 @@
             }
           },
           {
+            "name": "x-visitor-id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid4"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Random browser id. Without it the examples are read-only.",
+              "title": "X-Visitor-Id"
+            },
+            "description": "Random browser id. Without it the examples are read-only."
+          },
+          {
             "name": "x-org",
             "in": "header",
             "required": false,
@@ -1375,6 +1786,25 @@
               "type": "string",
               "title": "Call Id"
             }
+          },
+          {
+            "name": "x-visitor-id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid4"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Random browser id. Without it the examples are read-only.",
+              "title": "X-Visitor-Id"
+            },
+            "description": "Random browser id. Without it the examples are read-only."
           },
           {
             "name": "x-org",
@@ -1453,6 +1883,25 @@
             }
           },
           {
+            "name": "x-visitor-id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid4"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Random browser id. Without it the examples are read-only.",
+              "title": "X-Visitor-Id"
+            },
+            "description": "Random browser id. Without it the examples are read-only."
+          },
+          {
             "name": "x-org",
             "in": "header",
             "required": false,
@@ -1517,6 +1966,25 @@
         "summary": "Applications that were sent or granted",
         "operationId": "get_applications_v1_applications_get",
         "parameters": [
+          {
+            "name": "x-visitor-id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid4"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Random browser id. Without it the examples are read-only.",
+              "title": "X-Visitor-Id"
+            },
+            "description": "Random browser id. Without it the examples are read-only."
+          },
           {
             "name": "x-org",
             "in": "header",
@@ -1584,6 +2052,25 @@
               "default": "quarter",
               "title": "By"
             }
+          },
+          {
+            "name": "x-visitor-id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid4"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Random browser id. Without it the examples are read-only.",
+              "title": "X-Visitor-Id"
+            },
+            "description": "Random browser id. Without it the examples are read-only."
           },
           {
             "name": "x-org",
@@ -1687,6 +2174,25 @@
             }
           },
           {
+            "name": "x-visitor-id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid4"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Random browser id. Without it the examples are read-only.",
+              "title": "X-Visitor-Id"
+            },
+            "description": "Random browser id. Without it the examples are read-only."
+          },
+          {
             "name": "x-org",
             "in": "header",
             "required": false,
@@ -1763,6 +2269,25 @@
             }
           },
           {
+            "name": "x-visitor-id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid4"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Random browser id. Without it the examples are read-only.",
+              "title": "X-Visitor-Id"
+            },
+            "description": "Random browser id. Without it the examples are read-only."
+          },
+          {
             "name": "x-org",
             "in": "header",
             "required": false,
@@ -1820,6 +2345,25 @@
         "operationId": "get_node_v1_node_status_get",
         "parameters": [
           {
+            "name": "x-visitor-id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid4"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Random browser id. Without it the examples are read-only.",
+              "title": "X-Visitor-Id"
+            },
+            "description": "Random browser id. Without it the examples are read-only."
+          },
+          {
             "name": "x-org",
             "in": "header",
             "required": false,
@@ -1876,6 +2420,25 @@
         "summary": "Card “Friday letter”",
         "operationId": "get_letter_v1_letters_next_get",
         "parameters": [
+          {
+            "name": "x-visitor-id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid4"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Random browser id. Without it the examples are read-only.",
+              "title": "X-Visitor-Id"
+            },
+            "description": "Random browser id. Without it the examples are read-only."
+          },
           {
             "name": "x-org",
             "in": "header",
@@ -1941,6 +2504,25 @@
               "type": "string",
               "title": "Letter Id"
             }
+          },
+          {
+            "name": "x-visitor-id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid4"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Random browser id. Without it the examples are read-only.",
+              "title": "X-Visitor-Id"
+            },
+            "description": "Random browser id. Without it the examples are read-only."
           },
           {
             "name": "x-org",

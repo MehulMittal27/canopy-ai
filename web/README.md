@@ -22,6 +22,20 @@ Open http://localhost:5173. The API lets only the ports 5173 and 3000 in.
 | `npm run preview` | Shows the built app on port 3000 |
 | `npm test` | Opens the app in a browser and compares it with the finished pages. Run `npx playwright install chromium` once before. It starts the API with `uvicorn`, so the Python packages must be there |
 
+## On Vercel
+
+With the repository connected at its root and `main` as the production branch, Vercel builds a preview for each pull request and updates the live site on merges to `main`.
+
+[The two services](../vercel.json) share one address. FastAPI starts at `api.main:app` from the project root, where `requirements.txt` lives. It handles `/v1` and everything below it. The Vite site serves the other addresses, including direct links like `/funding/c1`.
+
+The Vercel build leaves `VITE_API` empty, sets `VITE_STUB_ORGS` to the three example NGOs and sets `VITE_DEMO=true`. That last setting shows a reminder on every page, including log in, in the chosen language. The local `.env` leaves it off.
+
+**Use made-up data only.** Each browser makes a random visitor ID with `crypto.randomUUID()`, keeps it in local storage and sends it with every API request. Other visitors get separate copies of the examples. Tabs in the same browser profile share a copy. Anyone with the ID can use it. It is not a real login.
+
+Anything a visitor saves can disappear. Each API instance keeps only the 200 most recently used copies in memory. A restart, a different instance or a long gap between visits can bring back the original examples. If a new NGO is gone, the demo returns to the examples.
+
+To check a preview without changing any data, run `CANOPY_PREVIEW=https://your-preview.vercel.app npx playwright test -c preview` in `web/` with the preview address. This checks the three NGOs, the warning in all three languages, recovery when a created NGO disappears, API routing and a direct link before and after a reload.
+
 ## The log in is a stub
 
 **There is no real log in yet.** `logInStub.ts` lets everybody in. It never reads, sends or keeps the email and the password. The NGOs of the person come from `VITE_STUB_ORGS` in `.env`, together with the ones that were created in this browser. Keycloak replaces this one file later.
@@ -42,7 +56,7 @@ Home says when the first calls will arrive, at the hour the NGO chose under Look
 
 Open a call from Home, Funding or search. Choose a criterion to mark its passage in the text. A dashed box shows what the call does not say. Saving a call sets its step to Deciding. You can let it go again until work starts. The page of a call that does not exist says so and leads back to all calls.
 
-The example API keeps saved calls and team notes until it restarts. It accepts a share with a note and confirms the recipients, but does not deliver messages or schedule reminders.
+The example API keeps saved calls and team notes in the visitor’s copy. It accepts a share with a note and confirms the recipients, but does not deliver messages or schedule reminders.
 
 ## News
 
