@@ -23,14 +23,17 @@ class Who:
         self.org, self.lang, self.person = org, lang, person
 
 
-def who(
-    x_org: Annotated[str, Header(description="Which NGO. A person can belong to several.")] = "lake-schools",
-    accept_language: Annotated[str, Header(description="en, de or fr")] = "en",
-) -> Who:
+def language(accept_language: Annotated[str, Header(description="en, de or fr")] = "en") -> str:
+    return next((p.strip()[:2].lower() for p in accept_language.split(",") if p.strip()[:2].lower() in store.LANGS), "en")
+
+
+Lang = Annotated[str, Depends(language)]
+
+
+def who(lang: Lang, x_org: Annotated[str, Header(description="Which NGO. A person can belong to several.")] = "lake-schools") -> Who:
     """In the real backend this checks the Keycloak token and sets the NGO for row-level security."""
     if x_org not in store.orgs():
         raise HTTPException(404, "This NGO does not exist, or you do not belong to it.")
-    lang = next((p.strip()[:2].lower() for p in accept_language.split(",") if p.strip()[:2].lower() in store.LANGS), "en")
     return Who(x_org, lang, store.get(x_org, "home", lang)["person"]["id"])
 
 
@@ -44,6 +47,12 @@ def need(item, what: str):
 
 
 # ---------- the NGO ----------
+@app.post("/v1/orgs", response_model=m.Org, status_code=201, tags=["NGO"], summary="Create an NGO")
+def post_org(answers: m.OrgIn, lang: Lang):
+    """Needs no `X-Org`: the answer has the id for it. The NGO starts empty, because no source was read for it yet."""
+    return store.get(store.add_org(answers.model_dump(), lang), "org", lang)
+
+
 @app.get("/v1/org", response_model=m.Org, tags=["NGO"], summary="Name, countries, picture and the five criteria")
 def get_org(me: Me):
     return store.get(me.org, "org", me.lang)
@@ -203,7 +212,7 @@ def get_news(me: Me, days: Annotated[int, Query(ge=1, le=90)] = 7, country: str 
 # ---------- the other cards ----------
 @app.get("/v1/rates", response_model=m.Rate, tags=["Other cards"], summary="Card “Exchange rate”")
 def get_rate(me: Me, pair: Annotated[str | None, Query(examples=["EUR-BIF"])] = None):
-    rate = store.get(me.org, "rate", me.lang)
+    rate = need(store.get(me.org, "rate", me.lang), "exchange rate")
     if pair and pair != f"{rate['base']}-{rate['quote']}":
         raise HTTPException(404, "The example has only one pair per NGO.")
     return rate

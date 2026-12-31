@@ -110,6 +110,7 @@ function SourceRow({ source: { name, on, ok, read_at }, words: { t }, onSwitch }
       {failed ? <span className="mut bad" role="alert">{t("ngo.saveFailed")}</span>
         : !now ? <span className="mut">{t("ngo.sourceOff")}</span>
         : ok && read_at ? <span className="mut">{t("ngo.sourceRead", { time: read_at.slice(11, 16) })}</span>
+        : ok ? <span className="mut">{t("ngo.sourceNew")}</span>
         : <span className="mut bad">{t("ngo.sourceFailed")}</span>}
     </div>
   );

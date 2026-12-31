@@ -135,6 +135,15 @@ export interface CriteriaResult {
   time: "fit" | "check" | "unknown" | "nofit";
 }
 
+/** The first amounts of a new NGO. They decide its currency. */
+export interface FirstRange {
+  /** Missing when every small amount is welcome */
+  min?: number | null;
+  max: number;
+  /** Three letters, ISO 4217 */
+  currency: string;
+}
+
 export interface Home {
   date: string;
   /** When this morning was ready. A new hour of the NGO counts from tomorrow */
@@ -278,9 +287,21 @@ export interface Org {
   ready_at: string;
   /** lake (changes with the time of day), lake-morning, lake-evening, village, savanna, mountains, or the address of the NGO's own photo */
   picture: string;
-  /** Which map the page draws */
-  map: string;
+  /** Which map the page draws. Null while there is no map of these countries */
+  map: string | null;
   criteria: Criteria;
+}
+
+/** The names, and the answers to the five first questions. What a person writes counts in every language. */
+export interface OrgIn {
+  name: string;
+  /** First name of the person who creates the NGO and looks after it. The real log in will know it */
+  person: string;
+  countries: Country[];
+  theme: string;
+  amount: FirstRange;
+  who: string;
+  time: TimeRule;
 }
 
 export interface OrgPatch {
@@ -362,6 +383,7 @@ export interface Source {
   on: boolean;
   /** False when the source did not answer in the last run */
   ok: boolean;
+  /** Null with ok: a new source, nobody has read it yet */
   read_at: string | null;
 }
 

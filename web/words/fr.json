@@ -263,6 +263,7 @@
     "amountOrder": "Le premier montant est plus élevé que le second.",
     "sourceRead": "lue aujourd’hui à {{time}}",
     "sourceFailed": "injoignable depuis hier",
+    "sourceNew": "pas encore lue",
     "sourceOff": "désactivée",
     "admin": "Admin",
     "editor": "Rédaction",

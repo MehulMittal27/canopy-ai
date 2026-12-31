@@ -7,7 +7,10 @@ from __future__ import annotations
 
 import copy
 import json
-from datetime import date
+import re
+import unicodedata
+from datetime import date, timedelta
+from itertools import count
 from pathlib import Path
 
 from . import rules
@@ -40,6 +43,65 @@ def orgs() -> list[str]:
 def today(org: str) -> date:
     """The example data has a fixed day. A real backend returns date.today()."""
     return date.fromisoformat(_db[org]["home"]["date"])
+
+
+# ---------- a new NGO ----------
+def add_org(answers: dict, lang: str) -> str:
+    """Keeps an empty NGO with one person, and gives back its id."""
+    org, now = _new_id(answers["name"]), today(next(iter(_example)))
+    person, quarter = {"id": _slug(answers["person"]) or "admin", "name": answers["person"]}, now.year * 4 + (now.month - 1) // 3
+    _db[org] = {
+        "org": {
+            "id": org, "name": answers["name"], "short": _short(answers["name"]), "legal_form": answers["who"], "field": answers["theme"],
+            "countries": answers["countries"], "languages": [lang], "ready_at": "06:00", "picture": "lake", "map": _map(answers["countries"]),
+            "criteria": {"country": ", ".join(c["name"] for c in answers["countries"]), **{k: answers[k] for k in ("theme", "amount", "who", "time")}},
+        },
+        "team": {"items": [{**person, "role": "admin"}]},
+        "home": {"date": now.isoformat(), "ready_at": "06:00", "person": person, "brief": [], "layout": copy.deepcopy(FIRST_CARDS)},
+        **{key: {"items": []} for key in ("tasks", "calls", "applications", "news", "notifications")},
+        "sources": {"items": _first_sources()},
+        "money": {"currency": answers["amount"]["currency"], "quarters": [{"quarter": f"{q // 4}-Q{q % 4 + 1}", "asked": 0, "granted": 0, "waiting": 0} for q in range(quarter - 8, quarter)]},
+        "rate": None,
+        "node": {"connected": False, "done_this_week": 0, "running": 0, "waiting": 0, "last_seen": None},
+        "letter": {"id": "d1", "for": person["name"], "send_on": (now + timedelta(days=(4 - now.weekday()) % 7)).isoformat(), "state": "draft", "points": []},
+    }
+    return org
+
+
+# The exchange rate, the money and the letter have nothing to say on the first day. A person can add these cards.
+FIRST_CARDS = [
+    {"card": card, "w": w, "h": h}
+    for card, w, h in (("brief", 8, 8), ("tasks", 4, 8), ("numbers", 12, 2), ("calls", 12, 9), ("places", 8, 7), ("node", 4, 3))
+]
+
+
+def _slug(text: str) -> str:
+    """Only a to z, digits and hyphens, because the id of an NGO travels in a header."""
+    plain = unicodedata.normalize("NFKD", text.casefold()).encode("ascii", "ignore").decode()
+    return re.sub(r"[^a-z0-9]+", "-", plain).strip("-")
+
+
+def _new_id(name: str) -> str:
+    first = _slug(name) or "ngo"
+    return first if first not in _db else next(i for n in count(2) if (i := f"{first}-{n}") not in _db)
+
+
+def _short(name: str) -> str:
+    words = name.split()
+    return (words[0][0] + words[1][0] if len(words) > 1 else name[:2]).upper()
+
+
+def _map(countries: list[dict]) -> str | None:
+    """The example has the maps its own NGOs need. The first country with a map decides."""
+    maps = {c["code"]: ngo["org"]["map"] for ngo in _example.values() for c in ngo["org"]["countries"]}
+    return next((maps[c["code"]] for c in countries if c["code"] in maps), None)
+
+
+def _first_sources() -> list[dict]:
+    """The sources that every NGO of the example has. All the others belong to one country."""
+    lists = [ngo["sources"]["items"] for ngo in _example.values()]
+    shared = [s["name"] for s in lists[0] if all(any(o["name"] == s["name"] for o in other) for other in lists[1:])]
+    return [{"id": f"s{n}", "name": name, "on": True, "ok": True, "read_at": None} for n, name in enumerate(shared, 1)]
 
 
 def in_lang(value, lang: str):
@@ -168,7 +230,7 @@ def numbers(org: str, lang: str) -> dict:
         "calls": {"open": len(calls), **{r: sum(c["rating"] == r for c in calls) for r in ("fit", "check", "unknown", "nofit")}, "new": sum(c["new"] for c in calls)},
         "next_deadline": first and {"call": first["id"], "title": first["short"], "date": first["deadline"], "days": (date.fromisoformat(first["deadline"]) - today(org)).days},
         "money": {"currency": year["currency"], **{k: sum(q[k] for q in year["quarters"][-4:]) for k in ("asked", "granted", "waiting")}},
-        "sources": {"total": len(read), "answered": sum(s["ok"] for s in read), "failed": [s["name"] for s in read if not s["ok"]]},
+        "sources": {"total": len(read), "answered": sum(s["ok"] and s["read_at"] is not None for s in read), "failed": [s["name"] for s in read if not s["ok"]]},
     }, lang)
 
 

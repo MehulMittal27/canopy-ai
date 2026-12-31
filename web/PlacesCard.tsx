@@ -18,7 +18,7 @@ export function PlacesCard({ api, words, home, org, place }: CardProps) {
         return (
           <div className="two1">
             <NewsList stories={stories} chosen={chosen} today={home.date} words={words} onChoose={setPressed} />
-            <NewsMap shapes={shapes} stories={stories} chosen={chosen} org={org} words={words} onChoose={setPressed} />
+            {shapes && <NewsMap shapes={shapes} stories={stories} chosen={chosen} org={org} words={words} onChoose={setPressed} />}
           </div>
         );
       }}

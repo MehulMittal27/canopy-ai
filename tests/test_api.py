@@ -239,6 +239,74 @@ def test_an_invitation_is_only_stored():
         assert invite(wrong).status_code == 422
 
 
+# The answers to the five first questions make an NGO (api/README.md, "A new NGO")
+GARDENS = {
+    "name": "River Gardens", "person": "Ana", "countries": [{"code": "PE", "name": "Peru"}, {"code": "KE", "name": "Kenya"}], "theme": "Water, food",
+    "amount": {"min": 10000, "max": 50000, "currency": "CHF"}, "who": "Swiss association", "time": {"min_days": 28},
+}
+
+
+def create(lang="en", **other):
+    return client.post("/v1/orgs", json={**GARDENS, **other}, headers={"Accept-Language": lang})
+
+
+def test_a_new_ngo_has_the_answers_of_the_person_and_nothing_else():
+    created = create("de")
+    assert created.status_code == 201 and created.json() == ask("/v1/org", "river-gardens").json() == {
+        "id": "river-gardens", "name": "River Gardens", "short": "RG", "legal_form": "Swiss association", "field": "Water, food",
+        "countries": [{"code": "PE", "name": "Peru"}, {"code": "KE", "name": "Kenya"}], "languages": ["de"], "ready_at": "06:00", "picture": "lake", "map": "ea",
+        "criteria": {"country": "Peru, Kenya", "theme": "Water, food", "amount": {"min": 10000, "max": 50000, "currency": "CHF"}, "who": "Swiss association", "time": {"min_days": 28}},
+    }
+    assert ask("/v1/org/team", "river-gardens").json()["items"] == [{"id": "ana", "name": "Ana", "role": "admin"}]
+    home = ask("/v1/me/home", "river-gardens").json()
+    assert home["person"] == {"id": "ana", "name": "Ana"} and home["brief"] == [] and not {"rate", "money", "letter"} & {c["card"] for c in home["layout"]}
+    numbers = ask("/v1/numbers", "river-gardens").json()
+    assert numbers["calls"]["open"] == 0 and numbers["next_deadline"] is None and numbers["sources"] == {"total": 3, "answered": 0, "failed": []}
+    money = ask("/v1/money", "river-gardens").json()
+    assert money["currency"] == "CHF" and [q["quarter"] for q in money["quarters"]] == [q["quarter"] for q in ask("/v1/money").json()["quarters"]]
+
+
+@pytest.mark.parametrize("lang", LANGS)
+def test_every_address_answers_for_a_new_ngo(lang):
+    create()
+    for path in GETS:
+        answer = ask(path.replace("{call_id}", "c1"), "river-gardens", lang)
+        assert answer.status_code == (404 if "{call_id}" in path or path == "/v1/rates" else 200), path
+        assert '"en":' not in answer.text, path
+
+
+def test_a_new_ngo_changes_its_own_things_only():
+    create()
+    assert ask("/v1/org", "river-gardens", method="PATCH", json={"criteria": {"amount": {"min": None, "max": 80000}, "theme": "Water"}}).json()["criteria"]["amount"] == {"min": None, "max": 80000, "currency": "CHF"}
+    ask("/v1/org/sources/s1", "river-gardens", method="PATCH", json={"on": False})
+    ask("/v1/org/invitations", "river-gardens", method="POST", json={"email": "ben@example.org"})
+    assert ask("/v1/org/invitations", "river-gardens").json()["items"] == [{"email": "ben@example.org", "by": "ana", "date": "2027-01-11"}]
+    for org in ORGS:
+        assert ask("/v1/org/invitations", org).json()["items"] == [] and ask("/v1/org/sources", org).json()["items"][0]["on"]
+    create(name="Hill Library")
+    assert ask("/v1/org/sources", "hill-library").json()["items"][0]["on"] and ask("/v1/org", "hill-library").json()["criteria"]["theme"] == "Water, food"
+
+
+def test_two_ngos_can_have_the_same_name():
+    ids = [create(name=name).json()["id"] for name in ("Lake Schools", "Lake Schools", "Écoles du Lac", "水")]
+    assert ids == ["lake-schools-2", "lake-schools-3", "ecoles-du-lac", "ngo"]
+    assert ask("/v1/org").json()["criteria"]["amount"]["currency"] == "EUR" and ask("/v1/org", "ngo").json()["name"] == "水"
+
+
+@pytest.mark.parametrize("codes,map", [(["BI"], "bi"), (["MW"], "ea"), (["PE", "NP", "BI"], "np"), (["PE"], None)])
+def test_the_first_country_with_a_map_decides_the_map(codes, map):
+    assert create(countries=[{"code": code, "name": code} for code in codes]).json()["map"] == map
+
+
+@pytest.mark.parametrize("wrong", [
+    {"name": " "}, {"person": ""}, {"countries": []}, {"countries": [{"code": "Peru", "name": "Peru"}]}, {"theme": " "}, {"who": ""}, {"time": {"min_days": -1}},
+    {"amount": {"min": 10000, "max": 50000}}, {"amount": {"min": 10000, "max": 50000, "currency": "euro"}}, {"amount": {"min": 60000, "max": 50000, "currency": "EUR"}},
+])
+def test_answers_that_make_no_sense_create_no_ngo(wrong):
+    assert create(**wrong).status_code == 422
+    assert tuple(sorted(store.orgs())) == tuple(sorted(ORGS))
+
+
 def test_one_ngo_never_sees_another():
     ask("/v1/calls/c1", method="PATCH", json={"step": "deciding"})
     assert ask("/v1/calls/c1", "mountain-water").json()["step"] is None

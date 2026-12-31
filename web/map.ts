@@ -49,8 +49,9 @@ export function nameSides(pins: Pin[]): Record<string, NamePlace> {
   return sides;
 }
 
-/** Loads the shapes. `name` is org.map. */
-export async function loadMap(name: string): Promise<MapShapes> {
+/** Loads the shapes. `name` is org.map, and null means that nobody has drawn these countries yet. */
+export async function loadMap(name: string | null): Promise<MapShapes | null> {
+  if (!name) return null;
   const answer = await fetch(`/maps/${name}.json`);
   if (!answer.ok) throw new Error(`There is no map with the name ${name}.`);
   return answer.json();

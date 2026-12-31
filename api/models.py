@@ -14,12 +14,13 @@ Rating = Literal["fit", "check", "unknown", "nofit"]
 Criterion = Literal["country", "theme", "amount", "who", "time"]
 Step = Literal["deciding", "writing", "sent", "granted"]
 Card = Literal["brief", "tasks", "numbers", "calls", "places", "rate", "node", "money", "letter"]
+OwnWords = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=200)]
 
 
 # ---------- the NGO ----------
 class Country(BaseModel):
-    code: str = Field(description="Two letters, ISO 3166", examples=["KE"])
-    name: str
+    code: str = Field(pattern=r"^[A-Z]{2}$", description="Two letters, ISO 3166", examples=["KE"])
+    name: OwnWords
 
 
 class AmountRange(BaseModel):
@@ -52,7 +53,7 @@ class Org(BaseModel):
     languages: list[str]
     ready_at: str = Field(description="When the morning must be ready", examples=["06:00"])
     picture: str = Field(description="lake (changes with the time of day), lake-morning, lake-evening, village, savanna, mountains, or the address of the NGO's own photo")
-    map: str = Field(description="Which map the page draws")
+    map: str | None = Field(description="Which map the page draws. Null while there is no map of these countries")
     criteria: Criteria
 
 
@@ -78,7 +79,7 @@ class Source(BaseModel):
     name: str
     on: bool
     ok: bool = Field(description="False when the source did not answer in the last run")
-    read_at: datetime | None
+    read_at: datetime | None = Field(description="Null with ok: a new source, nobody has read it yet")
 
 
 # ---------- home ----------
@@ -345,9 +346,6 @@ class Notifications(BaseModel):
     items: list[Notification]
 
 
-OwnWords = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=200)]
-
-
 class RangePatch(BaseModel):
     """In the currency the NGO already uses."""
 
@@ -375,6 +373,24 @@ class OrgPatch(BaseModel):
     ready_at: str | None = Field(default=None, pattern=r"^([01]\d|2[0-3]):[0-5]\d$")
     picture: str | None = Field(default=None, min_length=1)
     criteria: CriteriaPatch | None = None
+
+
+class FirstRange(RangePatch):
+    """The first amounts of a new NGO. They decide its currency."""
+
+    currency: str = Field(pattern=r"^[A-Z]{3}$", description="Three letters, ISO 4217", examples=["EUR"])
+
+
+class OrgIn(BaseModel):
+    """The names, and the answers to the five first questions. What a person writes counts in every language."""
+
+    name: OwnWords
+    person: OwnWords = Field(description="First name of the person who creates the NGO and looks after it. The real log in will know it")
+    countries: list[Country] = Field(min_length=1)
+    theme: OwnWords
+    amount: FirstRange
+    who: OwnWords
+    time: TimeRule
 
 
 class InvitationIn(BaseModel):

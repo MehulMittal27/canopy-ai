@@ -114,7 +114,7 @@ date("2027-01-22");                       // 22 Jan
 
 ## The maps
 
-`org.map` in the answer of the API names the file. `spotOn()` turns the place of a story into a point on the map, and `nameSides()` finds the side of the pin with room for its name. The shapes come from [Natural Earth](https://www.naturalearthdata.com) and are free to use.
+`org.map` in the answer of the API names the file. It is null while nobody has drawn the countries of the NGO: then the news stand alone. `spotOn()` turns the place of a story into a point on the map, and `nameSides()` finds the side of the pin with room for its name. The shapes come from [Natural Earth](https://www.naturalearthdata.com) and are free to use.
 
 ## The leaves
 

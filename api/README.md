@@ -21,12 +21,12 @@ curl -H "X-Org: savanna-vets" -H "Accept-Language: de" "http://localhost:8000/v1
 | File | What it does |
 | --- | --- |
 | `api/models.py` | The contract: every field of every answer |
-| `api/main.py` | 23 addresses |
+| `api/main.py` | 24 addresses |
 | `api/rules.py` | The fixed rules for the five criteria and for the plan until the deadline |
 | `api/store.py` | Where the answers come from. The only file that changes when Postgres arrives |
 | `api/data/` | Example data for three NGOs in three languages |
 | `openapi.json`, `web/types.ts` | Made from the models by `scripts/export.py`. Never edit them by hand |
-| `tests/` | 270 tests. They also check that the example data follows the rules, and that labels, maps and pages fit to it |
+| `tests/` | 290 tests. They also check that the example data follows the rules, and that labels, maps and pages fit to it |
 
 ## Where each card gets its data
 
@@ -48,7 +48,22 @@ The page takes the order and the size of the cards from the answer of `/v1/me/ho
 
 `PUT /v1/calls/{id}/amount` says how much the NGO asked for with a call that was sent. The example counts it in the quarter of today, and takes it back when the call is no longer sent. The card has one currency, so an amount in another one stays on its application and is not added up.
 
-A new NGO has no applications yet. Until the first one is sent, leave the card "Asked for and granted" out of its layout.
+## A new NGO
+
+`POST /v1/orgs` takes the name of the NGO, the first name of the person and the answers to the five first questions. It needs no `X-Org`: the answer has the id for it.
+
+```bash
+curl -X POST http://localhost:8000/v1/orgs -H "Content-Type: application/json" -d '{
+  "name": "River Gardens", "person": "Ana", "countries": [{"code": "KE", "name": "Kenya"}], "theme": "Water",
+  "amount": {"min": 10000, "max": 50000, "currency": "EUR"}, "who": "German e.V.", "time": {"min_days": 14}}'
+```
+
+The NGO starts empty, because no source was read for it yet: no calls, no news, no tasks, no applications. This is what the pages must know:
+
+- Its first layout leaves out the exchange rate, "Asked for and granted" and the Friday letter. They have nothing to say yet.
+- `/v1/rates` answers 404, because nobody has chosen a currency pair.
+- `map` is null when the example has no map of its countries. It has Burundi, Kenya, Malawi, Nepal and Tanzania.
+- It reads the three sources that every NGO of the example has. Their `read_at` is null until the first run.
 
 ## What the page "Our NGO" changes
 
