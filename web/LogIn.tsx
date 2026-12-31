@@ -22,7 +22,7 @@ export function LogIn({ words, onLogIn }: Props) {
           <button type="button" className="btn w lg" onClick={() => goToStep(1)}>{t("login.newHere")}</button>
           <button type="button" className="lk" disabled>{t("login.forgot")}</button>
         </form>
-        <div className="sp-r"><img src="/scenes/savanna.webp" alt={t("picture.savanna")} /></div>
+        <div className="sp-r"><img src="/scenes/village-animals.webp" alt={t("picture.village-animals")} /></div>
       </main>
     </div>
   );
