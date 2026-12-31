@@ -40,7 +40,7 @@ The list and the map always show the same stories with the same numbers. The but
 
 ## Applications
 
-The four columns are Deciding, Writing, Sent and Granted. "Next step" takes a call from Deciding to Writing and from there to Sent. After that the funder decides, so there is no button. A message with "Undo" puts the call back where it was. It stays until the person presses something else or goes on with the keyboard. A call that was just sent has no amount yet, because a call names only a range. The chart is there from the first application on.
+The four columns are Deciding, Writing, Sent and Granted. "Next step" takes a call from Deciding to Writing and from there to Sent. After that the funder decides, so there is no button. A message with "Undo" puts the call back where it was. It stays until the person presses something else or goes on with the keyboard. A call that was just sent asks how much the NGO asked for, because a call names only a range. A person can skip that and add it later on the card. The amount is in the currency of the call, and the chart counts it at once. The chart is there from the first application on.
 
 ## Our NGO
 
@@ -73,6 +73,7 @@ An invitation is only stored, no message is sent. "Arrange cards" leads to the h
 | `OneCall.tsx` | The text, its marked passages, the five criteria and the plan until the deadline |
 | `CallActions.tsx`, `TeamNotes.tsx` | Saving a call, sharing it with colleagues and writing team notes |
 | `Applications.tsx` | The four columns from the decision to the grant, with the chart below |
+| `NumberField.tsx` | A field for a whole number with its unit, for amounts and days |
 | `MoneyChart.tsx` | What was asked for and granted, one bar for each quarter. Home and Applications share it |
 | `Leaves.tsx` | The five leaves that rate a call |
 | `News.tsx` | The page of the news: the choice of countries and topics, the list and the map |

@@ -56,12 +56,12 @@ for (const [i, { org, team }] of NGOS.entries()) {
     await page.keyboard.press("Tab");
     await expect(focus).toHaveAccessibleName(`${words.applications.next}: ${call.short}`);
     await page.keyboard.press("Enter");
-    await expect(focus).toContainText(call.title);
+    await expect(focus).toHaveAccessibleName(words.applications.howMuch); // a call names a range, not what the NGO asks for
     await overTheMenu();
     await columns([], titles(writing), [call.title, ...at("sent")], at("granted"));
-    await expect(card).toContainText(words.applications.noAmount); // a call names a range, not what the NGO asks for
+    await page.keyboard.press("Escape");
     await expect(card.getByRole("img")).toHaveAccessibleName(team.items.find((p: { id: string }) => p.id === call.owner).name);
-    await expect(card.getByRole("button")).toHaveText([words.applications.undo]); // the funder decides, there is no next step
+    await expect(card.getByRole("button")).toHaveText([words.applications.addAmount, words.applications.undo]); // the funder decides, there is no next step
 
     await column(page, "writing").getByRole("button", { name: words.applications.open }).first().press("Enter");
     await expect(page).toHaveURL(`/funding/${writing[0].id}`);
@@ -80,7 +80,7 @@ for (const [i, { org }] of NGOS.entries()) {
       const card = (step: string) => column(page, step).locator(".kk", { hasText: call.title });
       await card(from).getByRole("button", { name: w.next }).press("Enter");
       await expect(message.locator("span")).toHaveText(w.moved.replace("{{step}}", words.step[to]));
-      await expect(card(to)).toBeFocused();
+      await expect(page.locator(".kk:focus-within h3")).toHaveText(call.title);
       for (let tabs = 0; tabs < 5 && (await focus.textContent()) !== w.undo; tabs++) await page.keyboard.press("Tab");
       await expect(focus).toHaveText(w.undo);
       await expect(card(to)).toHaveCount(1);
@@ -110,6 +110,67 @@ test("the message about a step stays until the person goes on", async ({ page, o
   await expect(undo).toBeInViewport();
   await page.locator("h1").click();
   await expect(message).toHaveCount(0);
+});
+
+/* The ask: when a call goes to Sent, the person says how much the NGO asked for. They can skip it and add it later on the card.
+   The card and the chart then show the amount, also after a reload. */
+for (const [i, { org }] of NGOS.entries()) {
+  const lang = LANGS[i], words = WORDS[lang], w = words.applications;
+  test(`a sent call asks for its amount, and the card and the chart show it, without a mouse: ${org.id}`, async ({ page, ownApi }) => {
+    const press = async (...keys: string[]) => { for (const key of keys) await page.keyboard.press(key); };
+    const calls: Call[] = (await askApi(org.id, "/v1/calls", ownApi, lang)).items, call = calls.find((c) => c.step === "writing")!;
+    const card = column(page, "sent").locator(".kk", { hasText: call.title }), focus = page.locator(":focus"), bars = page.locator(".mb .q");
+    const names = () => bars.evaluateAll((all) => all.map((bar) => bar.getAttribute("aria-label")));
+    await startAt(page, "/applications", lang, org.id);
+    await expect(bars).toHaveCount(8);
+    const before = await names();
+    await column(page, "writing").getByRole("button", { name: w.next }).press("Enter");
+
+    // not known yet
+    await expect(focus).toHaveAccessibleName(w.howMuch);
+    await press("Enter", "Tab", "Tab");
+    await expect(focus).toHaveText(w.skip);
+    await press("Enter");
+    await expect(focus).toHaveAccessibleName(`${w.addAmount}: ${call.title}`);
+    await page.reload();
+    await expect(bars).toHaveCount(8);
+    expect(await names()).toEqual(before);
+
+    // later, first with a wrong number
+    await card.getByRole("button", { name: w.addAmount }).press("Enter");
+    await page.keyboard.type("3.600 €");
+    await press("Enter");
+    await expect(card).toContainText({ en: "€3,600 asked for", de: "3.600 € beantragt", fr: "3 600 € demandés" }[lang]);
+    await expect(focus).toHaveAccessibleName(`${words.funding.change}: ${call.title}`);
+    await press("Enter");
+    await expect(focus).toHaveValue("3600");
+    await press("End", "0", "Enter");
+    const shown = async () => {
+      await expect(card).toContainText({ en: "€36,000 asked for", de: "36.000 € beantragt", fr: "36 000 € demandés" }[lang]);
+      await expect(bars.last()).toHaveAccessibleName({ en: /2027.*€36,000/, de: /2027.*36\.000\s€/, fr: /2027.*36\s000\s€/ }[lang]);
+      expect((await names()).slice(0, -1)).toEqual(before.slice(1));
+    };
+    await shown();
+    await page.reload();
+    await shown();
+  });
+}
+
+plainTest("an amount that did not reach the server is not shown as saved", async ({ page }) => {
+  const { applications: w, ngo } = WORDS.en, calls = await askApi("lake-schools", "/v1/calls"), { items } = await askApi("lake-schools", "/v1/applications");
+  const sent: Call = calls.items.find((c: Call) => c.step === "writing");
+  await page.route("**/v1/calls?*", (route) => route.fulfill({ json: { ...calls, items: calls.items.map((c: Call) => (c.id === sent.id ? { ...c, step: "sent" } : c)) } }));
+  await page.route("**/v1/applications", (route) => route.fulfill({ json: { items: [{ id: sent.id, title: sent.title, funder: sent.funder, step: "sent", owner: sent.owner, amount: null, currency: "EUR", date: "2027-01-11" }, ...items] } }));
+  await page.route("**/v1/calls/*/amount", (route) => route.abort());
+  await logIn(page, "/applications");
+  const card = column(page, "sent").locator(".kk").first();
+  await card.getByRole("button", { name: w.addAmount }).click();
+  await page.keyboard.type("50000");
+  await page.keyboard.press("Enter");
+  await expect(card.getByRole("alert")).toHaveText(ngo.saveFailed);
+  await expect(card.getByLabel(w.howMuch)).toHaveValue("50000"); // nothing has to be typed again
+  await card.getByRole("button", { name: ngo.cancel }).click();
+  await expect(card).not.toContainText("asked for");
 });
 
 plainTest("a step that could not be taken back is not shown as taken back", async ({ page }) => {
@@ -154,17 +215,26 @@ test("an NGO that never asked for money sees four empty columns and no chart", a
 });
 
 for (const lang of LANGS) {
-  test(`no text or button covers another one on the applications page: ${lang}`, async ({ page }) => {
+  test(`no text or button covers another one on the applications page: ${lang}`, async ({ page, ownApi }) => {
+    void ownApi;
+    const w = WORDS[lang].applications;
     await startAt(page, "/applications", lang, NGOS[0].org.id);
     for (const { org, money } of NGOS) {
       await chooseNgo(page, org.name);
       await expect(page.locator(".kk")).toHaveCount(4);
       await expect(page.locator(".mb .q")).toHaveCount(money.quarters.length);
       await page.evaluate(() => document.fonts.ready);
-      for (const width of WIDTHS) {
+      const everyWidth = async (state: string) => { for (const width of WIDTHS) {
         await page.setViewportSize({ width, height: 900 });
-        expect(await collisions(page), `${org.id} ${width} px`).toEqual([]);
-      }
+        expect(await collisions(page), `${org.id} ${width} px ${state}`).toEqual([]);
+      } };
+      await everyWidth("as it starts");
+      await column(page, "writing").getByRole("button", { name: w.next }).click();
+      await page.getByRole("button", { name: w.skip }).click();
+      await page.keyboard.press("Escape"); // the message with "Undo" lies over the page
+      await everyWidth("without an amount");
+      await column(page, "sent").getByRole("button", { name: w.addAmount }).click();
+      await everyWidth("asking for the amount");
     }
   });
 }

@@ -149,6 +149,16 @@ def patch_call(call_id: str, change: m.CallPatch, me: Me):
     return store.in_lang(call, me.lang)
 
 
+@app.put("/v1/calls/{call_id}/amount", response_model=m.Application, tags=["Funding"], summary="Say how much the NGO asked for")
+def put_amount(call_id: str, asked: m.AmountIn, me: Me):
+    """For a call that was sent. From then on the application and the card “Asked for and granted” have the amount."""
+    call = need(store.find(me.org, "calls", call_id), "call")
+    if call["step"] not in store.SENT:
+        raise HTTPException(409, "This call was not sent yet.")
+    store.set_amount(me.org, call_id, asked.amount)
+    return next(a for a in store.applications(me.org, me.lang) if a["id"] == call_id)
+
+
 @app.get("/v1/calls/{call_id}/notes", response_model=m.Notes, tags=["Funding"], summary="Notes of the team")
 def get_notes(call_id: str, me: Me):
     need(store.find(me.org, "calls", call_id), "call")
@@ -179,7 +189,7 @@ def get_applications(me: Me):
 
 @app.get("/v1/money", response_model=m.Money, tags=["Funding"], summary="Card “Asked for and granted”")
 def get_money(me: Me, by: Literal["quarter"] = "quarter"):
-    return store.get(me.org, "money", me.lang)
+    return store.money(me.org)
 
 
 # ---------- news ----------

@@ -1068,6 +1068,83 @@
         }
       }
     },
+    "/v1/calls/{call_id}/amount": {
+      "put": {
+        "tags": [
+          "Funding"
+        ],
+        "summary": "Say how much the NGO asked for",
+        "description": "For a call that was sent. From then on the application and the card “Asked for and granted” have the amount.",
+        "operationId": "put_amount_v1_calls__call_id__amount_put",
+        "parameters": [
+          {
+            "name": "call_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Call Id"
+            }
+          },
+          {
+            "name": "x-org",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Which NGO. A person can belong to several.",
+              "default": "lake-schools",
+              "title": "X-Org"
+            },
+            "description": "Which NGO. A person can belong to several."
+          },
+          {
+            "name": "accept-language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "en, de or fr",
+              "default": "en",
+              "title": "Accept-Language"
+            },
+            "description": "en, de or fr"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AmountIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Application"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/calls/{call_id}/notes": {
       "get": {
         "tags": [
@@ -1767,6 +1844,21 @@
   },
   "components": {
     "schemas": {
+      "AmountIn": {
+        "properties": {
+          "amount": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Amount",
+            "description": "What the NGO asked for, in the currency of the call"
+          }
+        },
+        "type": "object",
+        "required": [
+          "amount"
+        ],
+        "title": "AmountIn"
+      },
       "AmountRange": {
         "properties": {
           "min": {

@@ -19,6 +19,8 @@ _db = copy.deepcopy(_example)
 _notes: dict[tuple[str, str], list[dict]] = {}
 _layouts: dict[tuple[str, str], list[dict]] = {}
 _invitations: dict[str, list[dict]] = {}
+_asked: dict[tuple[str, str], int] = {}  # what the NGO asked for with a call
+SENT = ("sent", "granted")
 
 
 def reset() -> None:
@@ -28,6 +30,7 @@ def reset() -> None:
     _notes.clear()
     _layouts.clear()
     _invitations.clear()
+    _asked.clear()
 
 
 def orgs() -> list[str]:
@@ -122,26 +125,49 @@ def call_text(org: str, call: dict, lang: str) -> tuple[str, list[dict]]:
 
 # ---------- applications ----------
 def applications(org: str, lang: str) -> list[dict]:
-    """The applications of the example, and before them every call that was sent since. A call names a range and not what the NGO asked for, so its amount stays open."""
+    """The applications of the example, and before them every call that was sent since."""
+    return in_lang(_sent(org) + _db[org]["applications"]["items"], lang)
+
+
+def _sent(org: str) -> list[dict]:
+    """A call names a range and not what the NGO asked for, so the amount is open until a person enters it."""
     ngo = _db[org]["org"]["criteria"]["amount"]
-    sent = [
-        {**{k: c[k] for k in ("id", "title", "funder", "step", "owner")}, "amount": None, "currency": (c["amount"] or ngo)["currency"], "date": today(org).isoformat()}
-        for c in _db[org]["calls"]["items"] if c["step"] in ("sent", "granted")
+    return [
+        {**{k: c[k] for k in ("id", "title", "funder", "step", "owner")}, "amount": _asked.get((org, c["id"])), "currency": (c["amount"] or ngo)["currency"], "date": today(org).isoformat()}
+        for c in _db[org]["calls"]["items"] if c["step"] in SENT
     ]
-    return in_lang(sent + _db[org]["applications"]["items"], lang)
+
+
+def set_amount(org: str, call_id: str, amount: int) -> None:
+    _asked[(org, call_id)] = amount
+
+
+def money(org: str) -> dict:
+    """The last eight quarters. The quarter of today is one of them from the first amount on. An amount in another currency needs the rate of its day, so the example leaves it out."""
+    currency, now = _db[org]["money"]["currency"], today(org)
+    quarters, name = copy.deepcopy(_db[org]["money"]["quarters"]), f"{now.year}-Q{(now.month + 2) // 3}"
+    for application in _sent(org):
+        amount = application["amount"]
+        if amount is None or application["currency"] != currency:
+            continue
+        if quarters[-1]["quarter"] != name:
+            quarters = [*quarters[1:], {"quarter": name, "asked": 0, "granted": 0, "waiting": 0}]
+        quarters[-1]["asked"] += amount
+        quarters[-1]["granted" if application["step"] == "granted" else "waiting"] += amount
+    return {"currency": currency, "quarters": quarters}
 
 
 # ---------- numbers ----------
 def numbers(org: str, lang: str) -> dict:
     """Counted from the lists, so that they follow every change of a criterion, a source or a step."""
-    calls, quarters = _db[org]["calls"]["items"], _db[org]["money"]["quarters"][-4:]
+    calls, year = _db[org]["calls"]["items"], money(org)
     read = [s for s in _db[org]["sources"]["items"] if s["on"]]
-    ahead = [c for c in calls if c["deadline"] and c["rating"] in ("fit", "check") and c["step"] not in ("sent", "granted")]
+    ahead = [c for c in calls if c["deadline"] and c["rating"] in ("fit", "check") and c["step"] not in SENT]
     first = min(ahead, key=lambda c: c["deadline"], default=None)
     return in_lang({
         "calls": {"open": len(calls), **{r: sum(c["rating"] == r for c in calls) for r in ("fit", "check", "unknown", "nofit")}, "new": sum(c["new"] for c in calls)},
         "next_deadline": first and {"call": first["id"], "title": first["short"], "date": first["deadline"], "days": (date.fromisoformat(first["deadline"]) - today(org)).days},
-        "money": {"currency": _db[org]["money"]["currency"], **{k: sum(q[k] for q in quarters) for k in ("asked", "granted", "waiting")}},
+        "money": {"currency": year["currency"], **{k: sum(q[k] for q in year["quarters"][-4:]) for k in ("asked", "granted", "waiting")}},
         "sources": {"total": len(read), "answered": sum(s["ok"] for s in read), "failed": [s["name"] for s in read if not s["ok"]]},
     }, lang)
 
@@ -181,7 +207,9 @@ def _deadline(call: dict) -> date | None:
 
 
 def set_step(org: str, call: dict, step: str | None, owner: str | None) -> None:
-    """The plan until the deadline follows the step: who writes has decided."""
+    """The plan until the deadline follows the step: who writes has decided. A call that is no longer sent has no amount."""
+    if step not in SENT:
+        _asked.pop((org, call["id"]), None)
     call.update(step=step, owner=owner, plan=rules.plan(_deadline(call), today(org), call["rating"], step))
 
 

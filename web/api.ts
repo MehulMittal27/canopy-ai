@@ -45,6 +45,7 @@ export function canopy(options: { host: string; org: string; lang: Lang; token?:
     resetLayout: () => ask<LayoutCard[]>("PUT", "/v1/me/layout", []), // the next home() brings the cards every person starts with
     tickTask: (id: string, done: boolean) => ask<Task>("PATCH", `/v1/me/tasks/${id}`, { done }),
     setStep: (id: string, step: Call["step"], owner?: string) => ask<Call>("PATCH", `/v1/calls/${id}`, { step, owner }),
+    setAmount: (id: string, amount: number) => ask<Application>("PUT", `/v1/calls/${id}/amount`, { amount }),
     addNote: (id: string, text: string) => ask<Note>("POST", `/v1/calls/${id}/notes`, { text }),
     share: (id: string, to: string[], note = "") => ask<{ sent_to: string[] }>("POST", `/v1/calls/${id}/share`, { to, note }),
     changeOrg: (change: OrgPatch) => ask<Org>("PATCH", "/v1/org", change),

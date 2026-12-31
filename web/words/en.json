@@ -226,7 +226,9 @@
     "open": "Open",
     "asked": "{{amount}} asked for",
     "granted": "{{amount}} granted",
-    "noAmount": "Amount not entered",
+    "howMuch": "How much did you ask for?",
+    "addAmount": "Add amount",
+    "skip": "Skip",
     "empty": "Nothing here yet."
   },
   "ngo": {

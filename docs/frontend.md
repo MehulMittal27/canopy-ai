@@ -60,7 +60,7 @@ One part of a page asks one address. If an address fails, only its card shows an
 | Save, next step | `PATCH /v1/calls/{id}` | step and owner | new |
 | Team notes | `GET`, `POST /v1/calls/{id}/notes` | name, date, text | new |
 | Share | `POST /v1/calls/{id}/share` | people, note | new |
-| Applications | `GET /v1/applications` | sent and granted, with amount and currency. Deciding and writing are the step of a call | new |
+| Applications | `GET /v1/applications`, `PUT /v1/calls/{id}/amount` | sent and granted, with amount and currency. Deciding and writing are the step of a call | new |
 | Asked for and granted | `GET /v1/money?by=quarter` | asked, granted, waiting per quarter | new |
 | News and map | `GET /v1/news?days=7` | title in the person's language, source, date, place with coordinates, call that fits. Home shows the first three stories, News shows all | partly |
 | Exchange rate | `GET /v1/rates` | the currency pair of the NGO, the rate of today and the last 30 days | new |

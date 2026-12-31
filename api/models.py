@@ -213,6 +213,10 @@ class CallPatch(BaseModel):
     owner: str | None = None
 
 
+class AmountIn(BaseModel):
+    amount: int = Field(gt=0, description="What the NGO asked for, in the currency of the call")
+
+
 class Note(BaseModel):
     who: str
     date: date

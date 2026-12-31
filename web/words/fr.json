@@ -226,7 +226,9 @@
     "open": "Ouvrir",
     "asked": "{{amount}} demandés",
     "granted": "{{amount}} accordés",
-    "noAmount": "Montant non saisi",
+    "howMuch": "Combien avez-vous demandé\u00a0?",
+    "addAmount": "Saisir le montant",
+    "skip": "Passer",
     "empty": "Rien ici pour l’instant."
   },
   "ngo": {

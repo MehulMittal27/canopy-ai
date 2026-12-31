@@ -63,7 +63,7 @@ The design is finished, and an API with example data answers for every page. The
 | [`api/`](api/README.md) | The API with example data for three made-up NGOs. "Lake Schools" has the same needs as Burundi Kids |
 | [`web/`](web/README.md) | The web app: the log in page, the home page, the funding list, one call, the news, the applications and the settings of the NGO, styles, types, labels in three languages, maps and pictures |
 | [`docs/`](docs/architecture.md) | The [architecture](docs/architecture.md), the [plan for the pages](docs/frontend.md) and [the design](docs/design/README.md), every screen as a picture and as a finished page |
-| `tests/` | 264 tests for the API, the rules, the example data, the labels and the pages |
+| `tests/` | 270 tests for the API, the rules, the example data, the labels and the pages |
 | [`prototype/`](prototype/README.md) | The app from the hackathon, for reference |
 
 ## Start the API

@@ -102,6 +102,48 @@ def test_the_next_step_takes_a_call_to_the_sent_applications():
     assert [a["id"] for a in rest] == [a["id"] for a in before]
 
 
+def test_the_amount_of_a_sent_application_reaches_the_card_and_the_chart():
+    """The ask: when a call goes to Sent, the NGO says how much it asked for. The card and the chart show it, and it can wait."""
+    vets = lambda path, **how: ask(path, "savanna-vets", **how)
+    step = lambda name: vets("/v1/calls/c1", method="PATCH", json={"step": name})
+    amount = lambda value: vets("/v1/calls/c1/amount", method="PUT", json={"amount": value})
+    before = vets("/v1/money").json()
+    assert amount(36000).status_code == 409  # it is not sent yet
+    step("sent")
+    assert vets("/v1/money").json() == before  # nobody has said how much
+    assert amount(36000).json()["amount"] == 36000
+    assert [(a["id"], a["amount"], a["currency"]) for a in vets("/v1/applications").json()["items"]] == [("c1", 36000, "EUR"), ("p1", 42000, "EUR"), ("p2", 28000, "EUR")]
+    after = vets("/v1/money").json()["quarters"]
+    assert after == before["quarters"][1:] + [{"quarter": "2027-Q1", "asked": 36000, "granted": 0, "waiting": 36000}]
+    assert vets("/v1/numbers").json()["money"] == {"currency": "EUR", "asked": 204000, "granted": 80000, "waiting": 78000}  # the last four quarters
+    amount(40000)
+    assert vets("/v1/money").json()["quarters"][-1]["asked"] == 40000  # corrected, not added
+    step("granted")
+    assert vets("/v1/money").json()["quarters"][-1] == {"quarter": "2027-Q1", "asked": 40000, "granted": 40000, "waiting": 0}
+    assert ask("/v1/money", "lake-schools").json()["quarters"][-1]["quarter"] == "2026-Q4"
+    step("writing")
+    assert vets("/v1/money").json() == before
+    step("sent")
+    assert vets("/v1/applications").json()["items"][0]["amount"] is None
+
+
+@pytest.mark.parametrize("amount", [0, -5000, None, "many"])
+def test_an_amount_that_makes_no_sense_is_not_saved(amount):
+    ask("/v1/calls/c4", method="PATCH", json={"step": "sent"})
+    assert ask("/v1/calls/c4/amount", method="PUT", json={"amount": amount}).status_code == 422
+    assert ask("/v1/applications").json()["items"][0]["amount"] is None
+
+
+def test_an_amount_keeps_the_currency_of_its_call():
+    """The ask: in the call's currency. The chart has one currency and never adds up two."""
+    before = ask("/v1/money").json()
+    store.find("lake-schools", "calls", "c4")["amount"]["currency"] = "CHF"
+    ask("/v1/calls/c4", method="PATCH", json={"step": "sent"})
+    asked = ask("/v1/calls/c4/amount", method="PUT", json={"amount": 45000}).json()
+    assert (asked["amount"], asked["currency"]) == (45000, "CHF")
+    assert ask("/v1/money").json() == before
+
+
 def test_layout_is_saved_per_person():
     cards = [{"card": "calls", "w": 12, "h": 9}, {"card": "brief", "w": 8, "h": 8}]
     assert ask("/v1/me/layout", method="PUT", json=cards).json() == cards

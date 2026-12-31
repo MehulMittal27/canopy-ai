@@ -4,6 +4,7 @@ import { useRef, useState, type SubmitEvent } from "react";
 import { flushSync } from "react-dom";
 import type { Language } from "./language";
 import { CRITERIA } from "./Leaves";
+import { NumberField } from "./NumberField";
 import type { TabProps } from "./OurNgo";
 import type { CriteriaPatch, Passage } from "./types";
 
@@ -41,8 +42,6 @@ function Row({ criterion, ...props }: TabProps & { criterion: Criterion }) {
   );
 }
 
-const onlyDigits = (text: string) => text.replace(/\D/g, "");
-
 function Change({ criterion, name, api, words: { t, currency }, org: { criteria }, onChange, onClose }: TabProps & { criterion: Criterion; name: string; onClose: () => void }) {
   const { amount, time } = criteria;
   const [typed, setTyped] = useState<string[]>(() => (criterion === "amount" ? [String(amount.min ?? ""), String(amount.max)] : [criterion === "time" ? String(time.min_days) : criteria[criterion]]));
@@ -65,20 +64,18 @@ function Change({ criterion, name, api, words: { t, currency }, org: { criteria 
     onClose();
   };
   const type = (at: number, text: string) => setTyped(typed.with(at, text));
-  const digits = (at: number, label: string, sign: string, most: number) => (
-    <label style={{ width: "auto" }}><input inputMode="numeric" style={{ width: `${most}ch` }} maxLength={most} aria-label={label} autoFocus={at === 0} value={typed[at]} onChange={(e) => type(at, onlyDigits(e.target.value))} />{sign}</label>
-  );
+  const number = (at: number, label: string, unit: string, digits: number) => <NumberField label={label} unit={unit} digits={digits} autoFocus={at === 0} value={typed[at]} onChange={(text) => type(at, text)} />;
   return (
     <form className="sr" onSubmit={save} onKeyDown={(e) => { if (e.key === "Escape") onClose(); }}>
       <div><h3>{name}</h3><p>{t(`start.${criterion}.title`)}</p></div>
       <div>
         {criterion === "amount" ? (
           <div className="cv" style={{ marginTop: 0 }}>
-            {digits(0, t("ngo.smallestAmount"), currency(amount.currency, "narrowSymbol"), 8)}
+            {number(0, t("ngo.smallestAmount"), currency(amount.currency, "narrowSymbol"), 8)}
             <span>{t("ngo.amountTo")}</span>
-            {digits(1, t("ngo.largestAmount"), currency(amount.currency, "narrowSymbol"), 8)}
+            {number(1, t("ngo.largestAmount"), currency(amount.currency, "narrowSymbol"), 8)}
           </div>
-        ) : criterion === "time" ? <div className="cv" style={{ marginTop: 0 }}>{digits(0, t("start.time.title"), t("ngo.days", { count: Number(first) }), 3)}</div>
+        ) : criterion === "time" ? <div className="cv" style={{ marginTop: 0 }}>{number(0, t("start.time.title"), t("ngo.days", { count: Number(first) }), 3)}</div>
           : <div className="addn" style={{ marginTop: 0 }}><input aria-label={name} autoFocus maxLength={200} value={typed[0]} onChange={(e) => type(0, e.target.value)} /></div>}
         {(state === "failed" || state === "order") && <p role="alert" style={{ marginTop: 10 }}>{t(state === "order" ? "ngo.amountOrder" : "ngo.saveFailed")}</p>}
         <div className="cta" style={{ marginTop: 14 }}>

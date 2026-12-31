@@ -21,12 +21,12 @@ curl -H "X-Org: savanna-vets" -H "Accept-Language: de" "http://localhost:8000/v1
 | File | What it does |
 | --- | --- |
 | `api/models.py` | The contract: every field of every answer |
-| `api/main.py` | 22 addresses |
+| `api/main.py` | 23 addresses |
 | `api/rules.py` | The fixed rules for the five criteria and for the plan until the deadline |
 | `api/store.py` | Where the answers come from. The only file that changes when Postgres arrives |
 | `api/data/` | Example data for three NGOs in three languages |
 | `openapi.json`, `web/types.ts` | Made from the models by `scripts/export.py`. Never edit them by hand |
-| `tests/` | 264 tests. They also check that the example data follows the rules, and that labels, maps and pages fit to it |
+| `tests/` | 270 tests. They also check that the example data follows the rules, and that labels, maps and pages fit to it |
 
 ## Where each card gets its data
 
@@ -45,6 +45,8 @@ The page takes the order and the size of the cards from the answer of `/v1/me/ho
 | Your own server | `/v1/node/status` | – | The heartbeat of the private node: counts and status, never a file name |
 | Asked for and granted | `/v1/money` | – | A table `applications` with amount, step and dates. The quarters are one query |
 | Friday letter | `/v1/letters/next` | The function `news-digest` already writes a summary | A draft per week, the list of readers, sending |
+
+`PUT /v1/calls/{id}/amount` says how much the NGO asked for with a call that was sent. The example counts it in the quarter of today, and takes it back when the call is no longer sent. The card has one currency, so an amount in another one stays on its application and is not added up.
 
 A new NGO has no applications yet. Until the first one is sent, leave the card "Asked for and granted" out of its layout.
 

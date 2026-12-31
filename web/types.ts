@@ -1,5 +1,10 @@
 /* Made by scripts/export.py from api/models.py. Do not edit by hand. */
 
+export interface AmountIn {
+  /** What the NGO asked for, in the currency of the call */
+  amount: number;
+}
+
 export interface AmountRange {
   /** Missing when the text only says 'up to' */
   min: number | null;
