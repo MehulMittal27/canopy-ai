@@ -216,30 +216,68 @@ for (const lang of LANGS) {
   });
 }
 
-/* The ask: from 761 to 1080 px the calls card cuts off no name and no next step, in any language.
-   896 and 897 px are the two sides of the step in canopy.css from two lines for each call to a table. */
+/* The ask: from 761 to 1440 px every name, funder, amount and next step on the calls card can be read in full, in any language.
+   The card grows for this: no row covers another, nothing scrolls inside it, and the other cards keep their size.
+   896 and 897 px are the two sides of the step in canopy.css from two lines for each call to a table. From 1081 px on the cards have the size of the layout. */
 for (const lang of LANGS) {
-  test(`the calls card cuts nothing off between a phone and a wide screen: ${lang}`, async ({ page }) => {
+  test(`the calls card cuts nothing off from a tablet to a wide screen: ${lang}`, async ({ page }) => {
     await page.addInitScript((chosen) => localStorage.setItem("canopy.language", chosen), lang);
     await page.goto("/");
     await page.locator("form button[type=submit]").click();
-    for (const { org, calls } of NGOS) {
+    for (const { org, calls, home } of NGOS) {
       await chooseNgo(page, org.name);
       const shown = calls.items.filter((c: { rating: string }) => c.rating !== "nofit").map((c: { title: Record<string, string> }) => c.title[lang]);
       await expect(page.locator("#card-calls .cn b")).toHaveText(shown);
       await page.evaluate(() => document.fonts.ready);
-      for (const width of [761, 896, 897, 900, 1080]) {
+      for (const width of [761, 896, 897, 900, 1080, 1081, 1180, 1280, 1440]) {
         await page.setViewportSize({ width, height: 900 });
-        const cut = await page.locator("#card-calls").evaluate((card) => {
-          const table = card.querySelector(".ctw")!.getBoundingClientRect(), words = document.createRange();
-          return [...card.querySelectorAll(".cn b, .cn small, .ns, .way small")].filter((el) => {
+        const seen = await page.locator("#card-calls").evaluate((card) => {
+          const box = card.querySelector(".ctw")!, table = box.getBoundingClientRect(), words = document.createRange();
+          const cut = [...card.querySelectorAll(".cn b, .cn small, .ns, .way small")].filter((el) => {
             words.selectNodeContents(el);
             const text = words.getBoundingClientRect(), cell = el.closest("td")!.getBoundingClientRect();
             return text.right > cell.right || text.right > table.right || text.bottom > cell.bottom || text.bottom > table.bottom;
           }).map((el) => el.textContent);
+          const rows = [...card.querySelectorAll("tbody tr")].map((row) => row.getBoundingClientRect());
+          const covered = rows.filter((row, i) => i > 0 && row.top < rows[i - 1].bottom - 0.5).length;
+          return { cut, covered, scrolls: [box.scrollWidth > box.clientWidth, box.scrollHeight > box.clientHeight] };
         });
-        expect(cut, `${org.id} ${width} px`).toEqual([]);
+        expect(seen, `${org.id} ${width} px`).toEqual({ cut: [], covered: 0, scrolls: [false, false] });
+        if (width > 1080) expect(await heights(page), `${org.id} ${width} px`).toEqual(rowsOf(home.layout));
       }
     }
   });
 }
+
+/* Every card but the calls: its height on the page, and the height of its rows in the layout. A row has 44 px, a gap 14 px (canopy.css). */
+const heights = (page: Page) => page.locator(".tile:not(#card-calls)").evaluateAll((all) => all.map((card) => [card.id.replace("card-", ""), (card as HTMLElement).offsetHeight]));
+const rowsOf = (layout: { card: string; h: number }[]) => layout.filter((c) => c.card !== "calls").map((c) => [c.card, c.h * 44 + (c.h - 1) * 14]);
+
+test("a card beside the calls card keeps its size when the calls grow", async ({ page, ownApi }) => {
+  const layout = [{ card: "calls", w: 8, h: 7 }, { card: "tasks", w: 4, h: 8 }, { card: "rate", w: 4, h: 4 }, { card: "node", w: 4, h: 3 }];
+  await fetch(`${ownApi}/v1/me/layout`, { method: "PUT", headers: { "X-Org": "lake-schools", "Content-Type": "application/json" }, body: JSON.stringify(layout) });
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await logIn(page);
+  await expect(page.locator("#card-calls .cn").first()).toBeVisible();
+  expect(await page.locator("#card-calls").evaluate((card) => (card as HTMLElement).offsetHeight)).toBeGreaterThan(7 * 44 + 6 * 14);
+  expect(await heights(page)).toEqual(rowsOf(layout));
+});
+
+test("where every call fits on one line, the calls card stands as on the finished page", async ({ page }) => {
+  const boxes = (from: Page) => from.locator("#card-calls").evaluate(async (card) => {
+    await document.fonts.ready;
+    const { x, y } = card.getBoundingClientRect();
+    return [card, ...card.querySelectorAll("h2, th, tr, .btn, .cn b, .cn small, .twigs, .dot, .way small, .ns, .sv0")].map((el) => {
+      const box = el.getBoundingClientRect();
+      return [el.textContent!.replace(/\s+/g, ""), Math.round(box.x - x), Math.round(box.y - y), Math.round(box.width), Math.round(box.height)];
+    });
+  });
+  await logIn(page);
+  await chooseNgo(page, "Savanna Vets");
+  await expect(page.locator("#card-calls .cn")).toHaveCount(5);
+  const finished = await page.context().newPage();
+  await finished.goto(new URL("../../docs/design/pages/home.html", import.meta.url).href);
+  const wanted = await boxes(finished);
+  expect(wanted[0][4]).toBe(9 * 44 + 8 * 14); // not taller than its nine rows
+  expect(await boxes(page)).toEqual(wanted);
+});
