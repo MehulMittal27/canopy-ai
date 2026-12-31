@@ -40,7 +40,7 @@ The list and the map always show the same stories with the same numbers. The but
 
 ## Applications
 
-The four columns are Deciding, Writing, Sent and Granted. "Next step" takes a call from Deciding to Writing and from there to Sent. After that the funder decides, so there is no button. A call that was just sent has no amount yet, because a call names only a range. The chart is there from the first application on.
+The four columns are Deciding, Writing, Sent and Granted. "Next step" takes a call from Deciding to Writing and from there to Sent. After that the funder decides, so there is no button. A message with "Undo" puts the call back where it was. It stays until the person presses something else or goes on with the keyboard. A call that was just sent has no amount yet, because a call names only a range. The chart is there from the first application on.
 
 ## Our NGO
 

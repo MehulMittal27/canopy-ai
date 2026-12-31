@@ -221,6 +221,8 @@
   },
   "applications": {
     "next": "Étape suivante",
+    "moved": "Déplacé dans «\u00a0{{step}}\u00a0».",
+    "undo": "Annuler",
     "open": "Ouvrir",
     "asked": "{{amount}} demandés",
     "granted": "{{amount}} accordés",

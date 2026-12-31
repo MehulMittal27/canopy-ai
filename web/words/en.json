@@ -221,6 +221,8 @@
   },
   "applications": {
     "next": "Next step",
+    "moved": "Moved to “{{step}}”.",
+    "undo": "Undo",
     "open": "Open",
     "asked": "{{amount}} asked for",
     "granted": "{{amount}} granted",

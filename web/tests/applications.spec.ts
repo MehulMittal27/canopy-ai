@@ -28,7 +28,7 @@ for (const [i, { org, team }] of NGOS.entries()) {
     let arrive = () => {};
     const picture = new Promise<void>((now) => { arrive = now; });
     await page.route("**/stool.webp", async (route) => { await picture; await route.continue(); }); // the picture of the empty column comes after the card has moved
-    const overTheMenu = async () => expect(await card.evaluate((el) => el.getBoundingClientRect().bottom - document.querySelector(".rail")!.getBoundingClientRect().top)).toBeLessThanOrEqual(0);
+    const overTheMenu = async () => expect(await card.evaluate((el) => el.getBoundingClientRect().bottom - Math.min(...[".rail", ".toast"].map((part) => document.querySelector(part)!.getBoundingClientRect().top)))).toBeLessThanOrEqual(0);
     await page.setViewportSize({ width: 390, height: 844 }); // the menu of a phone covers the lower edge of the page
     await startAt(page, "/applications", lang, org.id);
     await columns([call.title], titles(writing), at("sent"), at("granted"));
@@ -61,12 +61,76 @@ for (const [i, { org, team }] of NGOS.entries()) {
     await columns([], titles(writing), [call.title, ...at("sent")], at("granted"));
     await expect(card).toContainText(words.applications.noAmount); // a call names a range, not what the NGO asks for
     await expect(card.getByRole("img")).toHaveAccessibleName(team.items.find((p: { id: string }) => p.id === call.owner).name);
-    await expect(card.getByRole("button")).toHaveCount(0);
+    await expect(card.getByRole("button")).toHaveText([words.applications.undo]); // the funder decides, there is no next step
 
     await column(page, "writing").getByRole("button", { name: words.applications.open }).first().press("Enter");
     await expect(page).toHaveURL(`/funding/${writing[0].id}`);
   });
 }
+
+/* The ask: after "Next step" a short message with an "Undo" button that puts the call back where it was, with the keyboard too. */
+for (const [i, { org }] of NGOS.entries()) {
+  const lang = LANGS[i], words = WORDS[lang], w = words.applications;
+  test(`"Undo" puts a call back where it was, without a mouse: ${org.id}`, async ({ page, ownApi }) => {
+    const ask = async () => ({ calls: await askApi(org.id, "/v1/calls", ownApi, lang), sent: await askApi(org.id, "/v1/applications", ownApi, lang) });
+    const before = await ask(), focus = page.locator(":focus"), message = page.locator(".toast");
+    await startAt(page, "/applications", lang, org.id);
+    for (const [from, to] of [["deciding", "writing"], ["writing", "sent"]]) {
+      const [call] = before.calls.items.filter((c: Call) => c.step === from);
+      const card = (step: string) => column(page, step).locator(".kk", { hasText: call.title });
+      await card(from).getByRole("button", { name: w.next }).press("Enter");
+      await expect(message.locator("span")).toHaveText(w.moved.replace("{{step}}", words.step[to]));
+      await expect(card(to)).toBeFocused();
+      for (let tabs = 0; tabs < 5 && (await focus.textContent()) !== w.undo; tabs++) await page.keyboard.press("Tab");
+      await expect(focus).toHaveText(w.undo);
+      await expect(card(to)).toHaveCount(1);
+      await page.keyboard.press("Enter");
+      await expect(card(from)).toBeFocused();
+      await expect(card(to)).toHaveCount(0);
+      await expect(message).toHaveCount(0);
+      expect(await ask()).toEqual(before);
+    }
+  });
+}
+
+test("the message about a step stays until the person goes on", async ({ page, ownApi }) => {
+  void ownApi;
+  await page.setViewportSize({ width: 390, height: 844 });
+  await logIn(page, "/applications");
+  const message = page.locator(".toast"), next = column(page, "deciding").getByRole("button", { name: WORDS.en.applications.next });
+  const undo = message.getByRole("button", { name: WORDS.en.applications.undo });
+  await next.click();
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await expect(undo).toBeInViewport();
+  await undo.focus();
+  await page.keyboard.press("Escape");
+  await expect(message).toHaveCount(0);
+  await expect(column(page, "writing").locator(".kk").first()).toBeFocused();
+  await column(page, "writing").getByRole("button", { name: WORDS.en.applications.next }).first().click();
+  await expect(undo).toBeInViewport();
+  await page.locator("h1").click();
+  await expect(message).toHaveCount(0);
+});
+
+plainTest("a step that could not be taken back is not shown as taken back", async ({ page }) => {
+  const { applications: w, state, step } = WORDS.en, message = page.locator(".toast");
+  let kept = "deciding"; // what the server knows, without changing the API that all tests share
+  const calls = await askApi("lake-schools", "/v1/calls");
+  await page.route("**/v1/calls?*", (route) => route.fulfill({ json: { ...calls, items: calls.items.map((c: Call) => (c.step === "deciding" ? { ...c, step: kept } : c)) } }));
+  await page.route("**/v1/calls/*", async (route) => {
+    const asked = route.request().postDataJSON().step;
+    if (asked === "deciding") return route.abort();
+    kept = asked;
+    await route.fulfill({ json: {} });
+  });
+  await logIn(page, "/applications");
+  await column(page, "deciding").getByRole("button", { name: w.next }).click();
+  await message.getByRole("button", { name: w.undo }).click();
+  await expect(page.locator(".st")).toContainText(state.error);
+  await page.getByRole("button", { name: state.tryAgain }).click();
+  await expect(column(page, "deciding").locator(".kk")).toHaveCount(0);
+  await expect(message).toContainText(step.writing); // and it can be tried once more
+});
 
 plainTest("a step that did not reach the server is not shown as done", async ({ page }) => {
   await logIn(page, "/applications");
