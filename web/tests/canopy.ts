@@ -87,7 +87,7 @@ export async function startAt(page: Page, path: string, lang: string, org: strin
   await page.locator("form button[type=submit]").click();
 }
 
-/** Texts and buttons of the page that cover each other, that stand outside their card, or that make the page scroll sideways. The names on a map are left out, they are pins. */
+/** Texts and buttons of the page that cover each other, that stand outside their card, or that make the page scroll sideways. Left out: the names on a map, they are pins, and the tabs of "Our NGO", a row that scrolls on a phone. */
 export const collisions = (page: Page) => page.evaluate(() => {
   const words = document.createRange(), box = (el: Element) => {
     if (el.matches("button, .chip, .av")) return el.getBoundingClientRect();
@@ -98,7 +98,7 @@ export const collisions = (page: Page) => page.evaluate(() => {
   const found = document.documentElement.scrollWidth > innerWidth ? ["the page scrolls sideways"] : [];
   for (const [i, a] of parts.entries()) {
     const A = box(a), card = a.closest("li, .kk, .kc, .card")?.getBoundingClientRect();
-    if (card && (A.left < card.left || A.right > card.right)) found.push(`outside its card: ${a.textContent}`);
+    if (card && !a.matches("[role=tab]") && (A.left < card.left || A.right > card.right)) found.push(`outside its card: ${a.textContent}`);
     for (const b of parts.slice(i + 1)) {
       const B = box(b);
       if (!a.contains(b) && !b.contains(a) && Math.min(A.right, B.right) > Math.max(A.left, B.left) && Math.min(A.bottom, B.bottom) - Math.max(A.top, B.top) > 3) found.push(`${a.textContent} covers ${b.textContent}`);

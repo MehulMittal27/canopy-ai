@@ -12,7 +12,7 @@ export function NumbersCard({ api, words, place }: CardProps) {
         { big: number(calls.fit), line: t("numbers.fit", { count: calls.fit }), open: () => go("funding") },
         { big: next ? number(next.days) : "–", line: t("numbers.nextDeadline", { count: next?.days ?? 0 }), open: () => go("funding", next?.call) },
         { big: money(got.granted, got.currency), line: t("numbers.granted"), open: () => go("applications") },
-        { big: t("numbers.partOf", { part: sources.answered, total: sources.total }), line: t("numbers.sources"), open: () => go("ngo") },
+        { big: t("numbers.partOf", { part: sources.answered, total: sources.total }), line: t("numbers.sources"), open: () => go("ngo", "sources") },
       ].map(({ big, line, open }) => <button key={line} type="button" className="nb" onClick={open}><span className="big">{big}</span><span className="s">{line}</span></button>)}
     </Tile>
   );

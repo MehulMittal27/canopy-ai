@@ -1,6 +1,6 @@
 # The web app
 
-The new web app, made with React, TypeScript and Vite. So far it has the log in page, the frame around every page, the home page with its nine cards, the funding list, the page of one call, the news and the applications. "Our NGO" shows only its title until it is built.
+The new web app, made with React, TypeScript and Vite. So far it has the log in page, the frame around every page, the home page with its nine cards, the funding list, the page of one call, the news, the applications and "Our NGO".
 
 ## Start it
 
@@ -26,7 +26,7 @@ Open http://localhost:5173. The API lets only the ports 5173 and 3000 in.
 
 **There is no real log in yet.** `logInStub.ts` lets everybody in. It never reads, sends or keeps the email and the password. The NGOs of the person come from `VITE_STUB_ORGS` in `.env`. Keycloak replaces this one file later.
 
-These buttons are in the design, but what they open is not built yet, so they are switched off: "New here? Bring your NGO", "Forgot your password?", "Add an NGO" and "Read and change" on the Friday letter.
+These buttons are in the design, but what they open is not built yet, so they are switched off: "New here? Bring your NGO", "Forgot your password?", "Add an NGO", "Read and change" on the Friday letter, and the button on the tab "Own server".
 
 ## One call
 
@@ -41,6 +41,14 @@ The list and the map always show the same stories with the same numbers. The but
 ## Applications
 
 The four columns are Deciding, Writing, Sent and Granted. "Next step" takes a call from Deciding to Writing and from there to Sent. After that the funder decides, so there is no button. A call that was just sent has no amount yet, because a call names only a range. The chart is there from the first application on.
+
+## Our NGO
+
+Five tabs: Look, Criteria, Sources, Team and Own server. The tab is part of the address (`/our-ngo/team`), and the arrow keys lead from one tab to the next. Everything a person changes there is saved at once. If the server does not answer, the page shows the old value again and says so.
+
+A criterion opens in place. A new amount or a new number of days changes the ratings of the calls. The amount is always in the currency of the NGO.
+
+An invitation is only stored, no message is sent. "Arrange cards" leads to the home page.
 
 ## The files
 
@@ -69,6 +77,8 @@ The four columns are Deciding, Writing, Sent and Granted. "Next step" takes a ca
 | `Leaves.tsx` | The five leaves that rate a call |
 | `News.tsx` | The page of the news: the choice of countries and topics, the list and the map |
 | `NewsList.tsx`, `NewsMap.tsx`, `map.ts` | The stories, and the map with its pins and their names. Home and News share them |
+| `OurNgo.tsx`, `NgoCriteria.tsx`, `NgoTeam.tsx` | The five tabs of "Our NGO" |
+| `useChoice.ts` | Shows a choice at once, saves it, and takes it back if that failed |
 | `useDismiss.ts`, `useKept.ts` | Closing a menu, and remembering a choice in the browser |
 | `tests/` | What the app must do, tested in a real browser |
 | `public/fonts/` | The font |
@@ -131,6 +141,7 @@ Every NGO chooses the picture on its home page. The API sends the name in `pictu
 | `picture` | File |
 | --- | --- |
 | `lake` | `lake-morning.webp` from 5 to 17 o'clock, `lake-evening.webp` after that |
+| `lake-morning`, `lake-evening` | The lake at the same hour all day |
 | `village` | `village.webp` |
 | `savanna` | `savanna.webp` |
 | `mountains` | `mountains.webp` |

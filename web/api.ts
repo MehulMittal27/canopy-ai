@@ -1,6 +1,6 @@
 /* The only file that talks to the backend. A page never calls fetch() itself. */
 import type { Lang } from "./language";
-import type { Application, Call, CallDetail, Home, LayoutCard, Letter, Money, News, NodeStatus, Note, Notification, Numbers, Org, Person, Rate, Source, Task } from "./types";
+import type { Application, Call, CallDetail, Home, Invitation, LayoutCard, Letter, Member, Money, News, NodeStatus, Note, Notification, Numbers, Org, OrgPatch, Rate, Source, Task } from "./types";
 
 type List<T> = { items: T[] };
 
@@ -36,7 +36,8 @@ export function canopy(options: { host: string; org: string; lang: Lang; token?:
     notes: (id: string) => get<List<Note>>(`/v1/calls/${id}/notes`),
     applications: () => get<List<Application>>("/v1/applications"),
     org: () => get<Org>("/v1/org"),
-    team: () => get<List<Person>>("/v1/org/team"),
+    team: () => get<List<Member>>("/v1/org/team"),
+    invitations: () => get<List<Invitation>>("/v1/org/invitations"),
     sources: () => get<List<Source>>("/v1/org/sources"),
     notifications: () => get<List<Notification>>("/v1/me/notifications"),
     // changes
@@ -46,6 +47,8 @@ export function canopy(options: { host: string; org: string; lang: Lang; token?:
     setStep: (id: string, step: Call["step"], owner?: string) => ask<Call>("PATCH", `/v1/calls/${id}`, { step, owner }),
     addNote: (id: string, text: string) => ask<Note>("POST", `/v1/calls/${id}/notes`, { text }),
     share: (id: string, to: string[], note = "") => ask<{ sent_to: string[] }>("POST", `/v1/calls/${id}/share`, { to, note }),
+    changeOrg: (change: OrgPatch) => ask<Org>("PATCH", "/v1/org", change),
+    invite: (email: string) => ask<Invitation>("POST", "/v1/org/invitations", { email }),
     switchSource: (id: string, on: boolean) => ask<Source>("PATCH", `/v1/org/sources/${id}`, { on }),
     sendLetter: (id: string) => ask<Letter>("POST", `/v1/letters/${id}/send`),
   };
