@@ -263,6 +263,8 @@
     "empty": "Dieser Platz ist noch frei",
     "emptyHelp": "Heute passt keine Ausschreibung zu dieser Auswahl. Canopy sucht morgen um {{time}} Uhr wieder.",
     "showAll": "Alle anzeigen",
+    "notFound": "Diese Ausschreibung wurde nicht gefunden",
+    "notFoundHelp": "Vielleicht stimmt die Adresse nicht, oder die Ausschreibung gehört zu einer anderen NGO. In der Liste stehen alle offenen Ausschreibungen.",
     "error": "Das Licht ist ausgegangen",
     "errorHelp": "Canopy erreicht seinen Server nicht. Ihre Anträge sind sicher. Bitte versuchen Sie es in einer Minute noch einmal.",
     "tryAgain": "Noch einmal versuchen"

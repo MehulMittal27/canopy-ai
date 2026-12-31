@@ -5,6 +5,7 @@ import type { Canopy } from "./api";
 import { daysBetween, type Language } from "./language";
 import { CRITERIA, Leaves } from "./Leaves";
 import { go } from "./route";
+import { State } from "./State";
 import type { Call, Org } from "./types";
 import { useAnswer } from "./useAnswer";
 
@@ -64,12 +65,6 @@ function Row({ call, today, words: { t, amount }, onSave }: { call: Call; today:
     </li>
   );
 }
-
-interface StateProps { picture: string; title: string; help: string; button: string; onPress: () => void }
-
-const State = ({ picture, title, help, button, onPress }: StateProps) => (
-  <section className="st" role="status"><div><img src={`/scenes/${picture}.webp`} alt="" /></div><div><h2>{title}</h2><p>{help}</p><button type="button" className="btn" onClick={onPress}>{button}</button></div></section>
-);
 
 function Loading({ api, words: { t } }: { api: Canopy; words: Language }) {
   const { data } = useAnswer(() => api.sources(), [api]);

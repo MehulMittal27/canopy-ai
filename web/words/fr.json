@@ -263,6 +263,8 @@
     "empty": "Cette place est encore libre",
     "emptyHelp": "Aucun appel ne correspond aujourd’hui. Canopy cherchera de nouveau demain à {{time}}.",
     "showAll": "Voir tous les appels",
+    "notFound": "Cet appel est introuvable",
+    "notFoundHelp": "L’adresse contient peut-être une erreur, ou l’appel appartient à une autre ONG. Tous les appels ouverts sont dans la liste.",
     "error": "La lumière s’est éteinte",
     "errorHelp": "Canopy ne joint pas son serveur. Vos demandes sont en sécurité. Réessayez dans une minute.",
     "tryAgain": "Réessayer"

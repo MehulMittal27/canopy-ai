@@ -30,7 +30,7 @@ These buttons are in the design, but what they open is not built yet, so they ar
 
 ## One call
 
-Open a call from Home, Funding or search. Choose a criterion to mark its passage in the text. A dashed box shows what the call does not say. Saving a call sets its step to Deciding. You can let it go again until work starts.
+Open a call from Home, Funding or search. Choose a criterion to mark its passage in the text. A dashed box shows what the call does not say. Saving a call sets its step to Deciding. You can let it go again until work starts. The page of a call that does not exist says so and leads back to all calls.
 
 The example API keeps saved calls and team notes until it restarts. It accepts a share with a note and confirms the recipients, but does not deliver messages or schedule reminders.
 
@@ -43,6 +43,7 @@ The example API keeps saved calls and team notes until it restarts. It accepts a
 | `Frame.tsx` | The left bar and the top bar, with `NgoMenu.tsx`, `Search.tsx`, `LanguageSwitch.tsx` and `Notifications.tsx` |
 | `LogIn.tsx`, `logInStub.ts` | The log in page, and the stub behind it |
 | `ServerError.tsx` | What a person sees when the server does not answer |
+| `State.tsx` | A picture, a sentence and a button in place of a list or a call that is not there |
 | `canopy.css` | The styles of the design. All colours, corners and fonts are tokens in the first lines |
 | `words/` | All labels in English, German and French |
 | `language.ts` | Labels, money and dates in the language of the person |

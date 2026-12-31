@@ -46,6 +46,23 @@ def test_every_rating_points_to_its_passage(org, lang):
             assert p["rating"] == c["criteria"][p["criterion"]]
 
 
+@pytest.mark.parametrize("org,call,lang,amount,deadline", [
+    ("savanna-vets", "c1", "en", "€15,000 to €50,000", "25 January 2027"),  # as in docs/design/pages/one-call.html
+    ("savanna-vets", "c1", "de", "15.000 bis 50.000 €", "25. Januar 2027"),
+    ("savanna-vets", "c1", "fr", "15 000 à 50 000 €", "25 janvier 2027"),
+    ("mountain-water", "c4", "en", "up to €50,000", "5 March 2027"),
+    ("mountain-water", "c4", "de", "bis zu 50.000 €", "5. März 2027"),
+    ("mountain-water", "c4", "fr", "jusqu’à 50 000 €", "5 mars 2027"),
+    ("mountain-water", "c1", "fr", "25 000 à 90 000 €", "1er février 2027"),
+])
+def test_a_call_writes_amounts_and_dates_as_people_do(org, call, lang, amount, deadline):
+    """The ask: amounts and dates in a call read naturally in each language, and exactly these words are marked."""
+    d = ask(f"/v1/calls/{call}", org, lang).json()
+    marked = {p["criterion"]: d["text"][p["start"]:p["end"]] for p in d["passages"]}
+    assert " ".join(marked["amount"].split()) == amount  # split() also takes the spaces that never end a line
+    assert marked["time"] == deadline
+
+
 @pytest.mark.parametrize("org", ORGS)
 def test_numbers_match_the_lists(org):
     n, calls, src = ask("/v1/numbers", org).json(), ask("/v1/calls", org).json()["items"], ask("/v1/org/sources", org).json()["items"]

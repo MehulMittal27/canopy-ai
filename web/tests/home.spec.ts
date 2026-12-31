@@ -139,6 +139,11 @@ test("a person drags a card to another place and pulls its corner to another siz
   await page.mouse.up();
   await expect(card).toHaveClass(/ w6 h5( |$)/);
   expect((await order(page))[0]).toBe("node"); // pulling a corner drags no card
+
+  await page.setViewportSize({ width: 900, height: 2600 }); // a card has the whole width here, and its height still follows the corner
+  await pull(0, 1);
+  await page.mouse.up();
+  await expect(card).toHaveClass(/ w6 h6( |$)/);
 });
 
 test("one card always stays on the page", async ({ page, ownApi }) => {
@@ -206,6 +211,34 @@ for (const lang of LANGS) {
         const wide = await page.evaluate(() => [...document.querySelectorAll("body, main > *, main h1, main h2, main b, main button")].filter((el) => el.getBoundingClientRect().right > innerWidth + 1 && !el.closest(".seg, .gauge, .map")).map((el) => el.outerHTML.slice(0, 80)));
         expect(wide, `${org.id} ${entry}`).toEqual([]);
         expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
+      }
+    }
+  });
+}
+
+/* The ask: from 761 to 1080 px the calls card cuts off no name and no next step, in any language.
+   896 and 897 px are the two sides of the step in canopy.css from two lines for each call to a table. */
+for (const lang of LANGS) {
+  test(`the calls card cuts nothing off between a phone and a wide screen: ${lang}`, async ({ page }) => {
+    await page.addInitScript((chosen) => localStorage.setItem("canopy.language", chosen), lang);
+    await page.goto("/");
+    await page.locator("form button[type=submit]").click();
+    for (const { org, calls } of NGOS) {
+      await chooseNgo(page, org.name);
+      const shown = calls.items.filter((c: { rating: string }) => c.rating !== "nofit").map((c: { title: Record<string, string> }) => c.title[lang]);
+      await expect(page.locator("#card-calls .cn b")).toHaveText(shown);
+      await page.evaluate(() => document.fonts.ready);
+      for (const width of [761, 896, 897, 900, 1080]) {
+        await page.setViewportSize({ width, height: 900 });
+        const cut = await page.locator("#card-calls").evaluate((card) => {
+          const table = card.querySelector(".ctw")!.getBoundingClientRect(), words = document.createRange();
+          return [...card.querySelectorAll(".cn b, .cn small, .ns, .way small")].filter((el) => {
+            words.selectNodeContents(el);
+            const text = words.getBoundingClientRect(), cell = el.closest("td")!.getBoundingClientRect();
+            return text.right > cell.right || text.right > table.right || text.bottom > cell.bottom || text.bottom > table.bottom;
+          }).map((el) => el.textContent);
+        });
+        expect(cut, `${org.id} ${width} px`).toEqual([]);
       }
     }
   });

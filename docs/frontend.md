@@ -155,5 +155,6 @@ The tone is friendly, short and honest. A screen says what happened, what is saf
 | Finished | Your place is ready. The first letters arrive tomorrow at 06:00. | Ihr Platz ist fertig. Die ersten Briefe kommen morgen um 06:00 Uhr. | Votre place est prête. Les premières lettres arrivent demain à 06h00. |
 | Loading | The letters are on their way | Die Briefe sind unterwegs | Les lettres arrivent |
 | No call found | This seat is still free. Canopy looks again tomorrow at 06:00. | Dieser Platz ist noch frei. Canopy sucht morgen um 06:00 Uhr wieder. | Cette place est encore libre. Canopy cherchera de nouveau demain à 06h00. |
+| Call does not exist | This call was not found. The list has every open call. | Diese Ausschreibung wurde nicht gefunden. In der Liste stehen alle offenen Ausschreibungen. | Cet appel est introuvable. Tous les appels ouverts sont dans la liste. |
 | Server not reachable | The light went out. Your applications are safe. | Das Licht ist ausgegangen. Ihre Anträge sind sicher. | La lumière s'est éteinte. Vos demandes sont en sécurité. |
 | No saved call yet | Save a call and it will wait here. | Gemerkte Ausschreibungen warten hier. | Les appels enregistrés vous attendent ici. |
