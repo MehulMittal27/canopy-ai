@@ -2,7 +2,7 @@
    countries and topics leave out the rest, and "One open call fits" opens the call. */
 import type { Page } from "@playwright/test";
 import type { News } from "../types";
-import { askApi, collisions, expect, LANGS, logIn, chooseNgo, NGOS, plainTest, sameMarkup, startAt, test, WIDTHS, WORDS } from "./canopy";
+import { askApi, collisions, cutOrCovered, expect, LANGS, logIn, chooseNgo, NGOS, plainTest, sameMarkup, startAt, test, WIDTHS, WORDS } from "./canopy";
 
 const titles = (page: Page) => page.locator(".nl .ti");
 const pins = (page: Page) => page.locator(".nmap .pin");
@@ -102,6 +102,36 @@ plainTest("without the map the news are still there, and one press brings the ma
   await page.locator(".nmap").getByRole("button", { name: WORDS.en.state.tryAgain }).click();
   await expect(pins(page)).toHaveCount(NGOS[0].news.items.length);
 });
+
+/* The ask: "News, 761 to 1024 px: the map cuts the names of places near its edge, for example Bujumbura and Sindhupalchok. Show every name in full." 1080 px is the last width of that layout. */
+for (const { org, news } of NGOS) {
+  for (const lang of LANGS) {
+    test(`the map of the news shows every place name in full on a tablet, whichever story is open: ${org.id}, ${lang}`, async ({ page }) => {
+      const count = news.items.length;
+      await startAt(page, "/news", lang, org.id);
+      await expect(pins(page)).toHaveCount(count);
+      await page.evaluate(() => document.fonts.ready);
+      for (const width of [761, 820, 900, 1024, 1080]) {
+        await page.setViewportSize({ width, height: 900 });
+        for (let i = 0; i < count; i++) {
+          await pins(page).nth(i).press("Enter");
+          await expect(pins(page).nth(i)).toHaveAttribute("aria-pressed", "true");
+          expect(await cutOrCovered(page, ".nmap"), `${width} px, story ${i + 1}`).toEqual([]);
+          const names = await pins(page).evaluateAll((all) => all.map((pin) => {
+            const text = document.createRange();
+            text.selectNodeContents(pin.lastChild!);
+            const { left, right, top, bottom } = text.getBoundingClientRect();
+            return { left, right, middle: (top + bottom) / 2 };
+          }));
+          for (const [at, a] of names.entries()) {
+            expect(a.right - a.left, `${width} px, story ${i + 1}: ${news.items[at].place.name}`).toBeGreaterThan(30); // not hidden
+            for (const b of names.slice(at + 1)) expect(a.right <= b.left || b.right <= a.left || Math.abs(a.middle - b.middle) >= 14, `${width} px, story ${i + 1}: names ${at + 1} on another one`).toBe(true); // 14 px: the size of the letters
+          }
+        }
+      }
+    });
+  }
+}
 
 /* Savanna Vets works in three countries, so its line of buttons is the longest. */
 for (const lang of LANGS) {

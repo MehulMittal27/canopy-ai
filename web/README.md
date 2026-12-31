@@ -121,7 +121,7 @@ date("2027-01-22");                       // 22 Jan
 
 ## The maps
 
-`org.map` in the answer of the API names the file. It is null while nobody has drawn the countries of the NGO: then the news stand alone. `spotOn()` turns the place of a story into a point on the map, and `placePins()` finds the side of the pin with room for its name. A pin that would lie under the chosen name or under another pin moves to the nearest free spot, so two towns close together can stand a few pixels off. The shapes come from [Natural Earth](https://www.naturalearthdata.com) and are free to use.
+`org.map` in the answer of the API names the file. It is null while nobody has drawn the countries of the NGO: then the news stand alone. `spotOn()` turns the place of a story into a point on the map, and `placePins()` finds the side of the pin with room for its name. On a tablet the map of the news page shows every name in full: there `placeEveryName()` moves the pins until each name has its room. A pin that would lie under the chosen name or under another pin moves to the nearest free spot, so two towns close together can stand a few pixels off. The shapes come from [Natural Earth](https://www.naturalearthdata.com) and are free to use.
 
 ## The leaves
 
