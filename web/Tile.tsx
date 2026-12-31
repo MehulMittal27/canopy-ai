@@ -112,7 +112,7 @@ function Grip({ size: [w, h], arrange: { smallest, onPull, onPulled } }: { size:
   const pull = useRef<{ x: number; y: number; w: number; h: number; column: number; row: number }>(null);
   const onDown = (e: PointerEvent<HTMLButtonElement>) => {
     const tile = e.currentTarget.closest<HTMLElement>(".tile")!, grid = tile.parentElement!, look = getComputedStyle(grid);
-    const gap = parseFloat(look.columnGap), column = (grid.clientWidth + gap) / MOST, row = parseFloat(look.gridAutoRows) + gap;
+    const gap = parseFloat(look.columnGap), column = (grid.clientWidth + gap) / MOST, row = parseFloat(look.gridAutoRows.replace("minmax(", "")) + gap;
     // On a narrow screen canopy.css gives some cards another size than the layout. There the corner changes nothing a person could see, so it stays.
     const steps = (shown: number, wanted: number, step: number) => (Math.abs(shown + gap - wanted * step) < 2 ? step : Infinity);
     pull.current = { x: e.clientX, y: e.clientY, w, h, column: steps(tile.offsetWidth, w, column), row: steps(tile.offsetHeight, h, row) };
