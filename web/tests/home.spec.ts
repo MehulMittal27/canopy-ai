@@ -280,6 +280,24 @@ for (const lang of LANGS) {
   });
 }
 
+/* The same ask, on the map: places close together keep a number each to see and to press, also when another story is open. */
+for (const { org } of NGOS) {
+  test(`no pin on the home page covers another one, whichever story is open: ${org.id}`, async ({ page }) => {
+    await startAt(page, "/", "en", org.id);
+    const pins = page.locator("#card-places .pin");
+    await expect(pins).toHaveCount(3);
+    await page.evaluate(() => document.fonts.ready);
+    for (const width of [761, 1180]) {
+      await page.setViewportSize({ width, height: 900 });
+      for (const at of [1, 2, 0]) {
+        await pins.nth(at).click();
+        await expect(pins.nth(at)).toHaveAttribute("aria-pressed", "true");
+        expect(await cutOrCovered(page, "main"), `${width} px, story ${at + 1}`).toEqual([]);
+      }
+    }
+  });
+}
+
 /* A card that grew with its text can still be made larger at its corner. */
 test("the corner of a card that grew still changes its rows", async ({ page, ownApi }) => {
   await page.setViewportSize({ width: 1100, height: 900 });

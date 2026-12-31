@@ -106,7 +106,7 @@ export const collisions = (page: Page) => page.evaluate(() => {
   }
   return found;
 });
-/** Every text in these parts of the page that a box cuts off, that runs out of its card or that something else covers, and every name that leaves its map */
+/** Every text in these parts of the page that a box cuts off, that runs out of its card or that something else covers. On a map: every name that leaves it, and every number and name under another pin */
 export const cutOrCovered = (page: Page, parts: string) => page.evaluate((parts) => {
   type Part = { el: Element; box: DOMRect; text: string };
   const range = document.createRange(), found = new Set<string>(), slack = 1.5; // px, the overhang of a letter
@@ -127,11 +127,24 @@ export const cutOrCovered = (page: Page, parts: string) => page.evaluate((parts)
       if (display !== "inline" && (up.matches(".card") || overflowX !== "visible" || overflowY !== "visible") && leaves(box, up.getBoundingClientRect())) found.add(`cut: ${text}`);
     }
   }
-  for (const map of document.querySelectorAll(`:is(${parts}) .map`)) for (const pin of map.querySelectorAll(".pin")) if (leaves(pin.getBoundingClientRect(), map.getBoundingClientRect())) found.add(`cut: ${pin.textContent} on the map`);
+  const meet = (a: DOMRect, b: DOMRect, high: number) => Math.min(a.right, b.right) - Math.max(a.left, b.left) > slack && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > high;
+  for (const map of document.querySelectorAll(`:is(${parts}) .map`)) {
+    const pins = [...map.querySelectorAll(".pin")], place = map.getBoundingClientRect();
+    for (const pin of pins) {
+      if (leaves(pin.getBoundingClientRect(), place)) found.add(`cut: ${pin.textContent} on the map`);
+      const number = pin.querySelector(".no")!.getBoundingClientRect();
+      for (const other of pins) {
+        if (other === pin) continue;
+        range.selectNodeContents(other.lastChild!); // a hidden name has no width
+        const name = range.getBoundingClientRect(), on = other.getAttribute("aria-pressed") === "true" ? other.getBoundingClientRect() : other.querySelector(".no")!.getBoundingClientRect();
+        if (meet(number, on, slack) || (name.width >= 1 && meet(number, name, 5))) found.add(`${other.textContent} covers ${pin.textContent} on the map`); // 5 px: the line of a name is higher than its letters
+      }
+    }
+  }
   const buttons: Part[] = [...document.querySelectorAll(".top button, .top .find, .top .seg, main .btn, main .go")].filter((el) => el.checkVisibility()).map((el) => ({ el, box: el.getBoundingClientRect(), text: el.textContent || el.getAttribute("aria-label") || el.className }));
   for (const [i, a] of texts.entries()) for (const b of [...texts.slice(i + 1), ...buttons]) {
     if (a.el === b.el || b.el.contains(a.el)) continue;
-    if (Math.min(a.box.right, b.box.right) - Math.max(a.box.left, b.box.left) > slack && Math.min(a.box.bottom, b.box.bottom) - Math.max(a.box.top, b.box.top) > 3) found.add(`${b.text} covers ${a.text}`); // 3 px: two lines of one text may touch
+    if (meet(a.box, b.box, 3)) found.add(`${b.text} covers ${a.text}`); // 3 px: two lines of one text may touch
   }
   return [...found];
 }, parts);
