@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import type { Canopy } from "./api";
-import { CARDS } from "./cards";
+import { CARDS, FIRST_DAY_CARDS } from "./cards";
 import type { Language } from "./language";
 import { Tile, type CardName, type Place, type Size } from "./Tile";
 import type { Home as HomeAnswer, LayoutCard, Org } from "./types";
@@ -19,6 +19,7 @@ export function Home({ api, words, home, org, layout, arranging, onDone }: Props
   const [held, setHeld] = useState<CardName>(), [over, setOver] = useState<CardName>();
   const [pulled, setPulled] = useState<LayoutCard>(); // the new size while a person still holds the corner
   const page = useRef<HTMLElement>(null);
+  const choices = home.first_day ? FIRST_DAY_CARDS : CARDS;
   const away = NAMES.filter((name) => !cards.some((c) => c.card === name));
 
   /* The pressed button is gone after these changes. The keyboard goes on at the card that is now in its place. */
@@ -29,7 +30,7 @@ export function Home({ api, words, home, org, layout, arranging, onDone }: Props
   const move = (card: LayoutCard, to: number) => change(cards.filter((c) => c !== card).toSpliced(to, 0, card));
   const resize = (card: LayoutCard, [w, h]: Size) => change(cards.map((c) => (c === card ? { ...c, w, h } : c)));
   const nextSize = (card: LayoutCard) => {
-    const { sizes } = CARDS[card.card];
+    const { sizes } = choices[card.card];
     resize(card, sizes[(sizes.findIndex(([w, h]) => w === card.w && h === card.h) + 1) % sizes.length]);
   };
   const remove = (card: LayoutCard) => {
@@ -37,7 +38,7 @@ export function Home({ api, words, home, org, layout, arranging, onDone }: Props
     changeAndGoOn(next, next[Math.min(cards.indexOf(card), next.length - 1)].card, "button:last-child");
   };
   const add = (card: CardName) => {
-    const [w, h] = CARDS[card].sizes[0];
+    const [w, h] = choices[card].sizes[0];
     changeAndGoOn([...cards, { card, w, h }], card, "button");
   };
   const letGo = () => {
@@ -46,7 +47,7 @@ export function Home({ api, words, home, org, layout, arranging, onDone }: Props
   };
 
   const placeOf = (card: LayoutCard, i: number): Place => {
-    const { title, smallest } = CARDS[card.card], now = pulled?.card === card.card ? pulled : card;
+    const { title, smallest } = choices[card.card], now = pulled?.card === card.card ? pulled : card;
     return {
       card: card.card,
       title: t(title),
@@ -83,14 +84,14 @@ export function Home({ api, words, home, org, layout, arranging, onDone }: Props
         <div className="tray">
           <b role="status">{t(tryAgain ? "state.errorHelp" : "home.arrangeHelp")}</b>
           {tryAgain && <button type="button" className="btn w" onClick={tryAgain}>{t("state.tryAgain")}</button>}
-          {arranging && away.map((name) => <button key={name} type="button" className="btn w" aria-label={t("home.addCard", { card: t(CARDS[name].title) })} onClick={() => add(name)}><i className="i i-plus" aria-hidden="true" />{t(CARDS[name].title)}</button>)}
+          {arranging && away.map((name) => <button key={name} type="button" className="btn w" aria-label={t("home.addCard", { card: t(choices[name].title) })} onClick={() => add(name)}><i className="i i-plus" aria-hidden="true" />{t(choices[name].title)}</button>)}
           {arranging && <button type="button" className="btn w" style={{ marginLeft: "auto" }} onClick={reset}>{t("home.reset")}</button>}
           {arranging && window.matchMedia(PHONE).matches && <button type="button" className="btn" onClick={onDone}>{t("home.done")}</button>}
         </div>
       )}
       <main className={arranging ? "grid arr" : "grid"} ref={page} onDragOver={(e) => { if (e.target === e.currentTarget) setOver(undefined); }}>
         {cards.map((card, i) => {
-          const { Card } = CARDS[card.card];
+          const { Card } = choices[card.card];
           return <Card key={card.card} api={api} words={words} home={home} org={org} place={placeOf(card, i)} />;
         })}
       </main>

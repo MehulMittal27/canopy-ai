@@ -99,8 +99,11 @@ export function FirstQuestions({ step, api, words, loggedIn, onCreated, onReady 
     goToStep(shown === 4 && otherCurrency ? 3 : shown + 1);
   };
   const text = (key: "name" | "person", label: string, icon: string) => (
-    <label className="in"><i className={`i ${icon}`} aria-hidden="true" /><input ref={key === "name" ? field : undefined} maxLength={200} autoComplete={key === "name" ? "organization" : "given-name"} placeholder={label} aria-label={label}
-      value={answers[key]} onChange={(e) => set({ [key]: e.target.value })} onKeyDown={(e) => { if (e.key === "Enter") next(); }} /></label>
+    <label>
+      <small>{label}</small>
+      <span className="in"><i className={`i ${icon}`} aria-hidden="true" /><input ref={key === "name" ? field : undefined} maxLength={200} autoComplete={key === "name" ? "organization" : "given-name"}
+        value={answers[key]} onChange={(e) => set({ [key]: e.target.value })} onKeyDown={(e) => { if (e.key === "Enter") next(); }} /></span>
+    </label>
   );
   const option = (key: string | number, label: string, pressed: boolean, change: Partial<Answers>) => <button key={key} type="button" className="btn w" aria-pressed={pressed} onClick={() => set(change)}>{label}</button>;
   if (error) return <div className="c app bare" lang={words.lang}><ServerError words={words} onAgain={again} /></div>;

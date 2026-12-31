@@ -4,6 +4,7 @@ import type { CSSProperties, MouseEvent } from "react";
 import { daysBetween, plusDays, type Language } from "./language";
 import { Leaves } from "./Leaves";
 import { go } from "./route";
+import { State } from "./State";
 import { Tile, type CardProps } from "./Tile";
 import type { Call } from "./types";
 import { useAnswer } from "./useAnswer";
@@ -39,6 +40,13 @@ export function CallsCard({ api, words, home, place }: CardProps) {
   const { t, amount } = words, today = home.date;
   const answer = useAnswer(() => api.calls(), [api]), team = useAnswer(() => api.team(), [api]);
   const calls = answer.data?.items.filter((c) => c.rating !== "nofit") ?? [];
+  if (home.first_day && answer.data && !calls.length) {
+    return (
+      <Tile place={place} words={words} answer={answer}>
+        {() => <State picture="stool" title={place.title} help={t("calls.first")} />}
+      </Tile>
+    );
+  }
   const longest = Math.max(42, ...calls.map((c) => (c.deadline ? daysBetween(today, c.deadline) : 0)));
   const months = monthStarts(today, longest, words);
   const lines = { "--m1": months[0]?.at ?? "-9px", "--m2": months[1]?.at ?? "-9px", "--m3": months[2]?.at ?? "-9px" } as CSSProperties;

@@ -20,6 +20,7 @@
   "home": {
     "morning": "Guten\u00a0Morgen, {{name}}.",
     "evening": "Guten\u00a0Abend, {{name}}.",
+    "firstDay": "Canopy liest heute Nacht Ihre Quellen. Ihre ersten Ausschreibungen kommen morgen um {{time}}\u00a0Uhr.",
     "openBest": "Beste ansehen",
     "arrange": "Anordnen",
     "arrangeLabel": "Karten anordnen",
@@ -34,6 +35,11 @@
     "cardFailed": "Diese Karte wurde nicht geladen. Die anderen funktionieren weiter."
   },
   "tasks": {
+    "first": {
+      "look": "Bild für die Startseite wählen",
+      "sources": "Quellen prüfen",
+      "team": "Jemanden ins Team einladen"
+    },
     "title": "Heute für Sie",
     "count": "{{done}} von {{total}} erledigt",
     "today": "heute",
@@ -52,6 +58,7 @@
     "partOf": "{{part}} von {{total}}"
   },
   "calls": {
+    "first": "Hier erscheinen Ihre ersten Ausschreibungen.",
     "title": "Ausschreibungen und ihre Fristen",
     "all": "Alle ansehen",
     "call": "Ausschreibung",

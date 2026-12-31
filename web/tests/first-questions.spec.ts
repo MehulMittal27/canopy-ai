@@ -84,8 +84,8 @@ for (const [i, lang] of LANGS.entries()) {
 
     await expect(page.locator(".sp-l input")).toHaveCount(1); // the API knows the first name
     await expect(focus).toHaveAccessibleName(w.ngoName);
-    await expect(focus).toHaveAttribute("placeholder", w.ngoName);
     await page.keyboard.type("Hill Library");
+    await expect(page.getByText(w.ngoName, { exact: true })).toBeVisible();
     await press("Enter");
     await expect(page).toHaveURL("/first-questions"); // no country yet
     await expect(heading).toHaveText(w.country.title);

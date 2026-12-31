@@ -20,6 +20,7 @@
   "home": {
     "morning": "Good\u00a0morning, {{name}}.",
     "evening": "Good\u00a0evening, {{name}}.",
+    "firstDay": "Canopy reads your sources tonight. Your first calls come tomorrow at {{time}}.",
     "openBest": "Open the best call",
     "arrange": "Arrange",
     "arrangeLabel": "Arrange cards",
@@ -34,6 +35,11 @@
     "cardFailed": "This card did not load. The others still work."
   },
   "tasks": {
+    "first": {
+      "look": "Choose your home picture",
+      "sources": "Check your sources",
+      "team": "Invite a colleague"
+    },
     "title": "Needs you today",
     "count": "{{done}} of {{total}} done",
     "today": "today",
@@ -52,6 +58,7 @@
     "partOf": "{{part}} of {{total}}"
   },
   "calls": {
+    "first": "Your first calls will appear here.",
     "title": "Funding calls and their deadlines",
     "all": "All calls",
     "call": "Call",

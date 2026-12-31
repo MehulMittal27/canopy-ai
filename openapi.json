@@ -33,7 +33,7 @@
           "NGO"
         ],
         "summary": "Create an NGO",
-        "description": "Needs no `X-Org`: the answer has the id for it. The NGO starts empty, because no source was read for it yet.",
+        "description": "Needs no `X-Org`: the answer has the id for it. The NGO starts with three tasks and no calls or news.",
         "operationId": "post_org_v1_orgs_post",
         "parameters": [
           {
@@ -589,7 +589,7 @@
         "tags": [
           "Home"
         ],
-        "summary": "Card “Good morning”: three sentences, the picture and the order of the cards",
+        "summary": "Card “Good morning”: the brief, the picture and the order of the cards",
         "operationId": "get_home_v1_me_home_get",
         "parameters": [
           {
@@ -832,7 +832,15 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Task"
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/Task"
+                    },
+                    {
+                      "$ref": "#/components/schemas/FirstTask"
+                    }
+                  ],
+                  "title": "Response Patch Task V1 Me Tasks  Task Id  Patch"
                 }
               }
             }
@@ -2831,6 +2839,41 @@
         "title": "FirstRange",
         "description": "The first amounts of a new NGO. They decide its currency."
       },
+      "FirstTask": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "tab": {
+            "type": "string",
+            "enum": [
+              "look",
+              "sources",
+              "team"
+            ],
+            "title": "Tab"
+          },
+          "due": {
+            "type": "string",
+            "format": "date",
+            "title": "Due"
+          },
+          "done": {
+            "type": "boolean",
+            "title": "Done"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "tab",
+          "due",
+          "done"
+        ],
+        "title": "FirstTask",
+        "description": "The tab in Our NGO also names the label for this first task."
+      },
       "FormChoice": {
         "properties": {
           "key": {
@@ -2884,6 +2927,11 @@
             "format": "date",
             "title": "Date"
           },
+          "first_day": {
+            "type": "boolean",
+            "title": "First Day",
+            "description": "Before the first morning brief. Tomorrow’s hour is org.ready_at."
+          },
           "ready_at": {
             "type": "string",
             "title": "Ready At",
@@ -2915,6 +2963,7 @@
         "type": "object",
         "required": [
           "date",
+          "first_day",
           "ready_at",
           "person",
           "picture",
@@ -4091,7 +4140,14 @@
         "properties": {
           "items": {
             "items": {
-              "$ref": "#/components/schemas/Task"
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/Task"
+                },
+                {
+                  "$ref": "#/components/schemas/FirstTask"
+                }
+              ]
             },
             "type": "array",
             "title": "Items"

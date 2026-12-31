@@ -54,7 +54,7 @@ def get_first_questions():
 
 @app.post("/v1/orgs", response_model=m.Org, status_code=201, tags=["NGO"], summary="Create an NGO")
 def post_org(answers: m.OrgIn, lang: Lang):
-    """Needs no `X-Org`: the answer has the id for it. The NGO starts empty, because no source was read for it yet."""
+    """Needs no `X-Org`: the answer has the id for it. The NGO starts with three tasks and no calls or news."""
     return store.get(store.add_org(answers.model_dump(), lang), "org", lang)
 
 
@@ -110,9 +110,12 @@ def patch_source(source_id: str, change: m.SourcePatch, me: Me):
 
 
 # ---------- home ----------
-@app.get("/v1/me/home", response_model=m.Home, tags=["Home"], summary="Card “Good morning”: three sentences, the picture and the order of the cards")
+@app.get("/v1/me/home", response_model=m.Home, tags=["Home"], summary="Card “Good morning”: the brief, the picture and the order of the cards")
 def get_home(me: Me):
-    return {**store.get(me.org, "home", me.lang), "picture": store._db[me.org]["org"]["picture"], "layout": store.layout(me.org, me.person)}
+    return {
+        **store.get(me.org, "home", me.lang), "first_day": store.is_new(me.org),
+        "picture": store._db[me.org]["org"]["picture"], "layout": store.layout(me.org, me.person),
+    }
 
 
 @app.put("/v1/me/layout", response_model=list[m.LayoutCard], tags=["Home"], summary="Save the order and size of the cards")
@@ -128,7 +131,7 @@ def get_tasks(me: Me):
     return store.get(me.org, "tasks", me.lang)
 
 
-@app.patch("/v1/me/tasks/{task_id}", response_model=m.Task, tags=["Home"], summary="Mark a task as done")
+@app.patch("/v1/me/tasks/{task_id}", response_model=m.Task | m.FirstTask, tags=["Home"], summary="Mark a task as done")
 def patch_task(task_id: str, change: m.TaskPatch, me: Me):
     task = need(store.find(me.org, "tasks", task_id), "task")
     task["done"] = change.done

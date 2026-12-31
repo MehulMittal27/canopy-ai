@@ -52,7 +52,7 @@ def is_new(org: str) -> bool:
 
 
 def add_org(answers: dict, lang: str, org: str | None = None) -> str:
-    """Keeps an empty NGO with one person, and gives back its id. With an id it starts that NGO again."""
+    """Keeps a new NGO with one person, and gives back its id. With an id it starts that NGO again."""
     org, now = org or _new_id(answers["name"]), today(next(iter(_example)))
     person, quarter = {"id": _slug(answers["person"]) or "admin", "name": answers["person"]}, now.year * 4 + (now.month - 1) // 3
     _db[org] = {
@@ -63,7 +63,8 @@ def add_org(answers: dict, lang: str, org: str | None = None) -> str:
         },
         "team": {"items": [{**person, "role": "admin"}]},
         "home": {"date": now.isoformat(), "ready_at": "06:00", "person": person, "brief": [], "layout": copy.deepcopy(FIRST_CARDS)},
-        **{key: {"items": []} for key in ("tasks", "calls", "applications", "news", "notifications")},
+        "tasks": {"items": [{"id": f"first-{tab}", "tab": tab, "due": now.isoformat(), "done": False} for tab in ("look", "sources", "team")]},
+        **{key: {"items": []} for key in ("calls", "applications", "news", "notifications")},
         "sources": {"items": _first_sources()},
         "money": {"currency": answers["amount"]["currency"], "quarters": [{"quarter": f"{q // 4}-Q{q % 4 + 1}", "asked": 0, "granted": 0, "waiting": 0} for q in range(quarter - 8, quarter)]},
         "rate": None,
@@ -73,10 +74,10 @@ def add_org(answers: dict, lang: str, org: str | None = None) -> str:
     return org
 
 
-# The exchange rate, the money and the letter have nothing to say on the first day. A person can add these cards.
+# Numbers, exchange rate, money and the letter start in the tray until there is something to count.
 FIRST_CARDS = [
     {"card": card, "w": w, "h": h}
-    for card, w, h in (("brief", 8, 8), ("tasks", 4, 8), ("numbers", 12, 2), ("calls", 12, 9), ("places", 8, 7), ("node", 4, 3))
+    for card, w, h in (("brief", 8, 7), ("tasks", 4, 7), ("calls", 12, 2), ("places", 8, 7), ("node", 4, 3))
 ]
 
 

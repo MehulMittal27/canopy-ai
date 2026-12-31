@@ -1,6 +1,6 @@
 /* The only file that talks to the backend. A page never calls fetch() itself. */
 import type { Lang } from "./language";
-import type { Application, Call, CallDetail, FirstQuestions, Home, Invitation, LayoutCard, Letter, Member, Money, News, NodeStatus, Note, Notification, Numbers, Org, OrgIn, OrgPatch, Rate, Source, Task } from "./types";
+import type { Application, Call, CallDetail, FirstQuestions, Home, Invitation, LayoutCard, Letter, Member, Money, News, NodeStatus, Note, Notification, Numbers, Org, OrgIn, OrgPatch, Rate, Source, Tasks } from "./types";
 
 type List<T> = { items: T[] };
 
@@ -25,7 +25,7 @@ export function canopy(options: { host: string; org?: string; lang: Lang; token?
   return {
     // the nine cards of the home page
     home: () => get<Home>("/v1/me/home"),
-    tasks: () => get<List<Task>>("/v1/me/tasks"),
+    tasks: () => get<Tasks>("/v1/me/tasks"),
     numbers: () => get<Numbers>("/v1/numbers"),
     calls: () => get<List<Call> & { total: number }>("/v1/calls?sort=deadline"),
     news: (days = 7) => get<List<News>>(`/v1/news?days=${days}`),
@@ -49,7 +49,7 @@ export function canopy(options: { host: string; org?: string; lang: Lang; token?
     // changes
     saveLayout: (cards: LayoutCard[]) => ask<LayoutCard[]>("PUT", "/v1/me/layout", cards),
     resetLayout: () => ask<LayoutCard[]>("PUT", "/v1/me/layout", []), // the next home() brings the cards every person starts with
-    tickTask: (id: string, done: boolean) => ask<Task>("PATCH", `/v1/me/tasks/${id}`, { done }),
+    tickTask: (id: string, done: boolean) => ask<Tasks["items"][number]>("PATCH", `/v1/me/tasks/${id}`, { done }),
     setStep: (id: string, step: Call["step"], owner?: string) => ask<Call>("PATCH", `/v1/calls/${id}`, { step, owner }),
     setAmount: (id: string, amount: number) => ask<Application>("PUT", `/v1/calls/${id}/amount`, { amount }),
     addNote: (id: string, text: string) => ask<Note>("POST", `/v1/calls/${id}/notes`, { text }),
