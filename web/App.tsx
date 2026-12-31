@@ -9,6 +9,7 @@ import { LogIn } from "./LogIn";
 import { currentSessionStub, logInStub, type Session } from "./logInStub";
 import { News } from "./News";
 import { OneCall } from "./OneCall";
+import { OurNgo } from "./OurNgo";
 import { go, idOf, LOG_IN, pageOf, usePath } from "./route";
 import { ServerError } from "./ServerError";
 import { useAnswer, useLast } from "./useAnswer";
@@ -39,23 +40,29 @@ function Inside({ session, words, path, onLang }: Props) {
   const { t, lang } = words, page = pageOf(path);
   const [org, setOrg] = useKept("canopy.org", session.orgs, session.orgs[0] ?? "");
   const [round, setRound] = useState(0); // one more after "Try again": then every part of the page asks again
+  const [changes, setChanges] = useState(0); // one more after every saved change under "Our NGO": then the frame and the home page ask again, and the open tab stays
   const askAs = (id: string) => canopy({ host: HOST, org: id, lang, token: session.token });
   const api = useMemo(() => askAs(org), [session, org, lang, round]);
-  const { data, error } = useAnswer(() => Promise.all(session.orgs.map((id) => askAs(id).org())), [session, lang, round]);
+  const { data, error } = useAnswer(() => Promise.all(session.orgs.map((id) => askAs(id).org())), [session, lang, round, changes]);
   const orgs = useLast(data) ?? [], chosen = orgs.find((o) => o.id === org);
-  const answer = useAnswer(async () => ({ of: org, ...(await api.home()) }), [api]);
+  const answer = useAnswer(async () => ({ of: org, ...(await api.home()) }), [api, changes]);
   const last = useLast(answer.data), home = last?.of === org ? last : undefined; // never the home page of the NGO before
   const layout = useLayout(api, org, home?.layout);
   const [arranging, setArranging] = useState(false);
-  useEffect(() => setArranging(false), [page, org]);
+  useEffect(() => { if (page !== "home") setArranging(false); }, [page]);
   const switchTo = (id: string) => {
     setOrg(id);
-    go(page); // an opened call belongs to the NGO before
+    setArranging(false);
+    go(page, page === "ngo" ? idOf(path) : undefined); // an opened call belongs to the NGO before, but every NGO has the same tabs
+  };
+  const arrange = () => {
+    setArranging(true);
+    go("home");
   };
   useEffect(() => { document.title = `Canopy: ${t(`menu.${page}`)}`; }, [t, page]);
   const content = () => {
     if (error ?? answer.error) return <ServerError words={words} onAgain={() => setRound(round + 1)} />;
-    if (page === "home") return home && chosen ? <Home key={org} api={api} words={words} home={home} org={chosen} layout={layout} arranging={arranging} /> : <HomeLoading words={words} />;
+    if (page === "home") return home && chosen ? <Home key={org} api={api} words={words} home={home} org={chosen} layout={layout} arranging={arranging} onDone={() => setArranging(false)} /> : <HomeLoading words={words} />;
     if (page === "funding") {
       const id = idOf(path);
       if (id) return <OneCall key={`${org}/${id}`} id={id} api={api} words={words} home={home} org={chosen} />;
@@ -63,10 +70,10 @@ function Inside({ session, words, path, onLang }: Props) {
     }
     if (page === "news") return <News key={org} id={idOf(path)} api={api} words={words} today={home?.date} org={chosen} />;
     if (page === "applications") return <Applications key={org} api={api} words={words} today={home?.date} />;
-    return <main className="stack"><h1 className="pt">{t(`menu.${page}`)}</h1></main>;
+    return <OurNgo key={org} tab={idOf(path)} api={api} words={words} org={chosen} onChange={() => setChanges((n) => n + 1)} onLang={onLang} onArrange={arrange} />;
   };
   return (
-    <Frame api={api} words={words} page={page} orgs={orgs} org={org} home={home} arranging={arranging} onArrange={() => setArranging(!arranging)} onOrg={switchTo} onLang={onLang}>
+    <Frame api={api} words={words} page={page} orgs={orgs} org={org} home={home} changes={changes} arranging={arranging} onArrange={() => setArranging(!arranging)} onOrg={switchTo} onLang={onLang}>
       {content()}
     </Frame>
   );

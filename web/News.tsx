@@ -39,7 +39,7 @@ export function News({ id, api, words, today, org }: Props) {
   }, [id, !stories]);
   return (
     <main className="nws">
-      {org ? <MapCard stories={shown} chosen={chosen} org={org} words={words} onChoose={choose} /> : <section className="card nmap" aria-busy="true"><Waiting /></section>}
+      {org?.map === null ? null : org ? <MapCard stories={shown} chosen={chosen} org={org} words={words} onChoose={choose} /> : <section className="card nmap" aria-busy="true"><Waiting /></section>}
       <section className="card" ref={list} aria-busy={!stories && !answer.error}>
         <div className="hd">
           <div><h1>{t("menu.news")}</h1></div>

@@ -21,12 +21,12 @@ curl -H "X-Org: savanna-vets" -H "Accept-Language: de" "http://localhost:8000/v1
 | File | What it does |
 | --- | --- |
 | `api/models.py` | The contract: every field of every answer |
-| `api/main.py` | 21 addresses |
+| `api/main.py` | 24 addresses |
 | `api/rules.py` | The fixed rules for the five criteria and for the plan until the deadline |
 | `api/store.py` | Where the answers come from. The only file that changes when Postgres arrives |
 | `api/data/` | Example data for three NGOs in three languages |
 | `openapi.json`, `web/types.ts` | Made from the models by `scripts/export.py`. Never edit them by hand |
-| `tests/` | 247 tests. They also check that the example data follows the rules, and that labels, maps and pages fit to it |
+| `tests/` | 290 tests. They also check that the example data follows the rules, and that labels, maps and pages fit to it |
 
 ## Where each card gets its data
 
@@ -38,7 +38,7 @@ The page takes the order and the size of the cards from the answer of `/v1/me/ho
 | --- | --- | --- | --- |
 | Good morning | `/v1/me/home` | `dashboard_layouts.layout_json` for the order of the cards | Three sentences per morning. Rules choose them: the best call, the most urgent story, one change to know. A model only writes the wording |
 | Needs you today | `/v1/me/tasks` | – | A table `tasks`. Rows come from two rules (a decision date is near, a story has the level "now") or from a person |
-| Four numbers | `/v1/numbers` | Counts from `funding_opportunities` | A log of every source run |
+| Four numbers | `/v1/numbers` | Counts from `funding_opportunities` | A log of every source run. The example counts its lists on every request |
 | Funding calls | `/v1/calls` | `funding_opportunities`: `title`, `funder`, `amount_min`, `amount_max`, `amount_currency`, `deadline`, `published_date`, `source_url`, `raw_text` | One row per criterion (result, passage, page), `step`, `owner`, titles in English and French |
 | Where you work | `/v1/news` | `news_items`: `headline`, `source`, `source_url`, `topic`, `published_at`, `ai_priority` (red, amber, green are now, watch, info), `ai_why_relevant` | Place with latitude and longitude, link to a fitting call |
 | Exchange rate | `/v1/rates` | – | One value per day and currency pair, stored by a daily job |
@@ -46,7 +46,36 @@ The page takes the order and the size of the cards from the answer of `/v1/me/ho
 | Asked for and granted | `/v1/money` | – | A table `applications` with amount, step and dates. The quarters are one query |
 | Friday letter | `/v1/letters/next` | The function `news-digest` already writes a summary | A draft per week, the list of readers, sending |
 
-A new NGO has no applications yet. Until the first one is sent, leave the card "Asked for and granted" out of its layout.
+`PUT /v1/calls/{id}/amount` says how much the NGO asked for with a call that was sent. The example counts it in the quarter of today, and takes it back when the call is no longer sent. The card has one currency, so an amount in another one stays on its application and is not added up.
+
+## A new NGO
+
+`POST /v1/orgs` takes the name of the NGO, the first name of the person and the answers to the five first questions. It needs no `X-Org`: the answer has the id for it.
+
+```bash
+curl -X POST http://localhost:8000/v1/orgs -H "Content-Type: application/json" -d '{
+  "name": "River Gardens", "person": "Ana", "countries": [{"code": "KE", "name": "Kenya"}], "theme": "Water",
+  "amount": {"min": 10000, "max": 50000, "currency": "EUR"}, "who": "German e.V.", "time": {"min_days": 14}}'
+```
+
+The NGO starts empty, because no source was read for it yet: no calls, no news, no tasks, no applications. This is what the pages must know:
+
+- Its first layout leaves out the exchange rate, "Asked for and granted" and the Friday letter. They have nothing to say yet.
+- `/v1/rates` answers 404, because nobody has chosen a currency pair.
+- `map` is null when the example has no map of its countries. It has Burundi, Kenya, Malawi, Nepal and Tanzania.
+- It reads the three sources that every NGO of the example has. Their `read_at` is null until the first run.
+
+## What the page "Our NGO" changes
+
+| What | Address | What the example does |
+| --- | --- | --- |
+| Picture, hour, criteria | `PATCH /v1/org` | A new amount or a new number of days gives every call a new rating, by the rules in `api/rules.py`. The example calls do not say which countries, themes and organisations they accept, so a change there is saved and changes no rating. The currency of the NGO stays |
+| Sources | `PATCH /v1/org/sources/{id}` | Switches one source on or off |
+| Colleagues | `GET`, `POST /v1/org/invitations` | An invitation is only stored. Canopy sends no message |
+
+Everything is kept until the API restarts.
+
+**Do not type a real email address.** There is no real log in yet, so everybody who reaches the API can read the invitations.
 
 ## Replace the example data
 

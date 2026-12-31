@@ -23,14 +23,17 @@ class Who:
         self.org, self.lang, self.person = org, lang, person
 
 
-def who(
-    x_org: Annotated[str, Header(description="Which NGO. A person can belong to several.")] = "lake-schools",
-    accept_language: Annotated[str, Header(description="en, de or fr")] = "en",
-) -> Who:
+def language(accept_language: Annotated[str, Header(description="en, de or fr")] = "en") -> str:
+    return next((p.strip()[:2].lower() for p in accept_language.split(",") if p.strip()[:2].lower() in store.LANGS), "en")
+
+
+Lang = Annotated[str, Depends(language)]
+
+
+def who(lang: Lang, x_org: Annotated[str, Header(description="Which NGO. A person can belong to several.")] = "lake-schools") -> Who:
     """In the real backend this checks the Keycloak token and sets the NGO for row-level security."""
     if x_org not in store.orgs():
         raise HTTPException(404, "This NGO does not exist, or you do not belong to it.")
-    lang = next((p.strip()[:2].lower() for p in accept_language.split(",") if p.strip()[:2].lower() in store.LANGS), "en")
     return Who(x_org, lang, store.get(x_org, "home", lang)["person"]["id"])
 
 
@@ -44,20 +47,38 @@ def need(item, what: str):
 
 
 # ---------- the NGO ----------
+@app.post("/v1/orgs", response_model=m.Org, status_code=201, tags=["NGO"], summary="Create an NGO")
+def post_org(answers: m.OrgIn, lang: Lang):
+    """Needs no `X-Org`: the answer has the id for it. The NGO starts empty, because no source was read for it yet."""
+    return store.get(store.add_org(answers.model_dump(), lang), "org", lang)
+
+
 @app.get("/v1/org", response_model=m.Org, tags=["NGO"], summary="Name, countries, picture and the five criteria")
 def get_org(me: Me):
     return store.get(me.org, "org", me.lang)
 
 
-@app.patch("/v1/org", response_model=m.Org, tags=["NGO"], summary="Change the picture or the hour")
+@app.patch("/v1/org", response_model=m.Org, tags=["NGO"], summary="Change the picture, the hour or the criteria")
 def patch_org(change: m.OrgPatch, me: Me):
-    store._db[me.org]["org"].update(change.model_dump(exclude_none=True))
+    """A new amount or a new number of days gives every call a new rating, by the fixed rules."""
+    store.change_org(me.org, change.model_dump())
     return store.get(me.org, "org", me.lang)
 
 
 @app.get("/v1/org/team", response_model=m.People, tags=["NGO"], summary="The people of the NGO")
 def get_team(me: Me):
     return store.get(me.org, "team", me.lang)
+
+
+@app.get("/v1/org/invitations", response_model=m.Invitations, tags=["NGO"], summary="Colleagues who were invited")
+def get_invitations(me: Me):
+    return {"items": store.invitations(me.org)}
+
+
+@app.post("/v1/org/invitations", response_model=m.Invitation, status_code=201, tags=["NGO"], summary="Invite a colleague")
+def post_invitation(invitation: m.InvitationIn, me: Me):
+    """The invitation is only stored. Canopy sends no message."""
+    return store.invite(me.org, me.person, invitation.email)
 
 
 @app.get("/v1/org/sources", response_model=m.Sources, tags=["NGO"], summary="Which sources are read, and which did not answer")
@@ -105,7 +126,7 @@ def get_notifications(me: Me):
 
 @app.get("/v1/numbers", response_model=m.Numbers, tags=["Home"], summary="The four number cards")
 def get_numbers(me: Me):
-    return store.get(me.org, "numbers", me.lang)
+    return store.numbers(me.org, me.lang)
 
 
 # ---------- funding calls ----------
@@ -135,6 +156,16 @@ def patch_call(call_id: str, change: m.CallPatch, me: Me):
     call = need(store.find(me.org, "calls", call_id), "call")
     store.set_step(me.org, call, change.step, (change.owner or call["owner"] or me.person) if change.step else None)
     return store.in_lang(call, me.lang)
+
+
+@app.put("/v1/calls/{call_id}/amount", response_model=m.Application, tags=["Funding"], summary="Say how much the NGO asked for")
+def put_amount(call_id: str, asked: m.AmountIn, me: Me):
+    """For a call that was sent. From then on the application and the card “Asked for and granted” have the amount."""
+    call = need(store.find(me.org, "calls", call_id), "call")
+    if call["step"] not in store.SENT:
+        raise HTTPException(409, "This call was not sent yet.")
+    store.set_amount(me.org, call_id, asked.amount)
+    return next(a for a in store.applications(me.org, me.lang) if a["id"] == call_id)
 
 
 @app.get("/v1/calls/{call_id}/notes", response_model=m.Notes, tags=["Funding"], summary="Notes of the team")
@@ -167,7 +198,7 @@ def get_applications(me: Me):
 
 @app.get("/v1/money", response_model=m.Money, tags=["Funding"], summary="Card “Asked for and granted”")
 def get_money(me: Me, by: Literal["quarter"] = "quarter"):
-    return store.get(me.org, "money", me.lang)
+    return store.money(me.org)
 
 
 # ---------- news ----------
@@ -181,7 +212,7 @@ def get_news(me: Me, days: Annotated[int, Query(ge=1, le=90)] = 7, country: str 
 # ---------- the other cards ----------
 @app.get("/v1/rates", response_model=m.Rate, tags=["Other cards"], summary="Card “Exchange rate”")
 def get_rate(me: Me, pair: Annotated[str | None, Query(examples=["EUR-BIF"])] = None):
-    rate = store.get(me.org, "rate", me.lang)
+    rate = need(store.get(me.org, "rate", me.lang), "exchange rate")
     if pair and pair != f"{rate['base']}-{rate['quote']}":
         raise HTTPException(404, "The example has only one pair per NGO.")
     return rate

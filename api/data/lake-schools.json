@@ -57,15 +57,18 @@
   "items": [
    {
     "id": "clara",
-    "name": "Clara"
+    "name": "Clara",
+    "role": "admin"
    },
    {
     "id": "paul",
-    "name": "Paul"
+    "name": "Paul",
+    "role": "editor"
    },
    {
     "id": "ida",
-    "name": "Ida"
+    "name": "Ida",
+    "role": "editor"
    }
   ]
  },
@@ -242,43 +245,6 @@
     "done": false
    }
   ]
- },
- "numbers": {
-  "calls": {
-   "open": 7,
-   "fit": 3,
-   "check": 2,
-   "unknown": 1,
-   "nofit": 1,
-   "new": 2
-  },
-  "next_deadline": {
-   "call": "c2",
-   "title": {
-    "en": "School for girls",
-    "de": "Schule für Mädchen",
-    "fr": "École pour les filles"
-   },
-   "date": "2027-01-22",
-   "days": 11
-  },
-  "money": {
-   "currency": "EUR",
-   "asked": 242000,
-   "granted": 104000,
-   "waiting": 30000
-  },
-  "sources": {
-   "total": 8,
-   "answered": 7,
-   "failed": [
-    {
-     "en": "Weather service",
-     "de": "Wetterdienst",
-     "fr": "Service météo"
-    }
-   ]
-  }
  },
  "calls": {
   "items": [

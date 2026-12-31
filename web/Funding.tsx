@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import type { Canopy } from "./api";
 import { daysBetween, type Language } from "./language";
 import { CRITERIA, Leaves } from "./Leaves";
+import { answersOf } from "./NgoCriteria";
 import { go } from "./route";
 import { State } from "./State";
 import type { Call, Org } from "./types";
@@ -98,11 +99,11 @@ function OpenCalls({ counts, words: { t } }: { counts: number[]; words: Language
 }
 
 /** The five criteria of the NGO */
-function LookFor({ org: { criteria }, words: { t, amount } }: { org: Org; words: Language }) {
-  const answers = { ...criteria, amount: amount(criteria.amount), time: t("ngo.minDays", { count: criteria.time.min_days }) };
+function LookFor({ org, words }: { org: Org; words: Language }) {
+  const { t } = words, answers = answersOf(org, words);
   return (
     <section className="card">
-      <div className="hd" style={{ marginBottom: 6 }}><div><h2>{t("funding.lookFor")}</h2></div><button type="button" className="btn w" onClick={() => go("ngo")}>{t("funding.change")}</button></div>
+      <div className="hd" style={{ marginBottom: 6 }}><div><h2>{t("funding.lookFor")}</h2></div><button type="button" className="btn w" onClick={() => go("ngo", "criteria")}>{t("funding.change")}</button></div>
       <ul className="lk1">{CRITERIA.map((k) => <li key={k}><small>{t(`criterion.${k}`)}</small>{answers[k]}</li>)}</ul>
     </section>
   );

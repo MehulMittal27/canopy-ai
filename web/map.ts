@@ -1,4 +1,4 @@
-/* Where a place of the news lies on the map, and on which side of its pin the name goes.
+/* Where a place of the news lies on the map, which pins step aside for others, and on which side of a pin its name goes.
    The shapes are in public/maps. org.map names the file. */
 
 export interface MapShapes {
@@ -26,31 +26,67 @@ export function spotOn(map: MapShapes, place: { lat: number; lon: number }) {
 }
 
 export interface Pin { id: string; name: string; x: number; y: number; chosen: boolean }
-export interface NamePlace { side: "right" | "left"; hidden: boolean }
+/** The spot of a pin in percent, and its name beside it */
+export interface PinPlace { x: number; y: number; side: "right" | "left"; hidden: boolean }
+export interface Size { wide: number; high: number }
 
 type Box = [left: number, right: number, top: number, bottom: number];
 const meet = (a: Box, b: Box) => a[0] < b[1] && a[1] > b[0] && a[2] < b[3] && a[3] > b[2];
+const dot = (x: number, y: number, half = 13): Box => [x - half, x + half, y - half, y + half];
 
-/** The chosen pin gets its name first, the others only where there is room. Counted for the smallest map, 363 by 330 px. */
-export function nameSides(pins: Pin[]): Record<string, NamePlace> {
-  const wide = 363, high = 330, taken: Box[] = [], sides: Record<string, NamePlace> = {};
-  const at = (p: Pin): [number, number] => [(p.x * wide) / 100, (p.y * high) / 100];
-  const dot = (p: Pin): Box => { const [x, y] = at(p); return [x - 13, x + 13, y - 13, y + 13]; };
-  for (const pin of [...pins].sort((a, b) => Number(b.chosen) - Number(a.chosen))) {
-    const [x, y] = at(pin), name = pin.name.length * 7.1;
-    const right: Box = pin.chosen ? [x - 16, x + 31 + name, y - 12, y + 12] : [x + 14, x + 18 + name, y - 12, y + 12];
-    const left: Box = pin.chosen ? [x - 31 - name, x + 16, y - 12, y + 12] : [x - 18 - name, x - 14, y - 12, y + 12];
-    const cost = (box: Box) => (box[0] < 16 || box[1] > wide - 16 ? 5 : 0) + 3 * taken.filter((other) => meet(box, other)).length + pins.filter((other) => other !== pin && meet(box, dot(other))).length;
-    const side = cost(left) < cost(right) ? "left" : "right", box = side === "left" ? left : right;
-    const hidden = !pin.chosen && cost(box) > 2;
-    if (!hidden) taken.push(box);
-    sides[pin.id] = { side, hidden };
-  }
-  return sides;
+/** The side with more room for the name. Counted for the smallest map of the news page, 363 by 330 px, so that a name keeps its side at every width. */
+function bestSide(pin: Pin, pins: Pin[], taken: Box[]) {
+  const wide = 363, high = 330, at = (p: Pin) => [(p.x * wide) / 100, (p.y * high) / 100] as const;
+  const [x, y] = at(pin), name = pin.name.length * 7.1;
+  const right: Box = pin.chosen ? [x - 16, x + 31 + name, y - 12, y + 12] : [x + 14, x + 18 + name, y - 12, y + 12];
+  const left: Box = pin.chosen ? [x - 31 - name, x + 16, y - 12, y + 12] : [x - 18 - name, x - 14, y - 12, y + 12];
+  const cost = (box: Box) => (box[0] < 16 || box[1] > wide - 16 ? 5 : 0) + 3 * taken.filter((other) => meet(box, other)).length + pins.filter((other) => other !== pin && meet(box, dot(...at(other)))).length;
+  const side: PinPlace["side"] = cost(left) < cost(right) ? "left" : "right", box = side === "left" ? left : right;
+  return { side, box, cost: cost(box) };
 }
 
-/** Loads the shapes. `name` is org.map. */
-export async function loadMap(name: string): Promise<MapShapes> {
+/* Steps around a spot in px, the nearest first */
+const STEPS = Array.from({ length: 30 }, (_, ring) => Array.from({ length: 24 }, (_, turn) => [2 * (ring + 1) * Math.cos((turn * Math.PI) / 12), 2 * (ring + 1) * Math.sin((turn * Math.PI) / 12)])).flat();
+
+/** Two places can lie closer together than two pins are wide. The chosen pin stays where it is, and a pin that it or another one covers takes the nearest free spot. */
+function stepAside(pins: Pin[], side: PinPlace["side"] | undefined, { wide, high }: Size): Pin[] {
+  const spots = pins.map((pin) => ({ pin, x: (pin.x * wide) / 100, y: (pin.y * high) / 100 }));
+  const cover = ({ pin, x, y }: (typeof spots)[number], gap: number): Box => {
+    const name = pin.chosen ? 31 + pin.name.length * 8.5 : 0; // 8.5 px: the widest letters on average, so that the end of a name is clear too
+    return pin.chosen ? [x - (side === "left" ? name : 16) - gap, x + (side === "left" ? 16 : name) + gap, y - 16 - gap, y + 16 + gap] : dot(x, y, 13 + gap);
+  };
+  for (const spot of spots) {
+    const others = spots.filter((other) => other !== spot);
+    if (spot.pin.chosen || !others.some((other) => meet(dot(spot.x, spot.y), cover(other, 0)))) continue;
+    const free = STEPS.map(([dx, dy]) => [spot.x + dx, spot.y + dy]).find(([x, y]) => x > 16 && x < wide - 16 && y > 16 && y < high - 16 && !others.some((other) => meet(dot(x, y), cover(other, 2))));
+    if (free) [spot.x, spot.y] = free;
+  }
+  return spots.map(({ pin, x, y }) => ({ ...pin, x: (x / wide) * 100, y: (y / high) * 100 }));
+}
+
+/** Whether the name of a pin would lie on the number of another one. 8 px: half the height of its letters */
+function coversNumber(pin: Pin, side: PinPlace["side"], pins: Pin[], { wide, high }: Size) {
+  const x = (pin.x * wide) / 100, y = (pin.y * high) / 100, name = 18 + pin.name.length * 7.1;
+  const box: Box = side === "left" ? [x - name, x - 14, y - 8, y + 8] : [x + 14, x + name, y - 8, y + 8];
+  return pins.some((other) => other !== pin && meet(box, dot((other.x * wide) / 100, (other.y * high) / 100)));
+}
+
+/** The chosen pin gets its name first, the others only where there is room. `size` is the map on the screen in px: the pins do not shrink with it. */
+export function placePins(pins: Pin[], size?: Size): Record<string, PinPlace> {
+  const chosen = pins.find((pin) => pin.chosen), first = chosen && bestSide(chosen, pins, []);
+  const spots = size ? stepAside(pins, first?.side, size) : pins, taken = first ? [first.box] : [], places: Record<string, PinPlace> = {};
+  for (const pin of spots) {
+    const { side, box, cost } = pin.chosen && first ? first : bestSide(pin, spots, taken);
+    const hidden = !pin.chosen && (cost > 2 || (size !== undefined && coversNumber(pin, side, spots, size)));
+    if (!pin.chosen && !hidden) taken.push(box);
+    places[pin.id] = { x: pin.x, y: pin.y, side, hidden };
+  }
+  return places;
+}
+
+/** Loads the shapes. `name` is org.map, and null means that nobody has drawn these countries yet. */
+export async function loadMap(name: string | null): Promise<MapShapes | null> {
+  if (!name) return null;
   const answer = await fetch(`/maps/${name}.json`);
   if (!answer.ok) throw new Error(`There is no map with the name ${name}.`);
   return answer.json();

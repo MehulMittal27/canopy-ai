@@ -7,7 +7,10 @@ from __future__ import annotations
 
 import copy
 import json
-from datetime import date
+import re
+import unicodedata
+from datetime import date, timedelta
+from itertools import count
 from pathlib import Path
 
 from . import rules
@@ -18,6 +21,9 @@ _example = {f.stem: json.loads(f.read_text("utf-8")) for f in sorted(DATA.glob("
 _db = copy.deepcopy(_example)
 _notes: dict[tuple[str, str], list[dict]] = {}
 _layouts: dict[tuple[str, str], list[dict]] = {}
+_invitations: dict[str, list[dict]] = {}
+_asked: dict[tuple[str, str], int] = {}  # what the NGO asked for with a call
+SENT = ("sent", "granted")
 
 
 def reset() -> None:
@@ -26,6 +32,8 @@ def reset() -> None:
     _db = copy.deepcopy(_example)
     _notes.clear()
     _layouts.clear()
+    _invitations.clear()
+    _asked.clear()
 
 
 def orgs() -> list[str]:
@@ -35,6 +43,65 @@ def orgs() -> list[str]:
 def today(org: str) -> date:
     """The example data has a fixed day. A real backend returns date.today()."""
     return date.fromisoformat(_db[org]["home"]["date"])
+
+
+# ---------- a new NGO ----------
+def add_org(answers: dict, lang: str) -> str:
+    """Keeps an empty NGO with one person, and gives back its id."""
+    org, now = _new_id(answers["name"]), today(next(iter(_example)))
+    person, quarter = {"id": _slug(answers["person"]) or "admin", "name": answers["person"]}, now.year * 4 + (now.month - 1) // 3
+    _db[org] = {
+        "org": {
+            "id": org, "name": answers["name"], "short": _short(answers["name"]), "legal_form": answers["who"], "field": answers["theme"],
+            "countries": answers["countries"], "languages": [lang], "ready_at": "06:00", "picture": "lake", "map": _map(answers["countries"]),
+            "criteria": {"country": ", ".join(c["name"] for c in answers["countries"]), **{k: answers[k] for k in ("theme", "amount", "who", "time")}},
+        },
+        "team": {"items": [{**person, "role": "admin"}]},
+        "home": {"date": now.isoformat(), "ready_at": "06:00", "person": person, "brief": [], "layout": copy.deepcopy(FIRST_CARDS)},
+        **{key: {"items": []} for key in ("tasks", "calls", "applications", "news", "notifications")},
+        "sources": {"items": _first_sources()},
+        "money": {"currency": answers["amount"]["currency"], "quarters": [{"quarter": f"{q // 4}-Q{q % 4 + 1}", "asked": 0, "granted": 0, "waiting": 0} for q in range(quarter - 8, quarter)]},
+        "rate": None,
+        "node": {"connected": False, "done_this_week": 0, "running": 0, "waiting": 0, "last_seen": None},
+        "letter": {"id": "d1", "for": person["name"], "send_on": (now + timedelta(days=(4 - now.weekday()) % 7)).isoformat(), "state": "draft", "points": []},
+    }
+    return org
+
+
+# The exchange rate, the money and the letter have nothing to say on the first day. A person can add these cards.
+FIRST_CARDS = [
+    {"card": card, "w": w, "h": h}
+    for card, w, h in (("brief", 8, 8), ("tasks", 4, 8), ("numbers", 12, 2), ("calls", 12, 9), ("places", 8, 7), ("node", 4, 3))
+]
+
+
+def _slug(text: str) -> str:
+    """Only a to z, digits and hyphens, because the id of an NGO travels in a header."""
+    plain = unicodedata.normalize("NFKD", text.casefold()).encode("ascii", "ignore").decode()
+    return re.sub(r"[^a-z0-9]+", "-", plain).strip("-")
+
+
+def _new_id(name: str) -> str:
+    first = _slug(name) or "ngo"
+    return first if first not in _db else next(i for n in count(2) if (i := f"{first}-{n}") not in _db)
+
+
+def _short(name: str) -> str:
+    words = name.split()
+    return (words[0][0] + words[1][0] if len(words) > 1 else name[:2]).upper()
+
+
+def _map(countries: list[dict]) -> str | None:
+    """The example has the maps its own NGOs need. The first country with a map decides."""
+    maps = {c["code"]: ngo["org"]["map"] for ngo in _example.values() for c in ngo["org"]["countries"]}
+    return next((maps[c["code"]] for c in countries if c["code"] in maps), None)
+
+
+def _first_sources() -> list[dict]:
+    """The sources that every NGO of the example has. All the others belong to one country."""
+    lists = [ngo["sources"]["items"] for ngo in _example.values()]
+    shared = [s["name"] for s in lists[0] if all(any(o["name"] == s["name"] for o in other) for other in lists[1:])]
+    return [{"id": f"s{n}", "name": name, "on": True, "ok": True, "read_at": None} for n, name in enumerate(shared, 1)]
 
 
 def in_lang(value, lang: str):
@@ -120,20 +187,105 @@ def call_text(org: str, call: dict, lang: str) -> tuple[str, list[dict]]:
 
 # ---------- applications ----------
 def applications(org: str, lang: str) -> list[dict]:
-    """The applications of the example, and before them every call that was sent since. A call names a range and not what the NGO asked for, so its amount stays open."""
+    """The applications of the example, and before them every call that was sent since."""
+    return in_lang(_sent(org) + _db[org]["applications"]["items"], lang)
+
+
+def _sent(org: str) -> list[dict]:
+    """A call names a range and not what the NGO asked for, so the amount is open until a person enters it."""
     ngo = _db[org]["org"]["criteria"]["amount"]
-    sent = [
-        {**{k: c[k] for k in ("id", "title", "funder", "step", "owner")}, "amount": None, "currency": (c["amount"] or ngo)["currency"], "date": today(org).isoformat()}
-        for c in _db[org]["calls"]["items"] if c["step"] in ("sent", "granted")
+    return [
+        {**{k: c[k] for k in ("id", "title", "funder", "step", "owner")}, "amount": _asked.get((org, c["id"])), "currency": (c["amount"] or ngo)["currency"], "date": today(org).isoformat()}
+        for c in _db[org]["calls"]["items"] if c["step"] in SENT
     ]
-    return in_lang(sent + _db[org]["applications"]["items"], lang)
+
+
+def set_amount(org: str, call_id: str, amount: int) -> None:
+    _asked[(org, call_id)] = amount
+
+
+def money(org: str) -> dict:
+    """The last eight quarters. The quarter of today is one of them from the first amount on. An amount in another currency needs the rate of its day, so the example leaves it out."""
+    currency, now = _db[org]["money"]["currency"], today(org)
+    quarters, name = copy.deepcopy(_db[org]["money"]["quarters"]), f"{now.year}-Q{(now.month + 2) // 3}"
+    for application in _sent(org):
+        amount = application["amount"]
+        if amount is None or application["currency"] != currency:
+            continue
+        if quarters[-1]["quarter"] != name:
+            quarters = [*quarters[1:], {"quarter": name, "asked": 0, "granted": 0, "waiting": 0}]
+        quarters[-1]["asked"] += amount
+        quarters[-1]["granted" if application["step"] == "granted" else "waiting"] += amount
+    return {"currency": currency, "quarters": quarters}
+
+
+# ---------- numbers ----------
+def numbers(org: str, lang: str) -> dict:
+    """Counted from the lists, so that they follow every change of a criterion, a source or a step."""
+    calls, year = _db[org]["calls"]["items"], money(org)
+    read = [s for s in _db[org]["sources"]["items"] if s["on"]]
+    ahead = [c for c in calls if c["deadline"] and c["rating"] in ("fit", "check") and c["step"] not in SENT]
+    first = min(ahead, key=lambda c: c["deadline"], default=None)
+    return in_lang({
+        "calls": {"open": len(calls), **{r: sum(c["rating"] == r for c in calls) for r in ("fit", "check", "unknown", "nofit")}, "new": sum(c["new"] for c in calls)},
+        "next_deadline": first and {"call": first["id"], "title": first["short"], "date": first["deadline"], "days": (date.fromisoformat(first["deadline"]) - today(org)).days},
+        "money": {"currency": year["currency"], **{k: sum(q[k] for q in year["quarters"][-4:]) for k in ("asked", "granted", "waiting")}},
+        "sources": {"total": len(read), "answered": sum(s["ok"] and s["read_at"] is not None for s in read), "failed": [s["name"] for s in read if not s["ok"]]},
+    }, lang)
 
 
 # ---------- changes ----------
+def _given(change: dict) -> dict:
+    return {k: v for k, v in change.items() if v is not None}
+
+
+def change_org(org: str, change: dict) -> None:
+    ngo, change = _db[org]["org"], _given(change)
+    criteria = _given(change.pop("criteria", {}))
+    ngo.update(change)
+    for key, value in criteria.items():
+        if key == "amount":
+            value = {**value, "currency": ngo["criteria"]["amount"]["currency"]}
+        ngo["criteria"][key] = dict.fromkeys(LANGS, value) if isinstance(value, str) else value
+    if criteria:
+        _rate_calls(org)
+
+
+def _rate_calls(org: str) -> None:
+    """The example calls do not say which countries, themes and organisations they accept, so only the amount and the deadline get a new result."""
+    limit = _db[org]["org"]["criteria"]
+    for call in _db[org]["calls"]["items"]:
+        amount = call["amount"] or {"min": None, "max": None}
+        call["criteria"].update(
+            amount=rules.rate_amount(amount["min"], amount["max"], limit["amount"]["min"] or 0, limit["amount"]["max"]),
+            time=rules.rate_time(_deadline(call), today(org), limit["time"]["min_days"]),
+        )
+        call["rating"] = rules.overall(call["criteria"])
+        set_step(org, call, call["step"], call["owner"])
+
+
+def _deadline(call: dict) -> date | None:
+    return date.fromisoformat(call["deadline"]) if call["deadline"] else None
+
+
 def set_step(org: str, call: dict, step: str | None, owner: str | None) -> None:
-    """The plan until the deadline follows the step: who writes has decided."""
-    end = date.fromisoformat(call["deadline"]) if call["deadline"] else None
-    call.update(step=step, owner=owner, plan=rules.plan(end, today(org), call["rating"], step))
+    """The plan until the deadline follows the step: who writes has decided. A call that is no longer sent has no amount."""
+    if step not in SENT:
+        _asked.pop((org, call["id"]), None)
+    call.update(step=step, owner=owner, plan=rules.plan(_deadline(call), today(org), call["rating"], step))
+
+
+def invitations(org: str) -> list[dict]:
+    return _invitations.setdefault(org, [])
+
+
+def invite(org: str, by: str, email: str) -> dict:
+    """Only stored, nothing is sent. The same address stands in the list once."""
+    known = next((i for i in invitations(org) if i["email"].lower() == email.lower()), None)
+    if known is None:
+        known = {"email": email, "by": by, "date": today(org).isoformat()}
+        invitations(org).append(known)
+    return known
 
 
 def notes(org: str, call_id: str) -> list[dict]:

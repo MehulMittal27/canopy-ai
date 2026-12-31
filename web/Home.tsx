@@ -9,11 +9,12 @@ import { Tile, type CardName, type Place, type Size } from "./Tile";
 import type { Home as HomeAnswer, LayoutCard, Org } from "./types";
 import type { Layout } from "./useLayout";
 
+const PHONE = "(max-width: 760px)"; // canopy.css hides the button "Done" of the top bar there
 const NAMES = Object.keys(CARDS) as CardName[];
 
-interface Props { api: Canopy; words: Language; home: HomeAnswer; org: Org; layout: Layout; arranging: boolean }
+interface Props { api: Canopy; words: Language; home: HomeAnswer; org: Org; layout: Layout; arranging: boolean; onDone: () => void }
 
-export function Home({ api, words, home, org, layout, arranging }: Props) {
+export function Home({ api, words, home, org, layout, arranging, onDone }: Props) {
   const { t } = words, { cards, change, reset, tryAgain } = layout;
   const [held, setHeld] = useState<CardName>(), [over, setOver] = useState<CardName>();
   const [pulled, setPulled] = useState<LayoutCard>(); // the new size while a person still holds the corner
@@ -84,6 +85,7 @@ export function Home({ api, words, home, org, layout, arranging }: Props) {
           {tryAgain && <button type="button" className="btn w" onClick={tryAgain}>{t("state.tryAgain")}</button>}
           {arranging && away.map((name) => <button key={name} type="button" className="btn w" aria-label={t("home.addCard", { card: t(CARDS[name].title) })} onClick={() => add(name)}><i className="i i-plus" aria-hidden="true" />{t(CARDS[name].title)}</button>)}
           {arranging && <button type="button" className="btn w" style={{ marginLeft: "auto" }} onClick={reset}>{t("home.reset")}</button>}
+          {arranging && window.matchMedia(PHONE).matches && <button type="button" className="btn" onClick={onDone}>{t("home.done")}</button>}
         </div>
       )}
       <main className={arranging ? "grid arr" : "grid"} ref={page} onDragOver={(e) => { if (e.target === e.currentTarget) setOver(undefined); }}>
