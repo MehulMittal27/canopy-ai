@@ -161,10 +161,8 @@
     "done_one": "{{count}} rapport traduit cette semaine.",
     "done_other": "{{count}} rapports traduits cette semaine.",
     "help": "Rapports et e-mails n’en sortent jamais.",
-    "open": "Ouvrir votre serveur",
     "notConnected": "Pas encore connecté",
-    "notConnectedHelp": "Traduisez-y vos rapports. Rien ne sort de votre serveur.",
-    "whatIsNeeded": "Voir ce qu’il faut"
+    "notConnectedHelp": "Traduisez-y vos rapports. Rien ne sort de votre serveur."
   },
   "money": {
     "title": "Demandé et accordé",

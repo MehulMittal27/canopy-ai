@@ -26,7 +26,7 @@ Open http://localhost:5173. The API lets only the ports 5173 and 3000 in.
 
 **There is no real log in yet.** `logInStub.ts` lets everybody in. It never reads, sends or keeps the email and the password. The NGOs of the person come from `VITE_STUB_ORGS` in `.env`, together with the ones that were created in this browser. Keycloak replaces this one file later.
 
-These buttons are in the design, but what they open is not built yet, so they are switched off: "Forgot your password?", "Read and change" on the Friday letter, and the button on the tab "Own server".
+These buttons are in the design, but what they open is not built yet, so they are switched off: "Forgot your password?" and "Read and change" on the Friday letter. The tab "Own server" has no button until there is something to open.
 
 ## The first questions
 

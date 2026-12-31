@@ -161,10 +161,8 @@
     "done_one": "{{count}} report translated this week.",
     "done_other": "{{count}} reports translated this week.",
     "help": "Reports and emails never leave it.",
-    "open": "Open your server",
     "notConnected": "Not connected yet",
-    "notConnectedHelp": "Translate reports there. Nothing leaves your server.",
-    "whatIsNeeded": "See what is needed"
+    "notConnectedHelp": "Translate reports there. Nothing leaves your server."
   },
   "money": {
     "title": "Asked for and granted",

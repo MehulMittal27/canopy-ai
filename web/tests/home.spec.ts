@@ -44,6 +44,7 @@ for (const { org, home, tasks, news, rate, letter, node } of NGOS) {
     await page.locator("#card-rate input").fill("1000");
     await expect(page.locator("#card-rate .cv > span")).toHaveText(`= ${(1000 * rate.value).toLocaleString("en")} ${rate.quote}`);
     await expect(page.locator("#card-node .on1")).toHaveText(node.connected ? "Connected" : "Not connected yet");
+    await expect(page.locator("#card-node .go")).toHaveAccessibleName("Your own server"); // the page it leads to
     await expect(page.locator("#card-letter .sheet li")).toHaveText(letter.points.map((p: { en: string }) => p.en));
   });
 }

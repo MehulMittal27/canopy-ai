@@ -102,6 +102,7 @@ for (const [i, { org, sources, team, node }] of NGOS.entries()) {
     await tab(page, w.team).focus();
     await press("ArrowRight");
     await expect(page.locator(".on1")).toHaveText(node.connected ? words.server.connected : words.server.notConnected);
+    await expect(page.locator("main").getByRole("button")).toHaveCount(0); // there is nothing to open yet, so no button promises it
     await press("ArrowRight");
     await expect(focus).toHaveText(w.look);
     await expect(page).toHaveURL("/our-ngo");

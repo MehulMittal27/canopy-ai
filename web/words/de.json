@@ -161,10 +161,8 @@
     "done_one": "{{count}} Bericht diese Woche übersetzt.",
     "done_other": "{{count}} Berichte diese Woche übersetzt.",
     "help": "Berichte und E-Mails verlassen ihn nie.",
-    "open": "Eigenen Server öffnen",
     "notConnected": "Noch nicht verbunden",
-    "notConnectedHelp": "Dort Berichte übersetzen. Nichts verlässt Ihren Server.",
-    "whatIsNeeded": "Was dafür nötig ist"
+    "notConnectedHelp": "Dort Berichte übersetzen. Nichts verlässt Ihren Server."
   },
   "money": {
     "title": "Beantragt und bewilligt",
