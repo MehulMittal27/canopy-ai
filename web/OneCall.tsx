@@ -1,10 +1,11 @@
 import { Fragment, useState } from "react";
-import type { Canopy } from "./api";
+import { ApiError, type Canopy } from "./api";
 import { CallActions } from "./CallActions";
 import type { Language } from "./language";
 import { CRITERIA, Leaves } from "./Leaves";
 import { go } from "./route";
 import { ServerError } from "./ServerError";
+import { State } from "./State";
 import { TeamNotes } from "./TeamNotes";
 import type { CallDetail, Home, Org, Passage } from "./types";
 import { useAnswer, useLast } from "./useAnswer";
@@ -18,6 +19,9 @@ export function OneCall({ id, api, words, home, org }: Props) {
   const team = useAnswer(() => api.team(), [api]);
   const call = useLast(detail.data);
   const [selected, setSelected] = useState<Criterion>("country");
+  if (detail.error instanceof ApiError && detail.error.status === 404) {
+    return <main className="card"><State picture="stool" title={t("state.notFound")} help={t("state.notFoundHelp")} button={t("call.back")} onPress={() => go("funding")} /></main>;
+  }
   if (detail.error) return <ServerError words={words} onAgain={detail.again} />;
   if (!call || !home || !org) return <main className="card" role="status">{t("state.loading")}</main>;
   const page = call.passages.find((p) => p.criterion === selected)?.page;

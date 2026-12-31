@@ -1,7 +1,7 @@
 /* docs/frontend.md, both journeys: a criterion points to its words, saving starts a decision,
    sharing reaches the chosen colleagues and a team note stays with its call. */
 import type { CallDetail, Person } from "../types";
-import { askApi, chooseNgo, expect, LANGS, logIn, NGOS, sameMarkup, test, WORDS } from "./canopy";
+import { askApi, chooseNgo, expect, LANGS, logIn, NGOS, plainTest, sameMarkup, test, WORDS } from "./canopy";
 
 test("the call, the save confirmation and the share dialog match the finished pages", async ({ page, ownApi }) => {
   await logIn(page, "/funding");
@@ -31,6 +31,35 @@ test("missing facts stay gaps and a call without a deadline has only monthly rem
   await page.getByRole("button", { name: "Save this call" }).click();
   await expect(page.getByRole("status")).toContainText(WORDS.en.call.noDeadline);
   expect((await askApi("savanna-vets", "/v1/calls/c5", ownApi)).step).toBe("deciding");
+});
+
+/* The ask: a call that does not exist (404) says that it was not found, with stool.webp and a button to all calls. */
+for (const [i, title] of ["This call was not found", "Diese Ausschreibung wurde nicht gefunden", "Cet appel est introuvable"].entries()) {
+  plainTest(`a call that does not exist was not found, and one key leads to all calls: ${LANGS[i]}`, async ({ page }) => {
+    const { state, call } = WORDS[LANGS[i]], said: string[] = [];
+    page.on("console", (m) => { if (["error", "warning"].includes(m.type())) said.push(m.text()); });
+    await page.addInitScript(([lang, org]) => { localStorage.setItem("canopy.language", lang); localStorage.setItem("canopy.org", org); }, [LANGS[i], NGOS[i].org.id]);
+    await page.goto("/funding/gone");
+    await page.locator("form button[type=submit]").click();
+    const main = page.getByRole("main");
+    await expect(main.getByRole("heading")).toHaveText(title);
+    await expect(main).toContainText(state.notFoundHelp);
+    await expect(main.locator("img")).toHaveAttribute("src", "/scenes/stool.webp");
+    await expect(main.getByRole("button")).toHaveText([call.back]);
+    await main.getByRole("button").press("Enter");
+    await expect(page).toHaveURL("/funding");
+    await expect(page.locator(".fr")).toHaveCount(NGOS[i].calls.items.length);
+    expect(said.filter((text) => !text.includes("404 (Not Found)"))).toEqual([]); // the browser itself writes this line about the answer
+  });
+}
+
+plainTest("a call that does not come because the server is away can be asked for again", async ({ page }) => {
+  await page.route("**/v1/calls/c1", (route) => route.abort());
+  await logIn(page, "/funding/c1");
+  await expect(page.getByRole("main").getByRole("heading")).toHaveText(WORDS.en.state.error);
+  await page.unroute("**/v1/calls/c1");
+  await page.getByRole("button", { name: WORDS.en.state.tryAgain }).click();
+  await expect(page.locator(".h1c")).toHaveText(NGOS[0].calls.items.find((c: CallDetail) => c.id === "c1").title.en);
 });
 
 for (const { org, home, team, calls } of NGOS) {

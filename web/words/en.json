@@ -263,6 +263,8 @@
     "empty": "This seat is still free",
     "emptyHelp": "No call matches this choice today. Canopy looks again tomorrow at {{time}}.",
     "showAll": "Show all calls",
+    "notFound": "This call was not found",
+    "notFoundHelp": "The address may have a mistake, or the call belongs to another NGO. The list has every open call.",
     "error": "The light went out",
     "errorHelp": "Canopy cannot reach its server. Your applications are safe. Please try again in a minute.",
     "tryAgain": "Try again"
