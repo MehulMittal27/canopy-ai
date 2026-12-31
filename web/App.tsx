@@ -6,6 +6,7 @@ import { Home, HomeLoading } from "./Home";
 import { LANGS, language, type Lang, type Language } from "./language";
 import { LogIn } from "./LogIn";
 import { currentSessionStub, logInStub, type Session } from "./logInStub";
+import { OneCall } from "./OneCall";
 import { go, idOf, LOG_IN, pageOf, usePath } from "./route";
 import { ServerError } from "./ServerError";
 import { useAnswer, useLast } from "./useAnswer";
@@ -53,7 +54,11 @@ function Inside({ session, words, path, onLang }: Props) {
   const content = () => {
     if (error ?? answer.error) return <ServerError words={words} onAgain={() => setRound(round + 1)} />;
     if (page === "home") return home && chosen ? <Home key={org} api={api} words={words} home={home} org={chosen} layout={layout} arranging={arranging} /> : <HomeLoading words={words} />;
-    if (page === "funding" && !idOf(path)) return <Funding key={org} api={api} words={words} today={home?.date} org={chosen} />;
+    if (page === "funding") {
+      const id = idOf(path);
+      if (id) return <OneCall key={`${org}/${id}`} id={id} api={api} words={words} home={home} org={chosen} />;
+      return <Funding key={org} api={api} words={words} today={home?.date} org={chosen} />;
+    }
     return <main className="stack"><h1 className="pt">{t(`menu.${page}`)}</h1></main>;
   };
   return (

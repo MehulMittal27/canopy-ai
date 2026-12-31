@@ -1,6 +1,6 @@
 # The web app
 
-The new web app, made with React, TypeScript and Vite. So far it has the log in page, the frame around every page, the home page with its nine cards, and the funding list. The other pages show only their title until they are built.
+The new web app, made with React, TypeScript and Vite. So far it has the log in page, the frame around every page, the home page with its nine cards, the funding list and the page of one call. The other pages show only their title until they are built.
 
 ## Start it
 
@@ -28,6 +28,12 @@ Open http://localhost:5173. The API lets only the ports 5173 and 3000 in.
 
 These buttons are in the design, but what they open is not built yet, so they are switched off: "New here? Bring your NGO", "Forgot your password?", "Add an NGO" and "Read and change" on the Friday letter.
 
+## One call
+
+Open a call from Home, Funding or search. Choose a criterion to mark its passage in the text. A dashed box shows what the call does not say. Saving a call sets its step to Deciding. You can let it go again until work starts.
+
+The example API keeps saved calls and team notes until it restarts. It accepts a share with a note and confirms the recipients, but does not deliver messages or schedule reminders.
+
 ## The files
 
 | File | What it does |
@@ -47,6 +53,8 @@ These buttons are in the design, but what they open is not built yet, so they ar
 | `BriefCard.tsx`, `TasksCard.tsx`, `NumbersCard.tsx`, `CallsCard.tsx`, `PlacesCard.tsx`, `RateCard.tsx`, `NodeCard.tsx`, `MoneyCard.tsx`, `LetterCard.tsx` | One file for each card. Take `CallsCard.tsx` as the pattern for a new one |
 | `Tile.tsx`, `useAnswer.ts` | The frame of every card: its size, what it shows while it loads or after an error, and the buttons to arrange it. `useAnswer.ts` asks the backend for one card |
 | `Funding.tsx` | The list of all open calls |
+| `OneCall.tsx` | The text, its marked passages, the five criteria and the plan until the deadline |
+| `CallActions.tsx`, `TeamNotes.tsx` | Saving a call, sharing it with colleagues and writing team notes |
 | `Leaves.tsx` | The five leaves that rate a call |
 | `NewsMap.tsx`, `map.ts` | The map, its pins and their names |
 | `useDismiss.ts`, `useKept.ts` | Closing a menu, and remembering a choice in the browser |

@@ -56,7 +56,7 @@ export const chooseNgo = async (page: Page, name: string) => {
 };
 
 /** What the API that all tests share says about one NGO */
-export const askApi = async (org: string, path: string, host = SHARED_API) => (await fetch(host + path, { headers: { "X-Org": org, "Accept-Language": "en" } })).json();
+export const askApi = async (org: string, path: string, host = SHARED_API, lang = "en") => (await fetch(host + path, { headers: { "X-Org": org, "Accept-Language": lang } })).json();
 
 /* The tags, classes, names and texts of a part of a page. Left out: what a person typed, and the folder of a picture. */
 const markup = (page: Page, part: string) => page.locator(part).evaluate((top) => {

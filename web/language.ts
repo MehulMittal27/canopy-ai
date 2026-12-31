@@ -3,7 +3,7 @@
 import de from "./words/de.json";
 import en from "./words/en.json";
 import fr from "./words/fr.json";
-import type { AmountRange } from "./types";
+import type { AmountRange, Passage } from "./types";
 
 export type Lang = "en" | "de" | "fr";
 
@@ -47,7 +47,11 @@ export function language(lang: Lang) {
     return t("amount.range", { min: signFirst ? min : min.replace(/\D+$/, ""), max }); // a sign at the end stands only once, after the higher amount
   };
   const ago = (days: number) => (days === 0 ? t("ago.today") : days === 1 ? t("ago.yesterday") : t("ago.days", { count: days }));
-  return { lang, t, ago, number, money, currency, date, amount };
+  const reason = (criterion: Passage["criterion"], rating: Passage["rating"], days: number) => {
+    const key = `reason.${criterion}.${rating}` as Label;
+    return find(key) ? t(key, { days }) : undefined;
+  };
+  return { lang, t, ago, number, money, currency, date, amount, reason };
 }
 export type Language = ReturnType<typeof language>;
 

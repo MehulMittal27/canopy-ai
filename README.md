@@ -54,14 +54,14 @@ Burundi Kids is the first NGO, not the only one. The same pages also fit an NGO 
 
 ## Where we are
 
-The design is finished, and an API with example data answers for every page. The web app has the log in page, the home page with nine cards that every person arranges, and the list of all funding calls, in three languages. The log in is only a stub that lets everybody in. The page of one call comes next. Burundi Kids will test the home page first. The version from the hackathon is kept in `prototype/`.
+The design is finished, and an API with example data answers for every page. The web app has the log in page, the home page with nine cards that every person arranges, and the funding list, in three languages. Open a call to see the passages behind its ratings, save it, share it or write a team note. The log in is only a stub that lets everybody in. Burundi Kids will test the home page first. The version from the hackathon is kept in `prototype/`.
 
 ## What is in here
 
 | Folder | What it holds |
 | --- | --- |
 | [`api/`](api/README.md) | The API with example data for three made-up NGOs. "Lake Schools" has the same needs as Burundi Kids |
-| [`web/`](web/README.md) | The web app: the log in page, the home page and the funding list, styles, types, labels in three languages, maps and pictures |
+| [`web/`](web/README.md) | The web app: the log in page, the home page, the funding list and one call, styles, types, labels in three languages, maps and pictures |
 | [`docs/`](docs/architecture.md) | The [architecture](docs/architecture.md), the [plan for the pages](docs/frontend.md) and [the design](docs/design/README.md), every screen as a picture and as a finished page |
 | `tests/` | 239 tests for the API, the rules, the example data, the labels and the pages |
 | [`prototype/`](prototype/README.md) | The app from the hackathon, for reference |
