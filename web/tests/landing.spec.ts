@@ -26,7 +26,55 @@ test("the signed-out page follows the finished landing page on desktop, tablet a
   }
 });
 
+// The landing page promises all five answers and all four place names, not just the numbers.
+const obscuredLabels = (page: Page, panel: string, label: string) => page.locator(panel).evaluate((panel, label) => {
+  const frame = panel.getBoundingClientRect(), labels = [...panel.querySelectorAll(label)];
+  const boxes = labels.map((el) => el.getBoundingClientRect());
+  return labels.filter((el, index) => {
+    const box = boxes[index], name = document.createRange();
+    name.selectNodeContents(el.lastChild!);
+    const clipped = box.left < frame.left || box.right > frame.right || box.top < frame.top || box.bottom > frame.bottom;
+    const covered = boxes.some((b) => box !== b && box.left < b.right && b.left < box.right && box.top < b.bottom && b.top < box.bottom);
+    return clipped || covered || !name.getBoundingClientRect().width;
+  }).map((el) => el.textContent);
+}, label);
+
 for (const lang of LANGS) {
+  test(`the intro clears the tree, the menu fits one line and every landing label fits: ${lang}`, async ({ page }) => {
+    await page.goto("/");
+    await page.locator(".bar0 .seg button").nth(LANGS.indexOf(lang)).press("Space");
+    for (const [i, { org }] of NGOS.entries()) {
+      await page.locator("#news .sw button").nth(i).press("Enter");
+      await expect(page.locator(".shot img")).toHaveAttribute("src", `/site/home-${org.id}-${lang}.webp`);
+      await expect(page.locator(".pin")).toHaveCount(4);
+      await expect(page.locator(".spot .an")).toHaveCount(5);
+      await page.evaluate(() => document.fonts.ready);
+      for (const width of [360, 440, 441, 600, 760, 761, 820, 900, 1024, 1100, 1180, 1240, 1270, 1271, 1440]) {
+        const sample = `${org.id} at ${width} px`;
+        await page.setViewportSize({ width, height: 900 });
+        if (width >= 441 && width <= 1270) {
+          const gap = await page.locator(".h0").evaluate((intro) =>
+            intro.querySelector(".scene")!.getBoundingClientRect().top - intro.querySelector(".h0c p")!.getBoundingClientRect().bottom);
+          expect(gap, sample).toBeGreaterThanOrEqual(0);
+        }
+        const lines = await page.locator(".bar0 nav a:visible").evaluateAll((links) => links.map((link) => {
+          const text = document.createRange();
+          text.selectNodeContents(link);
+          return text.getClientRects().length;
+        }));
+        expect(lines, sample).toEqual(width <= 1140 ? [] : [1, 1, 1, 1]);
+        // On phones the three morning cards scroll horizontally, one card at a time.
+        const parts = width < 761 ? ".site > :not(#morning), #morning h2" : ".site";
+        await expect.poll(() => cutOrCovered(page, parts), { message: sample }).toEqual([]);
+        expect(await obscuredLabels(page, ".spot", ".an"), sample).toEqual([]);
+        for (const story of await page.locator(".nq").all()) {
+          await story.press("Enter");
+          await expect.poll(() => obscuredLabels(page, ".map", ".pin"), { message: sample }).toEqual([]);
+        }
+      }
+    }
+  });
+
   test(`all four switches change the picture, best call, answers and map together: ${lang}`, async ({ page }) => {
     const { landing } = WORDS[lang];
     await page.goto("/");

@@ -224,3 +224,23 @@
 .demo .foot{justify-content:center;align-items:center;text-align:center;text-wrap:balance;padding:8px 18px 18px}
 .demo .bare+.foot{background:var(--card)}
 @media (max-width:760px){.demo .app:not(.bare)+.foot{margin-bottom:86px}}
+
+/* the landing page on a tablet and a small laptop: text above the tree, not on it */
+@media (min-width:761px) and (max-width:1270px){
+.h0{height:auto;display:flex;flex-direction:column;padding:122px 44px 0;background:linear-gradient(180deg,#fff,#dfe5ea 46%);container-type:inline-size}
+.h0c{position:static;max-width:none}.h0c p{max-width:34em}.h0 picture{order:2}
+.h0 .scene{position:static;display:block;width:calc(100% + 88px);height:auto;aspect-ratio:1.5;margin:-60px -44px 0;object-position:50% 100%;-webkit-mask-image:linear-gradient(180deg,#0000,#000 26%);mask-image:linear-gradient(180deg,#0000,#000 26%)}
+.fb,.seat0{display:none}
+}
+@media (min-width:761px) and (max-width:1140px){
+.bar0 nav{display:none}.bar0 .seg{margin-left:auto}.site .rev{grid-template-columns:minmax(0,1fr)}
+}
+@media (min-width:761px) and (max-width:900px){.site .nw0{grid-template-columns:minmax(0,1fr);padding:24px 44px 44px!important}}
+
+/* the landing page on a wide phone: text above the tree, not on it */
+@media (min-width:441px) and (max-width:760px){
+.h0{height:auto;display:flex;flex-direction:column;padding:92px 20px 0;background:linear-gradient(180deg,#fff,#dfe5ea 46%);container-type:inline-size}
+.h0c{position:static;max-width:none}.h0 picture{order:2}
+.h0 .scene{position:static;display:block;width:calc(100% + 40px);height:auto;aspect-ratio:.98;margin:-24px -20px 0;-webkit-mask-image:linear-gradient(180deg,#0000,#000 14%);mask-image:linear-gradient(180deg,#0000,#000 14%)}
+.fb{display:none}
+}

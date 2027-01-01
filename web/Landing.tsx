@@ -255,7 +255,7 @@ function ExamplesNews({ words, sample, switcher, waiting }: PanelProps) {
         </ul>
         <p className="mut mx">{t("landing.news.note")}</p>
       </div>
-      {!sample ? waiting : sample.shapes && <NewsMap large shapes={sample.shapes} stories={sample.stories} chosen={chosen} org={sample.org} words={words} onChoose={select} />}
+      {!sample ? waiting : sample.shapes && <NewsMap showEveryName="always" shapes={sample.shapes} stories={sample.stories} chosen={chosen} org={sample.org} words={words} onChoose={select} />}
     </section>
   );
 }

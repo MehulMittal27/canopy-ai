@@ -78,7 +78,7 @@ function MapCard({ stories, chosen, org, words, onChoose }: MapProps) {
   return (
     <section className="card nmap" aria-busy={!data && !error}>
       {error ? <div className="oops" role="alert" style={{ padding: 12 }}><p>{t("home.cardFailed")}</p><button type="button" className="btn w" onClick={again}>{t("state.tryAgain")}</button></div>
-        : data ? <NewsMap large shapes={data} stories={stories} chosen={chosen} org={org} words={words} onChoose={onChoose} />
+        : data ? <NewsMap showEveryName="tablet" shapes={data} stories={stories} chosen={chosen} org={org} words={words} onChoose={onChoose} />
         : <Waiting />}
     </section>
   );
