@@ -14,7 +14,7 @@ const answer = async (page: Page, ...names: string[]) => {
 };
 /** "New here?", and question 1 for a person whom nobody knows yet */
 const begin = async (page: Page, country: string) => {
-  await page.goto("/");
+  await page.goto("/log-in");
   await page.getByRole("button", { name: login.newHere }).click();
   await page.getByLabel(start.ngoName).fill("River Kitchens");
   await page.getByLabel(start.firstName).fill("Jonas");
@@ -23,7 +23,7 @@ const begin = async (page: Page, country: string) => {
 
 test("\"New here?\" leads through the markup of the finished pages to the home page of the new NGO", async ({ page, ownApi }) => {
   await page.clock.setFixedTime(MORNING);
-  await page.goto("/");
+  await page.goto("/log-in");
   await page.getByRole("button", { name: login.newHere }).click();
   await expect(page.getByLabel(start.ngoName)).toBeFocused();
   await page.getByLabel(start.ngoName).fill("River Kitchens");
@@ -265,6 +265,7 @@ plainTest("an NGO that is gone leaves the menu", async ({ page }) => {
   await expect(page.locator(".menu .nm > b")).toHaveText([...NGOS.map((n) => n.org.name), top.addNgo]);
   await page.evaluate(() => { sessionStorage.setItem("canopy.sessionStub", "gone"); localStorage.setItem("canopy.org", "gone"); });
   await page.reload(); // a person who had no other NGO
+  await page.getByRole("link", { name: login.button, exact: true }).click();
   await expect(page.getByRole("heading")).toHaveText(login.title);
   await page.getByRole("button", { name: login.button }).click();
   await expect(page.locator(".rail nav button").first()).toHaveText(menu.home);

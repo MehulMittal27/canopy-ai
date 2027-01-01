@@ -80,7 +80,7 @@ for (const { org, home, notifications, sources } of NGOS) {
 test("the log in, the bars and their menus work without a mouse", async ({ page }) => {
   const press = async (...keys: string[]) => { for (const key of keys) await page.keyboard.press(key); };
   const on = (name: string) => expect(page.locator(":focus")).toHaveAccessibleName(name);
-  await page.goto("/");
+  await page.goto("/log-in");
   await press("Tab"); await on("Email");
   await press("Tab"); await on("Password");
   await press("Tab"); await on("Log in");
@@ -124,7 +124,7 @@ test("the log in, the bars and their menus work without a mouse", async ({ page 
 test("the stub of the log in sends and keeps nothing a person types", async ({ page }) => {
   const sent: string[] = [];
   page.on("request", (r) => sent.push(`${r.url()} ${JSON.stringify(r.headers())} ${r.postData()}`));
-  await page.goto("/");
+  await page.goto("/log-in");
   await page.getByLabel("Email").fill("jonas@example.org");
   await page.getByLabel("Password").fill("not-a-real-password");
   await page.keyboard.press("Enter");
@@ -137,7 +137,7 @@ test("the stub of the log in sends and keeps nothing a person types", async ({ p
 
 plainTest("the page says when the server is away, and comes back with one press", async ({ page }) => {
   await page.route("**/v1/**", (route) => route.abort());
-  await page.goto("/");
+  await page.goto("/log-in");
   await page.getByRole("button", { name: "Log in" }).click();
   await expect(page.getByRole("status")).toContainText("The light went out");
   await page.unroute("**/v1/**");

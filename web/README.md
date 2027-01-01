@@ -1,6 +1,6 @@
 # The web app
 
-The new web app, made with React, TypeScript and Vite. So far it has the log in page, the five first questions, the frame around every page, the home page with its nine cards, the funding list, the page of one call, the news, the applications and "Our NGO".
+The new web app, made with React, TypeScript and Vite. So far it has the public landing page, the log in page, the five first questions, the frame around every page, the home page with its nine cards, the funding list, the page of one call, the news, the applications and "Our NGO".
 
 ## Start it
 
@@ -22,19 +22,27 @@ Open http://localhost:5173. The API lets only the ports 5173 and 3000 in.
 | `npm run preview` | Shows the built app on port 3000 |
 | `npm test` | Opens the app in a browser and compares it with the finished pages. Run `npx playwright install chromium` once before. It starts the API with `uvicorn`, so the Python packages must be there |
 
+## Landing page
+
+At `/`, visitors see the [landing page](../docs/design/pages/landing.html). After log in, the same address shows Home. The language switch also changes the title, search description and picture of the app.
+
+The page starts with Animals. Choosing Schools, Animals or Water changes every example together. The landing page reads the original examples without a visitor ID, so changes in the demo cannot alter the public page. “Bring your NGO” and the free seat open the first questions.
+
+“Look inside” and the picture of the app open the chosen NGO directly in the demo. Otherwise both lead to `/log-in`, which is always available from the top of the page.
+
 ## On Vercel
 
 With the repository connected at its root and `main` as the production branch, Vercel builds a preview for each pull request and updates the live site on merges to `main`.
 
 [The two services](../vercel.json) share one address. FastAPI starts at `api.main:app` from the project root, where `requirements.txt` lives. It handles `/v1` and everything below it. The Vite site serves the other addresses, including direct links like `/funding/c1`.
 
-The Vercel build leaves `VITE_API` empty, sets `VITE_STUB_ORGS` to the three example NGOs and sets `VITE_DEMO=true`. That last setting shows a reminder on every page, including log in, in the chosen language. The local `.env` leaves it off.
+The Vercel build leaves `VITE_API` empty, sets `VITE_STUB_ORGS` to the three example NGOs and sets `VITE_DEMO=true`. That last setting shows a reminder on every page, including log in, in the chosen language. On the log in page it also explains that both fields can stay empty. The local `.env` leaves it off.
 
-**Use made-up data only.** Each browser makes a random visitor ID with `crypto.randomUUID()`, keeps it in local storage and sends it with every API request. Other visitors get separate copies of the examples. Tabs in the same browser profile share a copy. Anyone with the ID can use it. It is not a real login.
+**Use made-up data only.** Outside the landing page, each browser makes a random visitor ID with `crypto.randomUUID()`, keeps it in local storage and sends it with every API request. Other visitors get separate copies of the examples. Tabs in the same browser profile share a copy. Anyone with the ID can use it. It is not a real login.
 
 Anything a visitor saves can disappear. Each API instance keeps only the 200 most recently used copies in memory. A restart, a different instance or a long gap between visits can bring back the original examples. If a new NGO is gone, the demo returns to the examples.
 
-To check a preview without changing any data, run `CANOPY_PREVIEW=https://your-preview.vercel.app npx playwright test -c preview` in `web/` with the preview address. This checks the three NGOs, the warning in all three languages, recovery when a created NGO disappears, API routing and a direct link before and after a reload.
+To check a preview without changing any data, run `CANOPY_PREVIEW=https://your-preview.vercel.app npx playwright test -c preview` in `web/` with the preview address. This checks direct demo entry, the three NGOs, the warning in all three languages, recovery when a created NGO disappears, API routing and a direct link before and after a reload.
 
 ## The log in is a stub
 
@@ -78,9 +86,10 @@ An invitation is only stored, no message is sent. "Arrange cards" leads to the h
 
 | File | What it does |
 | --- | --- |
-| `App.tsx`, `main.tsx` | The start: log in or frame, the chosen NGO and language, and the page inside |
+| `App.tsx`, `main.tsx` | The start: landing page, log in or frame, the chosen NGO and language, and the page inside |
 | `route.ts` | Which page an address shows |
 | `Frame.tsx` | The left bar and the top bar, with `NgoMenu.tsx`, `Search.tsx`, `LanguageSwitch.tsx` and `Notifications.tsx` |
+| `Landing.tsx` | The public page with the three examples and links to the demo and first questions |
 | `LogIn.tsx`, `logInStub.ts` | The log in page, and the stub behind it |
 | `FirstQuestions.tsx` | The five first questions and the page after them |
 | `ServerError.tsx` | What a person sees when the server does not answer |
@@ -102,7 +111,7 @@ An invitation is only stored, no message is sent. "Arrange cards" leads to the h
 | `MoneyChart.tsx` | What was asked for and granted, one bar for each quarter. Home and Applications share it |
 | `Leaves.tsx` | The five leaves that rate a call |
 | `News.tsx` | The page of the news: the choice of countries and topics, the list and the map |
-| `NewsList.tsx`, `NewsMap.tsx`, `map.ts` | The stories, and the map with its pins and their names. Home and News share them |
+| `NewsList.tsx`, `NewsMap.tsx`, `map.ts` | Home and News share the stories and map. The landing page uses the same map |
 | `OurNgo.tsx`, `NgoCriteria.tsx`, `NgoTeam.tsx` | The five tabs of "Our NGO" |
 | `useChoice.ts` | Shows a choice at once, saves it, and takes it back if that failed |
 | `useDismiss.ts`, `useKept.ts` | Closing a menu, and remembering a choice in the browser |
@@ -111,6 +120,7 @@ An invitation is only stored, no message is sent. "Arrange cards" leads to the h
 | `public/logo/` | The logo, the app icon and the small icon for the browser tab |
 | `public/leaves/` | The five leaves that rate a call |
 | `public/maps/` | The shapes for the news map |
+| `public/site/` | The nine pictures of Home, one per example and language |
 | `public/scenes/` | The pictures: places, own server, first questions, empty screens |
 
 The markup of every screen is ready in [`docs/design`](../docs/design/README.md).
@@ -139,7 +149,7 @@ date("2027-01-22");                       // 22 Jan
 
 ## The maps
 
-`org.map` in the answer of the API names the file. On Home and News, only the countries in `org.countries` are green. `org.map` is null while nobody has drawn the countries of the NGO: then the news stand alone. `spotOn()` turns the place of a story into a point on the map, and `placePins()` finds the side of the pin with room for its name. On a tablet the map of the news page shows every name in full: there `placeEveryName()` moves the pins until each name has its room. A pin that would lie under the chosen name or under another pin moves to the nearest free spot, so two towns close together can stand a few pixels off. The shapes come from [Natural Earth](https://www.naturalearthdata.com) and are free to use.
+`org.map` in the answer of the API names the file. On the landing page, Home and News, only the countries in `org.countries` are green. `org.map` is null while nobody has drawn the countries of the NGO: then the news stand alone. `spotOn()` turns the place of a story into a point on the map, and `placePins()` finds the side of the pin with room for its name. On a tablet the landing page and News show every name in full: there `placeEveryName()` moves the pins until each name has its room. A pin that would lie under the chosen name or under another pin moves to the nearest free spot, so two towns close together can stand a few pixels off. The shapes come from [Natural Earth](https://www.naturalearthdata.com) and are free to use.
 
 ## The leaves
 

@@ -201,7 +201,7 @@ for (const lang of LANGS) {
   test(`the cards and the funding list fit on a phone: ${lang}`, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.addInitScript((chosen) => localStorage.setItem("canopy.language", chosen), lang);
-    await page.goto("/");
+    await page.goto("/log-in");
     await page.locator("form button[type=submit]").click();
     for (const { org, home } of NGOS) {
       await chooseNgo(page, org.name);
@@ -224,7 +224,7 @@ for (const lang of LANGS) {
 for (const lang of LANGS) {
   test(`the calls card cuts nothing off from a tablet to a wide screen: ${lang}`, async ({ page }) => {
     await page.addInitScript((chosen) => localStorage.setItem("canopy.language", chosen), lang);
-    await page.goto("/");
+    await page.goto("/log-in");
     await page.locator("form button[type=submit]").click();
     for (const { org, calls, home } of NGOS) {
       await chooseNgo(page, org.name);

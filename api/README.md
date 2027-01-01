@@ -35,7 +35,7 @@ Each ID has its own NGOs, invitations, notes, pictures, application steps and ot
 | `api/store.py` | Where the answers come from. The only file that changes when Postgres arrives |
 | `api/data/` | Example data for three NGOs in three languages |
 | `openapi.json`, `web/types.ts` | Made from the models by `scripts/export.py`. Never edit them by hand |
-| `tests/` | 314 tests. They also check that the example data follows the rules, and that labels, maps and pages fit to it |
+| `tests/` | 315 tests. They also check that the example data follows the rules, and that labels, maps and pages fit to it |
 
 ## Where each card gets its data
 

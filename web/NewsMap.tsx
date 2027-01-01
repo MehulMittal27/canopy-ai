@@ -13,11 +13,10 @@ interface Props {
   org: Org;
   words: Language;
   onChoose: (id: string) => void;
-  /** The map of the news page: on a tablet it is the only one with room for every name */
-  large?: boolean;
+  showEveryName?: "always" | "tablet";
 }
 
-export function NewsMap({ shapes, stories, chosen, org, words: { t }, onChoose, large }: Props) {
+export function NewsMap({ shapes, stories, chosen, org, words: { t }, onChoose, showEveryName }: Props) {
   const { w, h, land, borders, ours, provinces, countries, lakes } = shapes;
   const shown = org.countries.filter((c) => countries[c.code]);
   // The regional shape has no internal seams. For a subset, return the other countries to the surrounding land.
@@ -34,9 +33,12 @@ export function NewsMap({ shapes, stories, chosen, org, words: { t }, onChoose, 
     measure(); // before the first picture, or the pins would jump
     const watch = new ResizeObserver(measure);
     watch.observe(frame.current!);
+    // The landing page can crop the same fixed-height map to a narrower window without resizing its shapes.
+    watch.observe(frame.current!.parentElement!);
     return () => watch.disconnect();
   }, []);
-  const places = large && size && window.matchMedia(TABLET).matches ? placeEveryName(pins, size.map, size.seen) : placePins(pins, size?.map);
+  const allNames = showEveryName === "always" || (showEveryName === "tablet" && window.matchMedia(TABLET).matches);
+  const places = allNames && size ? placeEveryName(pins, size.map, size.seen) : placePins(pins, size?.map);
   return (
     <div className="map" style={{ "--a": (w / h).toFixed(4) } as CSSProperties}>
       <div className="mf" ref={frame}>

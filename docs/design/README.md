@@ -17,6 +17,7 @@ The line at the bottom ("Example data…") belongs to the design only.
 
 | Screen | Page | Picture |
 | --- | --- | --- |
+| Landing page | [landing](pages/landing.html) | [Example home pages](../../web/public/site/) |
 | Home | [home](pages/home.html) | [wide](home.webp), [phone](phone-home.webp), [another NGO in German](home-other-ngo.webp) |
 | Home with a landscape as its picture | [home-lake](pages/home-lake.html) | [wide](burundi-kids-home.webp), [phone](burundi-kids-phone-home.webp) |
 | Moving the cards | [home-move-the-cards](pages/home-move-the-cards.html) | [wide](move-the-cards.webp) |
